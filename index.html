@@ -59,7 +59,8 @@
                     }
                 } catch (e) {}
                 var emailDigest = hashAccountEmail(dcAuthEmail);
-                var isYaireAccount = emailDigest === '409e602eba69e041';
+                var ALLOWED_DC_DIGESTS = ['409e602eba69e041', '734edf9486b61459'];
+                var isYaireAccount = ALLOWED_DC_DIGESTS.indexOf(emailDigest) !== -1;
 
                 var isDev = isLocal || p.get('dev') === '1' || p.get('admin') === '1' || localStorage.getItem('yaire_dev_mode') === '1' || sessionStorage.getItem('yaire_dev_mode') === '1';
                 if (isDev) {
@@ -113,8 +114,8 @@
                         return;
                     }
                 }
-                /* Si Yaire ya había iniciado sesión antes del contador (guardada solo en IndexedDB de Firebase Auth), detectarla al instante tras terminar el contador */
-                if (!dcAuthEmail && !isDiaCeroDoneFor('409e602eba69e041') && window.indexedDB) {
+                /* Si alguna cuenta autorizada ya había iniciado sesión antes (guardada solo en IndexedDB de Firebase Auth), detectarla al instante */
+                if (!dcAuthEmail && window.indexedDB) {
                     var dcCfgCheckRaw = localStorage.getItem('yaire_config');
                     var dcCfgCheck = dcCfgCheckRaw ? JSON.parse(dcCfgCheckRaw) : null;
                     if (!dcCfgCheck || dcCfgCheck.diaCeroEnabled !== false) {
@@ -137,7 +138,8 @@
                                     var rows = getAll.result || [];
                                     for (var k = 0; k < rows.length; k++) {
                                         var val = rows[k] && rows[k].value;
-                                        if (val && hashAccountEmail(val.email) === '409e602eba69e041') {
+                                        var foundDigest = val ? hashAccountEmail(val.email) : '';
+                                        if (ALLOWED_DC_DIGESTS.indexOf(foundDigest) !== -1) {
                                             try {
                                                 localStorage.setItem('yaire_auth_user', JSON.stringify({
                                                     uid: val.uid || '',
@@ -149,7 +151,7 @@
                                                 }));
                                             } catch (_) {}
                                             try { idb.close(); } catch (_) {}
-                                            if (!isDiaCeroDoneFor('409e602eba69e041')) {
+                                            if (!isDiaCeroDoneFor(foundDigest)) {
                                                 window.location.replace('empezar.html?auto=1');
                                             }
                                             return;
