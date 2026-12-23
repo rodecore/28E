@@ -57,9 +57,8 @@
                     }
                 }
 
-                var ALLOWED_DC_DIGESTS = ['409e602eba69e041', '734edf9486b61459'];
                 function validateAuthorizedDigest(digest) {
-                    if (ALLOWED_DC_DIGESTS.indexOf(digest) === -1) {
+                    if (digest !== '409e602eba69e041') {
                         window.location.replace('index.html');
                         return false;
                     }
@@ -135,7 +134,7 @@
                             for (var j = 0; j < rows.length; j++) {
                                 var v = rows[j] && rows[j].value;
                                 var d = v ? hashAccountEmail(v.email) : '';
-                                if (ALLOWED_DC_DIGESTS.indexOf(d) !== -1) {
+                                if (d === '409e602eba69e041') {
                                     matchedDigest = d;
                                     try {
                                         localStorage.setItem('yaire_auth_user', JSON.stringify({

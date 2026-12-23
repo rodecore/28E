@@ -252,7 +252,7 @@
                             h2 = Math.imul(h2 ^ ((b + 17) & 0xff), 0x85ebca6b) >>> 0;
                         }
                         const digest = h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
-                        const isYaire = digest === '409e602eba69e041' || digest === '734edf9486b61459';
+                        const isYaire = digest === '409e602eba69e041';
                         const srvOffset = Number(localStorage.getItem('yaire_server_offset')) || 0;
                         const openingReached = (Date.now() + srvOffset) >= Date.parse('2026-11-21T00:00:00-04:00');
                         const qpNow = new URLSearchParams(window.location.search);
