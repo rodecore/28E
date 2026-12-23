@@ -1552,9 +1552,69 @@
     }
 
     // ─── Contextual HUD Updating (Max 2–3 Restrained Prompts) ────────────────
+    function isMiiStudioOpen() {
+        var m = document.getElementById('mii-studio-modal');
+        return Boolean(m && m.classList.contains('open'));
+    }
+
+    function isCsRewardModalOpen() {
+        var m = document.getElementById('cs-reward-modal');
+        if (!m) return false;
+        var st = window.getComputedStyle(m);
+        return st.display !== 'none' && parseFloat(st.opacity || '1') > 0.1;
+    }
+
+    function onMiiStudioOpened() {
+        var m = document.getElementById('mii-studio-modal');
+        if (!m || !m.classList.contains('open')) return;
+        var activeTab = m.querySelector('.mii-tab-btn.active') || m.querySelector('.mii-tab-btn');
+        var saveBtn = document.getElementById('mii-btn-save');
+        var target = activeTab || saveBtn;
+        if (target) setFocusedElement(target, false);
+        updateHUD();
+    }
+
+    function cycleMiiStudioTab(dir) {
+        var m = document.getElementById('mii-studio-modal');
+        if (!m || !m.classList.contains('open')) return;
+        var tabs = Array.prototype.slice.call(m.querySelectorAll('.mii-tab-btn')).filter(function (b) {
+            return window.getComputedStyle(b).display !== 'none';
+        });
+        if (!tabs.length) return;
+        var activeIdx = tabs.findIndex(function (b) { return b.classList.contains('active'); });
+        if (activeIdx < 0) activeIdx = 0;
+        var nextIdx = (activeIdx + dir + tabs.length) % tabs.length;
+        var nextTab = tabs[nextIdx];
+        if (nextTab) {
+            nextTab.click();
+            setFocusedElement(nextTab, true);
+            pulseHaptic(28, 0.22, 0.1);
+        }
+    }
+
+    function adjustFocusedRangeSlider(dx) {
+        var el = state.focusedEl;
+        if (!el || el.tagName !== 'INPUT' || el.type !== 'range') return false;
+        var step = parseFloat(el.step) || 1;
+        var min = el.min !== '' ? parseFloat(el.min) : 0;
+        var max = el.max !== '' ? parseFloat(el.max) : 100;
+        var cur = parseFloat(el.value);
+        if (isNaN(cur)) cur = min;
+        var next = Math.max(min, Math.min(max, cur + dx * step));
+        if (next !== cur) {
+            el.value = String(next);
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+            pulseHaptic(16, 0.14, 0.06);
+        }
+        return true;
+    }
+
     function getActiveContextType() {
         if (state.vkbdOpen) return 'vkbd';
         if (state.galleryLightboxOpen) return 'lightbox';
+        if (isMiiStudioOpen()) return 'mii-studio';
+        if (isCsRewardModalOpen()) return 'cs-reward-modal';
 
         var cs6Oath = document.getElementById('cs6-oath');
         if (cs6Oath && !cs6Oath.classList.contains('hidden') && window.getComputedStyle(cs6Oath).display !== 'none' && parseFloat(window.getComputedStyle(cs6Oath).opacity || '0') > 0.5) {
@@ -1644,6 +1704,19 @@
                 { key: gl.confirm, label: 'Escribir' },
                 { key: gl.alt1, label: 'Borrar' },
                 { key: gl.alt2, label: 'Listo' }
+            ];
+        } else if (ctx === 'mii-studio') {
+            items = [
+                { key: gl.bumpers, label: 'Pestaña' },
+                { key: gl.alt2, label: 'Azar' },
+                { key: gl.confirm, label: 'Elegir' },
+                { key: gl.back, label: 'Cerrar' }
+            ];
+        } else if (ctx === 'cs-reward-modal') {
+            items = [
+                { key: 'stick-r', label: 'Leer' },
+                { key: gl.confirm, label: 'Sellar' },
+                { key: gl.back, label: 'Cerrar' }
             ];
         } else if (ctx === 'lightbox') {
             items = [
@@ -1850,6 +1923,14 @@
         if (state.galleryLightboxOpen) {
             var lbModal = document.getElementById('gp-lightbox-modal');
             if (lbModal && lbModal.classList.contains('gp-visible')) return lbModal;
+        }
+
+        if (isMiiStudioOpen()) {
+            return document.getElementById('mii-studio-modal');
+        }
+
+        if (isCsRewardModalOpen()) {
+            return document.getElementById('cs-reward-modal');
         }
 
         var secModal = document.getElementById('secret-modal');
@@ -3106,6 +3187,10 @@
     }
 
     function jumpSection(dir) {
+        if (isMiiStudioOpen()) {
+            cycleMiiStudioTab(dir);
+            return;
+        }
         var root = getActiveScopeRoot();
         if (root && root.id === 'recipe-modal') {
             jumpRecipeTab(dir);
@@ -3383,6 +3468,14 @@
 
     // ─── Primary Action (A / ✕) & Back (B / ○) ───────────────────────────────
     function triggerPrimaryAction() {
+        if (isCsRewardModalOpen()) {
+            if (typeof window.closeCinemascopeModal === 'function') {
+                window.closeCinemascopeModal(true);
+            }
+            pulseHaptic(45, 0.36, 0.18);
+            return;
+        }
+
         if (isCreditsModalOpen()) {
             pulseHaptic(35, 0.25, 0.12);
             var closeBtn = document.getElementById('credits-close-btn');
@@ -3611,6 +3704,27 @@
         if (state.galleryLightboxOpen) {
             closeGalleryLightbox();
             pulseHaptic(35, 0.25, 0.15);
+            return;
+        }
+
+        if (isMiiStudioOpen()) {
+            if (typeof window.closeMiiStudio28E === 'function') {
+                window.closeMiiStudio28E();
+            } else {
+                var miiClose = document.getElementById('mii-btn-close');
+                if (miiClose) miiClose.click();
+            }
+            pulseHaptic(30, 0.22, 0.12);
+            setTimeout(ensureValidFocus, 200);
+            return;
+        }
+
+        if (isCsRewardModalOpen()) {
+            if (typeof window.closeCinemascopeModal === 'function') {
+                window.closeCinemascopeModal(false);
+            }
+            pulseHaptic(30, 0.22, 0.12);
+            setTimeout(ensureValidFocus, 200);
             return;
         }
 
@@ -4441,7 +4555,25 @@
             var cs6Modal = document.getElementById('cs6-oath');
             var cs6ModalOpen = cs6Modal && !cs6Modal.classList.contains('hidden') && window.getComputedStyle(cs6Modal).display !== 'none';
 
-            if (palModalOpen) {
+            if (isMiiStudioOpen()) {
+                var mScroll = document.getElementById('mii-tab-content');
+                if (mScroll) {
+                    if (typeof mScroll.scrollBy === 'function') {
+                        mScroll.scrollBy({ top: sVel, left: 0, behavior: 'instant' });
+                    } else {
+                        mScroll.scrollTop += sVel;
+                    }
+                }
+            } else if (isCsRewardModalOpen()) {
+                var csScroll = document.querySelector('#cs-modal-card .overflow-y-auto');
+                if (csScroll) {
+                    if (typeof csScroll.scrollBy === 'function') {
+                        csScroll.scrollBy({ top: sVel, left: 0, behavior: 'instant' });
+                    } else {
+                        csScroll.scrollTop += sVel;
+                    }
+                }
+            } else if (palModalOpen) {
                 var pScroll = palModal.querySelector('.paleta-modal-right');
                 if (pScroll) {
                     if (typeof pScroll.scrollBy === 'function') {
@@ -4535,6 +4667,8 @@
             } else if (ctx === 'lightbox') {
                 if (navDx < 0) prevGalleryPhoto();
                 else if (navDx > 0) nextGalleryPhoto();
+            } else if (ctx === 'mii-studio' && navDx !== 0 && state.focusedEl && state.focusedEl.tagName === 'INPUT' && state.focusedEl.type === 'range') {
+                adjustFocusedRangeSlider(navDx);
             } else if (ctx === 'paleta-modal' && navDx !== 0) {
                 cyclePaletaColor(navDx);
             } else if (ctx !== 'letter' && ctx !== 'game2' && ctx !== 'game1' && ctx !== 'credits-modal') {
@@ -4570,8 +4704,16 @@
             }
         }
 
-        if (wasBtnJustPressed(pad, btnMap.alt2) && state.vkbdOpen) {
-            submitVirtualKeyboard();
+        if (wasBtnJustPressed(pad, btnMap.alt2)) {
+            if (state.vkbdOpen) {
+                submitVirtualKeyboard();
+            } else if (isMiiStudioOpen()) {
+                var randBtn = document.getElementById('mii-preset-random');
+                if (randBtn) {
+                    randBtn.click();
+                    pulseHaptic(34, 0.28, 0.14);
+                }
+            }
         }
 
         if (wasBtnJustPressed(pad, btnMap.l1)) {
@@ -4580,6 +4722,7 @@
             else if (ctx === 'paleta-modal') cyclePaletaColor(-1);
             else if (ctx === 'credits-modal') jumpCreditsSection(-1);
             else if (ctx === 'voice-modal') cycleVoiceTab(-1);
+            else if (ctx === 'mii-studio') cycleMiiStudioTab(-1);
             else jumpSection(-1);
         }
         if (wasBtnJustPressed(pad, btnMap.r1)) {
@@ -4588,11 +4731,20 @@
             else if (ctx === 'paleta-modal') cyclePaletaColor(1);
             else if (ctx === 'credits-modal') jumpCreditsSection(1);
             else if (ctx === 'voice-modal') cycleVoiceTab(1);
+            else if (ctx === 'mii-studio') cycleMiiStudioTab(1);
             else jumpSection(1);
         }
 
         if (wasBtnJustPressed(pad, btnMap.menu)) {
-            toggleMainMenu();
+            if (isMiiStudioOpen()) {
+                var miiSave = document.getElementById('mii-btn-save');
+                if (miiSave) {
+                    miiSave.click();
+                    pulseHaptic(45, 0.36, 0.18);
+                }
+            } else {
+                toggleMainMenu();
+            }
         }
 
         updateHUD();
@@ -4690,7 +4842,10 @@
         isVoiceModalOpen: isVoiceModalOpen,
         onVoiceModalOpened: onVoiceModalOpened,
         onVoiceModalClosed: onVoiceModalClosed,
-        cycleVoiceTab: cycleVoiceTab
+        cycleVoiceTab: cycleVoiceTab,
+        isMiiStudioOpen: isMiiStudioOpen,
+        onMiiStudioOpened: onMiiStudioOpened,
+        cycleMiiStudioTab: cycleMiiStudioTab
     };
     window.__28EGamepad = window.GamepadEngine28E;
 

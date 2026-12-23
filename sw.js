@@ -70,8 +70,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Omitir gamepad-controller.js para garantizar cambios instantáneos sin stale-cache
-  if (url.pathname.includes('gamepad-controller.js')) {
+  // Omitir gamepad-controller.js y gamepad-lite.js para garantizar cambios instantáneos sin stale-cache
+  if (url.pathname.includes('gamepad-controller.js') || url.pathname.includes('gamepad-lite.js')) {
     return;
   }
 

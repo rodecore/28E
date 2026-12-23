@@ -743,6 +743,46 @@
             setInterval(updateCountdown, 250);
         })();
     </script>
+    <!-- 28E Gamepad Lite -->
+    <script src="assets/js/gamepad-lite.js"></script>
+    <script>
+        (function () {
+            if (!window.GamepadLite28E) return;
+            var stage = document.getElementById('stage-root') || document.body;
+            window.GamepadLite28E.init({
+                getPrompts: function (g) {
+                    return [
+                        { key: g.dpadLR, label: 'Elegir' },
+                        { key: g.confirm, label: 'Activar' },
+                        { key: g.alt1, label: 'Música' },
+                        { key: g.back, label: 'Volver' }
+                    ];
+                },
+                onConnected: function (api) {
+                    var btn = document.getElementById('ambient-btn') || document.getElementById('back-home');
+                    if (btn) api.setFocus(btn, false);
+                },
+                onNav: function (dx, dy, api) {
+                    api.moveFocus(stage, dx, dy, '#ambient-btn, #back-home');
+                },
+                onAction: function (action, api) {
+                    if (action === 'confirm') {
+                        var el = api.getFocus() || document.getElementById('ambient-btn');
+                        if (el) el.click();
+                        api.pulse(30, 0.24, 0.12);
+                    } else if (action === 'alt1') {
+                        var amb = document.getElementById('ambient-btn');
+                        if (amb) amb.click();
+                        api.pulse(24, 0.18, 0.08);
+                    } else if (action === 'back') {
+                        var back = document.getElementById('back-home');
+                        api.pulse(26, 0.2, 0.1);
+                        if (back && back.href) window.location.href = back.href;
+                    }
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

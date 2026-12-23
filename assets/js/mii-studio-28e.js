@@ -1836,6 +1836,9 @@
         modalEl.classList.add('open');
         playSound('gameopen.wav', 0.35);
         startMiiBgm();
+        if (window.GamepadEngine28E && window.GamepadEngine28E.getState && window.GamepadEngine28E.getState().activeMode && typeof window.GamepadEngine28E.onMiiStudioOpened === 'function') {
+            setTimeout(function () { window.GamepadEngine28E.onMiiStudioOpened(); }, 60);
+        }
 
         refreshPreview(true);
         renderActiveTab();

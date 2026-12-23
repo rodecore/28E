@@ -743,5 +743,114 @@
     async function downloadCard(){const card=getActiveCard();if(!card)return;try{const canvas=await html2canvas(card,{backgroundColor:null,scale:3,useCORS:true});const link=document.createElement('a');link.download='28E-Wrapped-HalfYear.png';link.href=canvas.toDataURL('image/png');link.click();}catch(e){alert('Error al generar la imagen.');}}
     document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')nextSlide();if(e.key==='ArrowLeft')prevSlide();});
     </script>
+    <!-- 28E Gamepad Lite: Modo Presentación para 28E Wrapped -->
+    <script src="assets/js/gamepad-lite.js"></script>
+    <script>
+      (function () {
+        if (!window.GamepadLite28E) return;
+        function isAuthVisible() {
+          var o = document.getElementById('auth-overlay');
+          return Boolean(o && window.getComputedStyle(o).display !== 'none' && parseFloat(window.getComputedStyle(o).opacity || '1') > 0.1);
+        }
+        function isStartVisible() {
+          var s = document.getElementById('start-screen');
+          return Boolean(s && window.getComputedStyle(s).display !== 'none' && parseFloat(window.getComputedStyle(s).opacity || '1') > 0.1);
+        }
+        function isShareSlide() {
+          return typeof current === 'number' && typeof TOTAL === 'number' && current === TOTAL - 1;
+        }
+        function cycleShareCard(dir) {
+          var cards = Array.prototype.slice.call(document.querySelectorAll('.share-card-item'));
+          if (!cards.length || typeof selectCard !== 'function') return;
+          var active = typeof getActiveCard === 'function' ? getActiveCard() : cards[0];
+          var idx = Math.max(0, cards.indexOf(active));
+          var next = (idx + dir + cards.length) % cards.length;
+          selectCard(cards[next]);
+        }
+        window.GamepadLite28E.init({
+          getPrompts: function (g) {
+            if (isAuthVisible()) {
+              return [{ key: g.confirm, label: 'Ir al inicio' }];
+            }
+            if (isStartVisible()) {
+              return [
+                { key: g.confirm, label: 'Comenzar' },
+                { key: g.back, label: 'Volver' }
+              ];
+            }
+            if (isShareSlide()) {
+              return [
+                { key: g.dpadLR, label: 'Tarjeta' },
+                { key: g.confirm, label: 'Guardar' },
+                { key: g.alt2, label: 'Inicio' },
+                { key: g.back, label: 'Salir' }
+              ];
+            }
+            return [
+              { key: g.dpadLR, label: 'Slide' },
+              { key: g.confirm, label: isPaused ? 'Reanudar' : 'Pausar' },
+              { key: g.alt1, label: 'Audio' },
+              { key: g.back, label: 'Salir' }
+            ];
+          },
+          onAction: function (action, api) {
+            if (isAuthVisible()) {
+              if (action === 'confirm' || action === 'back') {
+                var a = document.querySelector('#auth-overlay a[href]');
+                if (a) a.click();
+              }
+              return;
+            }
+            if (isStartVisible()) {
+              if (action === 'confirm') {
+                if (typeof startWrapped === 'function') startWrapped();
+                api.pulse(42, 0.34, 0.16);
+              } else if (action === 'back') {
+                if (typeof returnToIndex === 'function') returnToIndex();
+              }
+              return;
+            }
+            if (action === 'l1') {
+              if (typeof prevSlide === 'function') prevSlide();
+              api.pulse(20, 0.16, 0.08);
+            } else if (action === 'r1') {
+              if (typeof nextSlide === 'function') nextSlide();
+              api.pulse(20, 0.16, 0.08);
+            } else if (action === 'confirm') {
+              if (isShareSlide() && typeof downloadCard === 'function') {
+                downloadCard();
+                api.pulse(48, 0.38, 0.2);
+              } else if (typeof togglePause === 'function') {
+                togglePause();
+                api.pulse(28, 0.22, 0.1);
+              }
+            } else if (action === 'alt1') {
+              if (typeof toggleMute === 'function') toggleMute();
+              api.pulse(24, 0.18, 0.08);
+            } else if (action === 'alt2') {
+              if (typeof goToSlide === 'function') goToSlide(0);
+              api.pulse(30, 0.24, 0.12);
+            } else if (action === 'back') {
+              if (typeof returnToIndex === 'function') returnToIndex();
+            }
+          },
+          onNav: function (dx, dy, api) {
+            if (isAuthVisible() || isStartVisible() || dx === 0) return;
+            if (isShareSlide()) {
+              cycleShareCard(dx);
+              api.pulse(18, 0.14, 0.08);
+            } else {
+              if (dx > 0 && typeof nextSlide === 'function') nextSlide();
+              else if (dx < 0 && typeof prevSlide === 'function') prevSlide();
+              api.pulse(20, 0.16, 0.08);
+            }
+          },
+          onScroll: function (vy) {
+            var activeSlide = document.querySelector('.slide.active .overflow-y-auto');
+            if (activeSlide) activeSlide.scrollBy({ top: vy, left: 0, behavior: 'instant' });
+          }
+        });
+      })();
+    </script>
 </body>
 </html>

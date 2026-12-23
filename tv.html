@@ -1194,5 +1194,80 @@
   </script>
   <!-- Google Play Games style toast -->
   <script src="assets/js/play-games-toast.js"></script>
+  <!-- 28E Gamepad Lite: Modo Control Remoto para 28E TV -->
+  <script src="assets/js/gamepad-lite.js"></script>
+  <script>
+    (function () {
+      if (!window.GamepadLite28E) return;
+      function dispatchKey(key, code) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: key, code: code || key, bubbles: true, cancelable: true }));
+      }
+      function isIntroActive() {
+        var intro = document.getElementById('tvIntro');
+        return Boolean(intro && window.getComputedStyle(intro).display !== 'none' && parseFloat(window.getComputedStyle(intro).opacity || '1') > 0.1);
+      }
+      window.GamepadLite28E.init({
+        getPrompts: function (g) {
+          if (isIntroActive()) {
+            return [{ key: g.confirm, label: 'Saltar intro' }];
+          }
+          return [
+            { key: g.confirm, label: 'Power' },
+            { key: g.alt1, label: 'Audio' },
+            { key: g.dpadUD, label: 'Volumen' },
+            { key: g.alt2, label: 'CRT' },
+            { key: g.back, label: 'Vault' }
+          ];
+        },
+        onAction: function (action, api) {
+          if (isIntroActive()) {
+            if (action === 'confirm' || action === 'back' || action === 'menu') {
+              dispatchKey('Escape', 'Escape');
+              api.pulse(35, 0.25, 0.12);
+            }
+            return;
+          }
+          if (action === 'confirm') {
+            var p = document.getElementById('hw-power');
+            if (p) p.click();
+            api.pulse(55, 0.42, 0.2);
+          } else if (action === 'alt1') {
+            dispatchKey('m', 'KeyM');
+            api.pulse(28, 0.22, 0.12);
+          } else if (action === 'alt2') {
+            dispatchKey('c', 'KeyC');
+            api.pulse(24, 0.18, 0.1);
+          } else if (action === 'l1') {
+            var vd = document.getElementById('hw-vol-down');
+            if (vd) vd.click();
+            api.pulse(20, 0.16, 0.08);
+          } else if (action === 'r1') {
+            var vu = document.getElementById('hw-vol-up');
+            if (vu) vu.click();
+            api.pulse(20, 0.16, 0.08);
+          } else if (action === 'menu') {
+            dispatchKey('f', 'KeyF');
+            api.pulse(30, 0.22, 0.12);
+          } else if (action === 'back') {
+            var back = document.getElementById('btn-back');
+            api.pulse(30, 0.22, 0.1);
+            if (back && back.href) window.location.href = back.href;
+          }
+        },
+        onNav: function (dx, dy, api) {
+          if (isIntroActive()) return;
+          if (dy < 0) {
+            var vu = document.getElementById('hw-vol-up');
+            if (vu) vu.click();
+            api.pulse(20, 0.16, 0.08);
+          } else if (dy > 0) {
+            var vd = document.getElementById('hw-vol-down');
+            if (vd) vd.click();
+            api.pulse(20, 0.16, 0.08);
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
