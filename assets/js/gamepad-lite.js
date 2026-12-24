@@ -1,6 +1,6 @@
 /*!
  * 28E Gamepad Lite — Unified Standalone Page Controller Engine
- * Supports PS / Xbox / Switch / Generic USB controllers for tv, wrapped, empezar & dclf-lanzamiento.
+ * Supports PS / Xbox / Switch / Generic USB controllers for tv, replay, empezar & dclf-lanzamiento.
  */
 (function () {
   'use strict';

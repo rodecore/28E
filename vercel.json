@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/(tv|dclf|dclf-lanzamiento|mantenimiento|wrapped|empezar|privacy)",
+      "source": "/(tv|dclf|dclf-lanzamiento|mantenimiento|wrapped|replay|empezar|privacy)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -224,6 +224,16 @@
       "source": "/jardin_de_yaire.html",
       "destination": "/pages/jardin_de_yaire.html",
       "permanent": false
+    },
+    {
+      "source": "/wrapped",
+      "destination": "/replay",
+      "permanent": true
+    },
+    {
+      "source": "/wrapped.html",
+      "destination": "/replay",
+      "permanent": true
     }
   ]
 }

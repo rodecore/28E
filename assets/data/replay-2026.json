@@ -1,0 +1,692 @@
+{
+  "meta": {
+    "brand": "28E",
+    "title": "Replay",
+    "year": "2026",
+    "launchIso": "2026-12-28T00:00:00-04:00",
+    "timezoneLabel": "Hora de Venezuela",
+    "audioSrc": "./sounds/ost/Otis McDonald - My Everything.mp3",
+    "audioTitle": "My Everything — Otis McDonald",
+    "spanLabel": "10 feb — 24 dic 2026",
+    "isSampleData": false,
+    "signature": "C & Y"
+  },
+  "totals": {
+    "messages": 100121,
+    "calendarDays": 318,
+    "activeDays": 310,
+    "dailyAvg": 315,
+    "dailyAvgActive": 323,
+    "words": 539549,
+    "media": 7681,
+    "links": 173,
+    "pinned": 23,
+    "laughs": 687,
+    "buenosDias": 563,
+    "buenasNoches": 147,
+    "uniqueEmojis": 120,
+    "bookPages": 1962,
+    "hundredKDate": "23 dic 2026 · 10:30 PM",
+    "hundredKSender": "Yaire"
+  },
+  "participants": {
+    "yaire": {
+      "name": "Yaire",
+      "count": 52620,
+      "pct": 52.6,
+      "avgWords": 6.5,
+      "longMsgs": 445,
+      "starters": 281,
+      "topEmoji": "💗",
+      "signatureEmojis": [
+        "💗",
+        "🤍",
+        "🩰",
+        "🦥"
+      ],
+      "signatureWord": "lindo / bonito",
+      "power": 999
+    },
+    "charles": {
+      "name": "Charles",
+      "count": 47501,
+      "pct": 47.4,
+      "avgWords": 5.2,
+      "longMsgs": 171,
+      "starters": 157,
+      "topEmoji": "🙀",
+      "signatureEmojis": [
+        "🙀",
+        "💗",
+        "😭",
+        "🥺"
+      ],
+      "signatureWord": "princesa / reina",
+      "power": 996
+    }
+  },
+  "sprint": {
+    "peakKey": "2026-08",
+    "peakFull": "Agosto",
+    "peakValue": 11895,
+    "months": [
+      {
+        "key": "2026-02",
+        "label": "FEB",
+        "full": "Febrero",
+        "total": 8408,
+        "charles": 4370,
+        "yaire": 4038,
+        "leader": "Charles",
+        "peak": false
+      },
+      {
+        "key": "2026-03",
+        "label": "MAR",
+        "full": "Marzo",
+        "total": 9355,
+        "charles": 4930,
+        "yaire": 4425,
+        "leader": "Charles",
+        "peak": false
+      },
+      {
+        "key": "2026-04",
+        "label": "ABR",
+        "full": "Abril",
+        "total": 7150,
+        "charles": 3701,
+        "yaire": 3449,
+        "leader": "Charles",
+        "peak": false
+      },
+      {
+        "key": "2026-05",
+        "label": "MAY",
+        "full": "Mayo",
+        "total": 8677,
+        "charles": 4135,
+        "yaire": 4542,
+        "leader": "Yaire",
+        "peak": false
+      },
+      {
+        "key": "2026-06",
+        "label": "JUN",
+        "full": "Junio",
+        "total": 10057,
+        "charles": 5114,
+        "yaire": 4943,
+        "leader": "Charles",
+        "peak": false
+      },
+      {
+        "key": "2026-07",
+        "label": "JUL",
+        "full": "Julio",
+        "total": 10045,
+        "charles": 4829,
+        "yaire": 5216,
+        "leader": "Yaire",
+        "peak": false
+      },
+      {
+        "key": "2026-08",
+        "label": "AGO",
+        "full": "Agosto",
+        "total": 11895,
+        "charles": 5570,
+        "yaire": 6325,
+        "leader": "Yaire",
+        "peak": true
+      },
+      {
+        "key": "2026-09",
+        "label": "SEP",
+        "full": "Septiembre",
+        "total": 8954,
+        "charles": 3972,
+        "yaire": 4982,
+        "leader": "Yaire",
+        "peak": false
+      },
+      {
+        "key": "2026-10",
+        "label": "OCT",
+        "full": "Octubre",
+        "total": 9111,
+        "charles": 4119,
+        "yaire": 4992,
+        "leader": "Yaire",
+        "peak": false
+      },
+      {
+        "key": "2026-11",
+        "label": "NOV",
+        "full": "Noviembre",
+        "total": 10725,
+        "charles": 4422,
+        "yaire": 6303,
+        "leader": "Yaire",
+        "peak": false
+      },
+      {
+        "key": "2026-12",
+        "label": "DIC",
+        "full": "Diciembre",
+        "total": 5744,
+        "charles": 2339,
+        "yaire": 3405,
+        "leader": "Yaire",
+        "peak": false
+      }
+    ]
+  },
+  "streak": {
+    "days": 256,
+    "start": "10 feb 2026",
+    "end": "23 oct 2026",
+    "current": 17
+  },
+  "peakDay": {
+    "date": "Domingo 22 de Febrero, 2026",
+    "shortDate": "22 feb 2026",
+    "messages": 1125,
+    "secondsPerMsg": 76.8
+  },
+  "marathon": {
+    "messages": 1388,
+    "start": "8 may 2026 · 7:03 AM",
+    "end": "10 may 2026 · 11:09 PM"
+  },
+  "clock": {
+    "peakHourIndex": 23,
+    "peakHourLabel": "11:00 PM",
+    "peakHourCount": 9714,
+    "quizOptions": [
+      "12:00 PM",
+      "3:00 AM",
+      "11:00 PM"
+    ],
+    "nightCount": 17653,
+    "nightPct": 17.6,
+    "eveningCount": 42955,
+    "eveningPct": 42.9,
+    "afternoonCount": 25519,
+    "afternoonPct": 25.5,
+    "morningCount": 13994,
+    "morningPct": 14.0,
+    "medianReplyMin": 1.0,
+    "peakDow": "Dom",
+    "peakDowCount": 16995,
+    "hours": [
+      9218,
+      4847,
+      2073,
+      1007,
+      508,
+      562,
+      478,
+      1510,
+      1901,
+      2866,
+      3158,
+      3519,
+      3909,
+      4971,
+      4957,
+      4669,
+      3505,
+      3508,
+      3749,
+      6136,
+      7085,
+      7123,
+      9148,
+      9714
+    ]
+  },
+  "words": [
+    {
+      "word": "amor",
+      "label": "AMOR",
+      "total": 4281,
+      "charles": 1588,
+      "yaire": 2693,
+      "size": "xl"
+    },
+    {
+      "word": "te amo",
+      "label": "TE AMO",
+      "total": 2824,
+      "charles": 2419,
+      "yaire": 405,
+      "size": "lg"
+    },
+    {
+      "word": "lindo",
+      "label": "LINDO",
+      "total": 1542,
+      "charles": 187,
+      "yaire": 1355,
+      "size": "lg"
+    },
+    {
+      "word": "siempre",
+      "label": "SIEMPRE",
+      "total": 1412,
+      "charles": 674,
+      "yaire": 738,
+      "size": "md"
+    },
+    {
+      "word": "usted",
+      "label": "USTED",
+      "total": 1154,
+      "charles": 649,
+      "yaire": 505,
+      "size": "md"
+    },
+    {
+      "word": "mi amor",
+      "label": "MI AMOR",
+      "total": 1055,
+      "charles": 613,
+      "yaire": 442,
+      "size": "md"
+    },
+    {
+      "word": "linda",
+      "label": "LINDA",
+      "total": 824,
+      "charles": 742,
+      "yaire": 82,
+      "size": "sm"
+    },
+    {
+      "word": "princesa",
+      "label": "PRINCESA",
+      "total": 790,
+      "charles": 785,
+      "yaire": 5,
+      "size": "sm"
+    },
+    {
+      "word": "gracias",
+      "label": "GRACIAS",
+      "total": 679,
+      "charles": 143,
+      "yaire": 536,
+      "size": "sm"
+    },
+    {
+      "word": "bonito",
+      "label": "BONITO",
+      "total": 633,
+      "charles": 35,
+      "yaire": 598,
+      "size": "sm"
+    },
+    {
+      "word": "mi key",
+      "label": "MI KEY",
+      "total": 64,
+      "charles": 0,
+      "yaire": 64,
+      "size": "xs"
+    }
+  ],
+  "emojis": {
+    "top": [
+      {
+        "emoji": "💗",
+        "count": 794,
+        "charles": 265,
+        "yaire": 529
+      },
+      {
+        "emoji": "🙀",
+        "count": 276,
+        "charles": 276,
+        "yaire": 0
+      },
+      {
+        "emoji": "😭",
+        "count": 147,
+        "charles": 104,
+        "yaire": 43
+      },
+      {
+        "emoji": "🤍",
+        "count": 105,
+        "charles": 11,
+        "yaire": 94
+      },
+      {
+        "emoji": "😞",
+        "count": 75,
+        "charles": 16,
+        "yaire": 59
+      },
+      {
+        "emoji": "🩰",
+        "count": 66,
+        "charles": 0,
+        "yaire": 66
+      },
+      {
+        "emoji": "🦥",
+        "count": 64,
+        "charles": 0,
+        "yaire": 64
+      }
+    ],
+    "charles": [
+      {
+        "emoji": "🙀",
+        "count": 276
+      },
+      {
+        "emoji": "💗",
+        "count": 265
+      },
+      {
+        "emoji": "😭",
+        "count": 104
+      },
+      {
+        "emoji": "🥺",
+        "count": 30
+      }
+    ],
+    "yaire": [
+      {
+        "emoji": "💗",
+        "count": 529
+      },
+      {
+        "emoji": "🤍",
+        "count": 94
+      },
+      {
+        "emoji": "🩰",
+        "count": 66
+      },
+      {
+        "emoji": "🦥",
+        "count": 64
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "number": 1,
+      "display": "#1",
+      "date": "10 feb 2026",
+      "time": "9:48 PM",
+      "sender": "Yaire",
+      "chapter": "El primer mensaje"
+    },
+    {
+      "number": 10000,
+      "display": "#10,000",
+      "date": "5 mar 2026",
+      "time": "12:12 AM",
+      "sender": "Yaire",
+      "chapter": "Ya era rutina"
+    },
+    {
+      "number": 25000,
+      "display": "#25,000",
+      "date": "2 may 2026",
+      "time": "7:02 AM",
+      "sender": "Yaire",
+      "chapter": "Un cuarto del camino"
+    },
+    {
+      "number": 50000,
+      "display": "#50,000",
+      "date": "20 jul 2026",
+      "time": "11:42 PM",
+      "sender": "Charles",
+      "chapter": "La mitad del año"
+    },
+    {
+      "number": 75000,
+      "display": "#75,000",
+      "date": "3 oct 2026",
+      "time": "11:56 AM",
+      "sender": "Yaire",
+      "chapter": "Recta final"
+    },
+    {
+      "number": 100000,
+      "display": "#100,000",
+      "date": "23 dic 2026",
+      "time": "10:30 PM",
+      "sender": "Yaire",
+      "chapter": "Seis cifras"
+    }
+  ],
+  "tradingCards": [
+    {
+      "id": "yaire",
+      "rank": "#01",
+      "tag": "PROTAGONISTA",
+      "title": "Yaire",
+      "power": 999,
+      "hero": "52,620",
+      "heroLabel": "mensajes",
+      "accent": "#ff6ad5",
+      "bg": "#1b0d17",
+      "frontStats": [
+        [
+          "Participación",
+          "52.6%"
+        ],
+        [
+          "Inicios tras pausa",
+          "281"
+        ]
+      ],
+      "backTitle": "Firma de Yaire",
+      "backBody": "La voz que más abrió capítulos del año y mantuvo el ritmo en la segunda mitad de 2026.",
+      "backStats": [
+        [
+          "Palabras/msg",
+          "6.5"
+        ],
+        [
+          "Mensajes largos",
+          "445"
+        ],
+        [
+          "Emoji #1",
+          "💗"
+        ],
+        [
+          "Sello",
+          "lindo / bonito"
+        ]
+      ]
+    },
+    {
+      "id": "charles",
+      "rank": "#02",
+      "tag": "CO-ESTELAR",
+      "title": "Charles",
+      "power": 996,
+      "hero": "47,501",
+      "heroLabel": "mensajes",
+      "accent": "#1ed760",
+      "bg": "#0c1f13",
+      "frontStats": [
+        [
+          "Participación",
+          "47.4%"
+        ],
+        [
+          "Multimedia",
+          "4,453"
+        ]
+      ],
+      "backTitle": "Firma de Charles",
+      "backBody": "El que arrancó liderando feb–abr y llenó el chat con links, archivos y su emoji exclusivo.",
+      "backStats": [
+        [
+          "Palabras/msg",
+          "5.2"
+        ],
+        [
+          "Links",
+          "158"
+        ],
+        [
+          "Emoji #1",
+          "🙀 (100% suyo)"
+        ],
+        [
+          "Sello",
+          "princesa / reina"
+        ]
+      ]
+    },
+    {
+      "id": "racha",
+      "rank": "#03",
+      "tag": "LOGRO ÉPICO",
+      "title": "La Racha",
+      "power": 992,
+      "hero": "256",
+      "heroLabel": "días seguidos",
+      "accent": "#ffd400",
+      "bg": "#1f1907",
+      "frontStats": [
+        [
+          "Inicio",
+          "10 feb 2026"
+        ],
+        [
+          "Hasta",
+          "23 oct 2026"
+        ]
+      ],
+      "backTitle": "Constancia de acero",
+      "backBody": "Más de ocho meses completos escribiéndose absolutamente todos los días sin dejar pasar uno solo.",
+      "backStats": [
+        [
+          "Días activos",
+          "310 / 318"
+        ],
+        [
+          "Racha actual",
+          "17 días"
+        ],
+        [
+          "Promedio",
+          "323 / día"
+        ],
+        [
+          "Domingos pico",
+          "16,995"
+        ]
+      ]
+    },
+    {
+      "id": "record-day",
+      "rank": "#04",
+      "tag": "DÍA RÉCORD",
+      "title": "22 Feb",
+      "power": 978,
+      "hero": "1,125",
+      "heroLabel": "en 24 horas",
+      "accent": "#ff4f3b",
+      "bg": "#240c09",
+      "frontStats": [
+        [
+          "Cadencia",
+          "1 c/ 76.8s"
+        ],
+        [
+          "Día",
+          "Domingo"
+        ]
+      ],
+      "backTitle": "El día más intenso",
+      "backBody": "Ninguna otra fecha del año igualó la velocidad del 22 de febrero: un mensaje casi cada minuto todo el día.",
+      "backStats": [
+        [
+          "#2 Agosto 1",
+          "979 msgs"
+        ],
+        [
+          "#3 Agosto 30",
+          "957 msgs"
+        ],
+        [
+          "#4 Sept 8",
+          "887 msgs"
+        ],
+        [
+          "#5 Nov 1",
+          "867 msgs"
+        ]
+      ]
+    },
+    {
+      "id": "marathon",
+      "rank": "#05",
+      "tag": "MARATÓN",
+      "title": "Sin Pausa",
+      "power": 965,
+      "hero": "1,388",
+      "heroLabel": "msgs seguidos",
+      "accent": "#2b59ff",
+      "bg": "#0c1330",
+      "frontStats": [
+        [
+          "Inicio",
+          "8 may · 7:03 AM"
+        ],
+        [
+          "Fin",
+          "10 may · 11:09 PM"
+        ]
+      ],
+      "backTitle": "Cero silencio en 64 horas",
+      "backBody": "La conversación continua más larga del año (sin un solo espacio mayor a 4 horas entre mensajes).",
+      "backStats": [
+        [
+          "Duración",
+          "~64 horas"
+        ],
+        [
+          "Mes",
+          "Mayo 2026"
+        ],
+        [
+          "Resp. mediana",
+          "1 min"
+        ],
+        [
+          "Ritmo",
+          "Imparable"
+        ]
+      ]
+    }
+  ],
+  "ecosystem": {
+    "commits": 192,
+    "songs": 30,
+    "radioTracks": 42,
+    "activeProducts": 6,
+    "products": [
+      "28E Studio",
+      "28E TV",
+      "Spotlight",
+      "Afterglow",
+      "28E Replay",
+      "Donde crecen las flores"
+    ]
+  }
+}

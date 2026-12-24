@@ -706,9 +706,9 @@ var logDebug = window.logDebug;
 
                 univ_unlock_footer: "© 2026 Charles Gustav & Google Flow Music.",
 
-                univ_wrapped_title: "28E Wrapped · Medio Año",
+                univ_wrapped_title: "28E Replay · 2026",
 
-                univ_wrapped_subtitle: "Una sorpresa especial por nuestro primer medio año juntos. Tu resumen interactivo de nuestra historia.",
+                univ_wrapped_subtitle: "Tu resumen anual interactivo de 2026: 100,121 mensajes, rachas, récords y tarjeta coleccionable.",
 
                 univ_wrapped_btn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Abrir',
 
@@ -2583,18 +2583,18 @@ var logDebug = window.logDebug;
                             id: 'wrapped',
                             type: 'wrapped',
                             emoji: '🎉',
-                            title: t.univ_wrapped_title || '28E Wrapped',
-                            desc: 'Resumen interactivo de nuestros primeros 120 días juntos',
-                            badge: 'Ver Wrapped',
-                            keys: ['wrapped', '28e wrapped', 'resumen', '120 dias', '120 días', 'stats', 'estadisticas', 'estadísticas', 'recuento', 'aniversario 120'],
+                            title: t.univ_wrapped_title || '28E Replay 2026',
+                            desc: 'Resumen anual interactivo de 2026 · 100,121 mensajes',
+                            badge: 'Ver Replay',
+                            keys: ['replay', '28e replay', 'wrapped', '28e wrapped', 'resumen', '2026', 'stats', 'estadisticas', 'estadísticas', 'recuento'],
                             action: () => {
                                 if (typeof window.closeMenu === 'function') window.closeMenu(); else toggleMenu();
                                 setTimeout(() => {
                                     if (window.yaireCurrentUser) {
                                         if (typeof AudioManager !== 'undefined') AudioManager.play('entry.wav', 0.6);
-                                        window.location.href = 'wrapped.html';
+                                        window.location.href = 'replay.html';
                                     } else {
-                                        if (window.showPremiumAlert) window.showPremiumAlert('Acceso Restringido', 'Inicia sesión con tu cuenta de Google primero para ver tu 28E Wrapped.', 'error');
+                                        if (window.showPremiumAlert) window.showPremiumAlert('Acceso Restringido', 'Inicia sesión con tu cuenta de Google primero para ver tu 28E Replay 2026.', 'error');
                                         else if (document.getElementById('auth-btn-login')) document.getElementById('auth-btn-login').click();
                                     }
                                 }, 250);
