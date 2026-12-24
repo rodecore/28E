@@ -1826,20 +1826,197 @@
       color: #f4f1ea;
       gap: 20px;
     }
+    /* ── Launch Countdown Gate (until 28 Dec 2026) — Replay Poster DNA ── */
+    #gate {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      text-align: center;
+      background: #0a0a0a;
+      color: #f4f1ea;
+      overflow: hidden;
+    }
     #gate.is-open { display: flex; }
+    .gate-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .gate-slab {
+      position: absolute;
+      top: -18%;
+      right: -14%;
+      width: 56vw;
+      height: 52vh;
+      background: #1ed760;
+      transform: rotate(-14deg);
+      transform-origin: top right;
+      will-change: transform;
+    }
+    .gate-arc {
+      position: absolute;
+      bottom: -26vmax;
+      left: -18vmax;
+      width: 54vmax;
+      height: 54vmax;
+      border-radius: 50%;
+      background: #ff6ad5;
+      will-change: transform, opacity;
+    }
+    .gate-disc {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(650px, 92vw);
+      height: min(650px, 92vw);
+      border-radius: 50%;
+      border: 1.5px dashed rgba(244, 241, 234, 0.22);
+      will-change: transform, opacity;
+    }
+    .gate-disc::after {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 2px solid rgba(30, 215, 96, 0.3);
+    }
+    .gate-grain {
+      position: absolute;
+      inset: -32px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .gate-brand {
+      position: fixed;
+      top: max(22px, env(safe-area-inset-top, 16px));
+      left: clamp(20px, 4vw, 44px);
+      z-index: 5;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    .gate-brand b { font: 900 15px/1 var(--font-sans); letter-spacing: -0.045em; color: #f4f1ea; }
+    .gate-brand em { font: 500 16.5px/1 var(--font-serif); font-style: italic; letter-spacing: -0.015em; color: #f4f1ea; opacity: 0.85; }
+    .gate-scene {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(16px, 2.8vh, 26px);
+      max-width: 780px;
+      width: 100%;
+    }
+    .gate-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.92;
+    }
+    .gate-line-top {
+      font-size: clamp(2.5rem, 7.6vw, 4.9rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      color: #f4f1ea;
+      text-shadow: 4px 4px 0 #0a0a0a;
+    }
+    .gate-date-slab {
+      display: inline-block;
+      margin-top: 0.06em;
+      padding: 0.06em 0.28em 0.12em;
+      background: #ffd400;
+      color: #0a0a0a;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(2.65rem, 8.2vw, 5.2rem);
+      letter-spacing: -0.03em;
+      transform: rotate(-2.5deg);
+      box-shadow: 8px 8px 0 #ff6ad5;
+      will-change: transform, opacity;
+    }
+    .gate-lead {
+      max-width: 580px;
+      margin-top: 4px;
+      font-size: clamp(0.92rem, 2.1vw, 1.04rem);
+      font-weight: 600;
+      line-height: 1.42;
+      color: rgba(244, 241, 234, 0.8);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
     .gate-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(60px, 90px));
-      border-top: 1px solid rgba(244, 241, 234, 0.22);
-      border-bottom: 1px solid rgba(244, 241, 234, 0.22);
+      grid-template-columns: repeat(4, minmax(84px, 118px));
+      gap: 14px;
+      margin-top: 4px;
     }
-    .gate-cell { padding: 16px 8px; }
-    .gate-cell + .gate-cell { border-left: 1px solid rgba(244, 241, 234, 0.14); }
-    .gate-cell strong { display: block; font-size: clamp(1.7rem, 6vw, 2.4rem); font-weight: 900; color: #1ed760; font-variant-numeric: tabular-nums; }
-    .gate-cell span { font: 700 9px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
+    .gate-cell {
+      padding: 18px 10px 14px;
+      border-radius: 7px;
+      color: #0a0a0a;
+      will-change: transform, opacity;
+    }
+    .gate-cell.c1 { background: #1ed760; box-shadow: 5px 5px 0 #f4f1ea; transform: rotate(-2deg); }
+    .gate-cell.c2 { background: #f4f1ea; box-shadow: 5px 5px 0 #1ed760; transform: rotate(1.8deg); }
+    .gate-cell.c3 { background: #ff6ad5; box-shadow: 5px 5px 0 #ffd400; transform: rotate(-1.4deg); }
+    .gate-cell.c4 { background: #ffd400; box-shadow: 5px 5px 0 #ff6ad5; transform: rotate(2.2deg); }
+    .gate-cell strong {
+      display: block;
+      font-size: clamp(2.15rem, 5.2vw, 3.1rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+      will-change: transform, opacity;
+    }
+    .gate-cell span {
+      display: block;
+      margin-top: 7px;
+      font: 800 9px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+    .gate-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 8px;
+      background: #f4f1ea;
+      color: #0a0a0a;
+      border: 2px solid #0a0a0a;
+      box-shadow: 6px 6px 0 #1ed760;
+      text-decoration: none;
+      font: 900 12px/1 var(--font-sans);
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .gate-btn svg { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .gate-btn:active {
+      transform: translate(3px, 3px) scale(0.97);
+      box-shadow: 2px 2px 0 #1ed760;
+    }
 
     @media (hover: hover) and (pointer: fine) {
       .cta-btn:hover { opacity: 0.9; }
+      .gate-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1ed760; }
+      .gate-btn:hover svg { transform: translateX(-3px); }
       .brand-link:hover { opacity: 1; }
       .prog-seg:not(.is-current):hover::before { opacity: 0.85; transform: scale(1.35); }
       .clk-phase:not(.is-on):hover { background-color: rgba(255, 255, 255, 0.045); padding-left: 8px; }
@@ -1876,6 +2053,11 @@
 
     @media (max-width: 640px) {
       .topbar-inner { grid-template-columns: 1fr auto; gap: 4px 12px; }
+      .gate-slab { width: 82vw; height: 32vh; }
+      .gate-grid { grid-template-columns: repeat(2, minmax(112px, 136px)); gap: 12px; }
+      .gate-cell { padding: 14px 8px 12px; }
+      .gate-cell strong { font-size: 2.3rem; }
+      .gate-date-slab { box-shadow: 6px 6px 0 #ff6ad5; }
       .progress-rail { grid-column: 1 / -1; order: 3; gap: 0; margin-top: 2px; }
       .prog-seg { padding: 8px 4px; }
       .prog-seg.is-current::before { width: 20px; }
@@ -2001,16 +2183,30 @@
   </div>
 
   <div id="gate" role="dialog" aria-modal="true" aria-label="28E Replay 2026">
-    <div class="eyebrow"><span class="chap-no">28E</span><span class="chap-name">Replay · 2026</span></div>
-    <h1 class="hero-title">Se estrena el <br><em>28 de diciembre.</em></h1>
-    <p class="lead">Todo 2026 listo para reproducirse en cuanto termine la cuenta.</p>
-    <div class="gate-grid">
-      <div class="gate-cell"><strong id="g-d">--</strong><span>Días</span></div>
-      <div class="gate-cell"><strong id="g-h">--</strong><span>Horas</span></div>
-      <div class="gate-cell"><strong id="g-m">--</strong><span>Min</span></div>
-      <div class="gate-cell"><strong id="g-s">--</strong><span>Seg</span></div>
+    <div class="gate-art" aria-hidden="true">
+      <div class="gate-slab" id="gate-slab"></div>
+      <div class="gate-arc" id="gate-arc"></div>
+      <div class="gate-disc" id="gate-disc"></div>
     </div>
-    <a href="index.html" class="cta-btn" style="text-decoration:none;">Volver a 28E</a>
+    <div class="gate-grain" aria-hidden="true"></div>
+    <div class="gate-brand" aria-hidden="true"><b>28E</b><em>Replay</em></div>
+    <div class="gate-scene">
+      <div class="gate-lockup">
+        <span class="k-mask"><span class="gate-line-top" id="gate-top">Se estrena el</span></span>
+        <span class="gate-date-slab" id="gate-date">28 de diciembre.</span>
+      </div>
+      <p class="gate-lead" id="gate-lead">Todo 2026 listo para reproducirse en cuanto termine la cuenta.</p>
+      <div class="gate-grid" id="gate-grid">
+        <div class="gate-cell c1"><strong id="g-d">--</strong><span>Días</span></div>
+        <div class="gate-cell c2"><strong id="g-h">--</strong><span>Horas</span></div>
+        <div class="gate-cell c3"><strong id="g-m">--</strong><span>Min</span></div>
+        <div class="gate-cell c4"><strong id="g-s">--</strong><span>Seg</span></div>
+      </div>
+      <a href="index.html" class="gate-btn" id="gate-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Volver a 28E
+      </a>
+    </div>
   </div>
 
   <audio id="bg-audio" loop preload="auto" crossorigin="anonymous"></audio>
@@ -3503,16 +3699,63 @@
       if (Date.now() >= target) return true;
       const gate = document.getElementById('gate');
       gate.classList.add('is-open');
+
+      // Entrance + living poster motion
+      const gLoops = [];
+      if (!reduced) {
+        gsap.set('#gate-disc', { xPercent: -50, yPercent: -50 });
+        const gtl = gsap.timeline();
+        gtl
+          .fromTo('#gate-slab', { xPercent: 56, yPercent: -42, rotate: -26 }, { xPercent: 0, yPercent: 0, rotate: -14, duration: 0.86, ease: 'power4.out' }, 0)
+          .fromTo('#gate-arc', { xPercent: -20, yPercent: 20, scale: 0.66, opacity: 0 }, { xPercent: 0, yPercent: 0, scale: 1, opacity: 1, duration: 0.94, ease: 'back.out(1.25)' }, 0.05)
+          .fromTo('#gate-disc', { scale: 0.74, rotation: -32, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, 0.08)
+          .fromTo('#gate-top', { yPercent: 112, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.66, ease: 'power4.out' }, 0.12)
+          .fromTo('#gate-date', { rotate: -10, scale: 0.84, y: 20, opacity: 0 }, { rotate: -2.5, scale: 1, y: 0, opacity: 1, duration: 0.68, ease: 'back.out(1.75)' }, 0.22)
+          .fromTo('#gate-lead', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.52, ease: 'power3.out' }, 0.34)
+          .fromTo('#gate-grid .gate-cell', { scale: 0.84, y: 24, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.52, stagger: 0.065, ease: 'back.out(1.55)', clearProps: 'transform' }, 0.36)
+          .fromTo('#gate-btn', { y: 20, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.48, ease: 'back.out(1.5)', clearProps: 'transform' }, 0.58);
+
+        gtl.add(() => {
+          gLoops.push(gsap.to('#gate-disc', { rotation: '+=360', duration: 34, ease: 'none', repeat: -1 }));
+          gLoops.push(gsap.to('#gate-slab', { y: -14, x: 8, rotation: -12, duration: 4.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          gLoops.push(gsap.to('#gate-arc', { x: 18, y: -12, scale: 1.04, duration: 5.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          gLoops.push(gsap.to('#gate-date', { rotate: -1.4, y: -3, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        }, 0.94);
+      } else {
+        gsap.set('#gate-disc', { xPercent: -50, yPercent: -50 });
+      }
+
+      const prevVals = {};
+      const setDigit = (id, val) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (prevVals[id] !== val) {
+          const hadPrev = prevVals[id] !== undefined;
+          prevVals[id] = val;
+          el.textContent = val;
+          if (hadPrev && !reduced) {
+            gsap.fromTo(el, { y: -7, scale: 1.08, opacity: 0.7 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(1.8)' });
+          }
+        }
+      };
+
+      let gateTimer = null;
       const tick = () => {
         const diff = Math.max(0, target - Date.now());
-        if (diff <= 0) { gate.classList.remove('is-open'); return; }
-        document.getElementById('g-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-        document.getElementById('g-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-        document.getElementById('g-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-        document.getElementById('g-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+        if (diff <= 0) {
+          if (gateTimer) clearInterval(gateTimer);
+          gLoops.forEach((tw) => tw.kill());
+          gate.classList.remove('is-open');
+          if (!deck.children.length && DATA) { buildDeck(DATA); goTo(0, true); }
+          return;
+        }
+        setDigit('g-d', String(Math.floor(diff / 86400000)).padStart(2, '0'));
+        setDigit('g-h', String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'));
+        setDigit('g-m', String(Math.floor((diff / 60000) % 60)).padStart(2, '0'));
+        setDigit('g-s', String(Math.floor((diff / 1000) % 60)).padStart(2, '0'));
       };
       tick();
-      setInterval(tick, 1000);
+      gateTimer = setInterval(tick, 1000);
       return false;
     }
 
