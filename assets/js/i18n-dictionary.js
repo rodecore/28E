@@ -706,7 +706,7 @@ var logDebug = window.logDebug;
 
                 univ_unlock_footer: "© 2026 Charles Gustav & Google Flow Music.",
 
-                univ_wrapped_title: "28E Replay · 2026",
+                univ_wrapped_title: "28E Replay 2026",
 
                 univ_wrapped_subtitle: "Tu resumen anual interactivo de 2026: 100,121 mensajes, rachas, récords y momentos.",
 
