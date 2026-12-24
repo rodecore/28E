@@ -530,20 +530,20 @@
     .hof-tab.is-on::before { transform: scaleY(1); }
     .hof-feature {
       position: relative;
-      overflow: hidden;
       border-left: 6px solid var(--hof-col, #ff6ad5);
       padding: 12px 6px 12px clamp(20px, 3vw, 34px);
       will-change: transform, opacity;
     }
     .hof-ghost {
       position: absolute;
-      right: -10px;
-      top: -18px;
-      font: 900 clamp(7.5rem, 19vw, 12.5rem)/0.82 var(--font-sans);
+      right: 8px;
+      top: 0;
+      font: 900 clamp(6.8rem, 17vw, 11.5rem)/0.96 var(--font-sans);
       letter-spacing: -0.07em;
       color: var(--hof-col, #ff6ad5);
       opacity: 0.14;
       pointer-events: none;
+      user-select: none;
     }
     .hof-kicker {
       display: inline-flex;
@@ -578,7 +578,7 @@
     .hof-hero {
       font-size: clamp(3.3rem, 9.6vw, 5.8rem);
       font-weight: 900;
-      line-height: 0.88;
+      line-height: 1;
       letter-spacing: -0.06em;
       font-variant-numeric: tabular-nums;
       color: #0a0a0a;
@@ -592,7 +592,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       opacity: 0.65;
-      margin-top: 6px;
+      margin-top: 12px;
       position: relative;
       z-index: 2;
     }
