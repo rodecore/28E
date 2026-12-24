@@ -430,166 +430,163 @@
       border-bottom: 1.5px solid currentColor;
     }
 
-    /* ── Slide 03: Luxury Stacked 3D Collectible Cards (5 visible deck!) ── */
-    .deck-viewport {
-      position: relative;
-      width: min(312px, 78vw);
-      height: min(428px, 56vh);
-      perspective: 1400px;
-      margin: 4px auto 2px;
-    }
-    .c-card {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      transform-style: preserve-3d;
-      cursor: pointer;
-      will-change: transform, opacity;
-      touch-action: pan-y;
-    }
-    .c-inner {
-      position: relative;
+    /* ── Slide 03: Full-Bleed Top 5 Hall of Fame Showcase (NO card stack!) ── */
+    .hof-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
       width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      will-change: transform;
+      max-width: 860px;
+      gap: clamp(18px, 4vw, 44px);
+      align-items: center;
+      text-align: left;
     }
-    .c-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 22px;
-      overflow: hidden;
+    .hof-rail {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
+      border-top: 2px solid #0a0a0a;
+    }
+    .hof-tab {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 10px 13px 14px;
+      border: none;
+      border-bottom: 1px solid rgba(10, 10, 10, 0.2);
+      background: transparent;
+      color: rgba(10, 10, 10, 0.56);
+      font: 800 1.05rem/1.1 var(--font-sans);
+      letter-spacing: -0.025em;
       text-align: left;
-      box-shadow: 0 26px 52px rgba(0, 0, 0, 0.24);
+      cursor: pointer;
     }
-    .c-back { transform: rotateY(180deg); }
-    .c-watermark {
-      position: absolute;
-      right: -14px;
-      top: 42px;
-      font: 900 180px/0.8 var(--font-sans);
-      letter-spacing: -0.07em;
-      opacity: 0.08;
-      pointer-events: none;
-      color: #fff;
+    .hof-tab small {
+      font: 700 10px/1 var(--font-mono);
+      opacity: 0.7;
     }
-    .c-stripe {
+    .hof-tab::before {
+      content: '';
       position: absolute;
       left: 0;
-      right: 0;
-      height: 6px;
       top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--tab-col, #0a0a0a);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
     }
-    .c-foil {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(125deg, transparent 22%, rgba(255,255,255,0.22) 45%, rgba(255,255,255,0.04) 55%, transparent 78%);
-      background-size: 220% 220%;
-      background-position: var(--fx, 50%) var(--fy, 50%);
-      mix-blend-mode: overlay;
-      opacity: 0.72;
+    .hof-tab.is-on {
+      color: #0a0a0a;
+      background: rgba(10, 10, 10, 0.055);
+      padding-left: 18px;
     }
-    .c-reg {
+    .hof-tab.is-on::before { transform: scaleY(1); }
+    .hof-feature {
       position: relative;
-      z-index: 2;
-      display: flex;
+      overflow: hidden;
+      border-left: 6px solid var(--hof-col, #ff6ad5);
+      padding: 12px 6px 12px clamp(20px, 3vw, 34px);
+      will-change: transform, opacity;
+    }
+    .hof-ghost {
+      position: absolute;
+      right: -10px;
+      top: -18px;
+      font: 900 clamp(7.5rem, 19vw, 12.5rem)/0.82 var(--font-sans);
+      letter-spacing: -0.07em;
+      color: var(--hof-col, #ff6ad5);
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .hof-kicker {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      font: 700 10px/1 var(--font-mono);
+      gap: 10px;
+      font: 700 10.5px/1 var(--font-mono);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-    }
-    .c-corners {
-      position: absolute;
-      inset: 12px;
-      pointer-events: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-    }
-    .c-body { position: relative; z-index: 2; }
-    .c-title {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: clamp(1.7rem, 5vw, 2.2rem);
-      line-height: 1;
-      color: #fff;
-    }
-    .c-hero {
-      font-size: clamp(2.85rem, 11vw, 4.1rem);
-      font-weight: 900;
-      line-height: 0.9;
-      letter-spacing: -0.055em;
-      font-variant-numeric: tabular-nums;
-      margin-top: 8px;
-    }
-    .c-sub {
-      font: 700 10px/1 var(--font-mono);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      color: #0a0a0a;
       opacity: 0.72;
-      margin-top: 6px;
-    }
-    .c-meta-grid {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      padding-top: 12px;
-      gap: 12px;
     }
-    .c-meta-item small {
-      display: block;
-      font: 700 8.5px/1 var(--font-mono);
+    .hof-kicker b {
+      background: #0a0a0a;
+      color: #f4f1ea;
+      padding: 4px 8px;
+      font-size: 9.5px;
       letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0.6;
     }
-    .c-meta-item strong {
-      display: block;
-      margin-top: 4px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .deck-rail {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-    .deck-arrow {
-      border: none;
-      background: transparent;
+    .hof-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(2.1rem, 5.5vw, 3.2rem);
+      line-height: 0.98;
       color: #0a0a0a;
-      font: 900 20px/1 var(--font-sans);
-      cursor: pointer;
-      padding: 6px 10px;
-      opacity: 0.78;
+      margin-top: 10px;
+      position: relative;
+      z-index: 2;
     }
-    .deck-dots { display: inline-flex; gap: 7px; align-items: center; }
-    .deck-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 99px;
-      background: rgba(10, 10, 10, 0.25);
-      cursor: pointer;
-      border: none;
-      padding: 0;
+    .hof-hero {
+      font-size: clamp(3.3rem, 9.6vw, 5.8rem);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.06em;
+      font-variant-numeric: tabular-nums;
+      color: #0a0a0a;
+      margin-top: 8px;
+      position: relative;
+      z-index: 2;
+      text-shadow: 4px 4px 0 var(--hof-col, #ff6ad5);
     }
-    .deck-dot.is-on { width: 24px; background: #0a0a0a; }
-    .deck-hint {
-      font: 700 10px/1 var(--font-mono);
+    .hof-unit {
+      font: 700 11px/1 var(--font-mono);
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      opacity: 0.65;
+      margin-top: 6px;
+      position: relative;
+      z-index: 2;
+    }
+    .hof-desc {
+      margin-top: 14px;
+      max-width: 460px;
+      font-size: 0.95rem;
+      line-height: 1.46;
+      font-weight: 600;
+      color: rgba(10, 10, 10, 0.78);
+      position: relative;
+      z-index: 2;
+    }
+    .hof-stats {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1.5px solid #0a0a0a;
+      position: relative;
+      z-index: 2;
+    }
+    .hof-stat {
+      padding: 11px 10px 10px 0;
+      border-bottom: 1px solid rgba(10, 10, 10, 0.16);
+    }
+    .hof-stat:nth-child(even) { padding-left: 14px; border-left: 1px solid rgba(10, 10, 10, 0.16); }
+    .hof-stat small {
+      display: block;
+      font: 700 9px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       opacity: 0.56;
+    }
+    .hof-stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0a0a0a;
     }
 
     /* ── Slide 04: Interactive Quiz (Clean Hairline Rows) ── */
@@ -960,54 +957,97 @@
     .sig-side small { font: 700 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.72; }
     .sig-glyphs { font-size: 1.65rem; letter-spacing: 0.1em; }
 
-    /* ── Slide 08: Book & Timeline ── */
+    /* ── Slide 08: Collector Hardcover Book & Chapter Ledger ── */
+    .book-wedge {
+      position: absolute;
+      left: -10%;
+      bottom: -24%;
+      width: 48vw;
+      height: 44vh;
+      background: #0a0a0a;
+      transform: rotate(14deg);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
     .book-grid {
       display: grid;
-      grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
-      gap: 28px;
+      grid-template-columns: minmax(0, 232px) minmax(0, 1fr);
+      gap: clamp(24px, 4.5vw, 52px);
       align-items: center;
       width: 100%;
-      max-width: 720px;
+      max-width: 800px;
       text-align: left;
     }
     .book-cover {
-      aspect-ratio: 3 / 4.25;
-      border-radius: 4px 14px 14px 4px;
-      background: #0a0a0a;
+      position: relative;
+      aspect-ratio: 3 / 4.28;
+      border-radius: 4px 12px 12px 4px;
+      background: linear-gradient(155deg, #161618 0%, #09090b 65%);
       color: #f4f1ea;
-      padding: 22px 18px;
+      padding: 24px 20px 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: -12px 18px 34px rgba(0, 0, 0, 0.28), inset 6px 0 0 #ffd400;
-      transform: rotate(-2.5deg);
+      overflow: hidden;
+      /* Realistic stacked paper page-block thickness on right & bottom */
+      box-shadow:
+        inset 14px 0 18px rgba(0, 0, 0, 0.55),
+        inset 5px 0 0 #ffd400,
+        4px 4px 0 #f4f1ea,
+        7px 7px 0 #d8d1c2,
+        10px 10px 0 #f4f1ea,
+        13px 13px 0 #c9c1b0,
+        -16px 26px 46px rgba(0, 0, 0, 0.36);
+      transform: rotate(-3deg);
+      will-change: transform;
+    }
+    .book-cover-top {
+      display: flex;
+      justify-content: space-between;
+      font: 700 8.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.65;
     }
     .book-cover h3 {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.7rem;
-      line-height: 1.02;
+      font-size: 2rem;
+      line-height: 0.98;
       color: #ffd400;
+    }
+    .book-obi {
+      margin: 0 -20px;
+      padding: 13px 20px;
+      background: #ffd400;
+      color: #0a0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 900 10px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
     .tl-list {
       position: relative;
       display: flex;
       flex-direction: column;
-      padding-left: 24px;
+      padding-left: 26px;
     }
     .tl-track {
       position: absolute;
       left: 6px;
-      top: 12px;
-      bottom: 12px;
+      top: 16px;
+      bottom: 16px;
       width: 2px;
-      background: rgba(10, 10, 10, 0.2);
+      background: rgba(10, 10, 10, 0.22);
     }
     .tl-fill {
       position: absolute;
       left: 6px;
-      top: 12px;
-      bottom: 12px;
+      top: 16px;
+      bottom: 16px;
       width: 2px;
       background: #0a0a0a;
       transform-origin: top center;
@@ -1015,17 +1055,17 @@
     }
     .tl-row {
       position: relative;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 4px;
-      border-bottom: 1px solid rgba(10, 10, 10, 0.16);
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 6px;
+      border-bottom: 1px solid rgba(10, 10, 10, 0.18);
     }
     .tl-row::before {
       content: '';
       position: absolute;
-      left: -21px;
+      left: -23px;
       top: 50%;
       width: 8px;
       height: 8px;
@@ -1033,10 +1073,37 @@
       background: #0a0a0a;
       transform: translateY(-50%);
     }
-    .tl-row.is-final { background: #0a0a0a; color: #ffd400; padding: 11px 12px; border-bottom: none; margin-top: 4px; }
-    .tl-row.is-final::before { background: #ffd400; left: -21px; }
-    .tl-row strong { font: 700 13px/1 var(--font-mono); }
-    .tl-row span { font-size: 11.5px; font-weight: 700; opacity: 0.78; text-align: right; }
+    .tl-roman {
+      font: 700 10px/1 var(--font-mono);
+      opacity: 0.55;
+    }
+    .tl-main strong {
+      display: block;
+      font: 900 14.5px/1.1 var(--font-sans);
+      letter-spacing: -0.02em;
+    }
+    .tl-main em {
+      display: block;
+      margin-top: 2px;
+      font: 500 11.5px/1.2 var(--font-serif);
+      font-style: italic;
+      opacity: 0.72;
+    }
+    .tl-date {
+      font: 700 10.5px/1.3 var(--font-mono);
+      opacity: 0.72;
+      text-align: right;
+    }
+    .tl-row.is-final {
+      background: #0a0a0a;
+      color: #ffd400;
+      padding: 12px 12px;
+      border-bottom: none;
+      margin-top: 6px;
+    }
+    .tl-row.is-final .tl-main em { color: #f4f1ea; opacity: 0.85; }
+    .tl-row.is-final .tl-date { color: #f4f1ea; opacity: 0.85; }
+    .tl-row.is-final::before { background: #ffd400; left: -23px; box-shadow: 0 0 0 3px #0a0a0a; }
 
     /* ── Slide 09: Thermal Receipt Printer ── */
     .slot-bar {
@@ -1213,8 +1280,45 @@
     }
     .fin-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px; }
 
-    /* ── Edge Tap Zones (invisible navigation) ── */
-    .tap-zone { position: fixed; top: 68px; bottom: 0; width: 14vw; z-index: 6; cursor: pointer; }
+    /* ── Minimal Bare Edge Chevrons (no heavy pills or boxes!) ── */
+    .edge-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      width: 48px;
+      height: 88px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      opacity: 0.42;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .edge-nav.prev { left: clamp(4px, 1.5vw, 18px); }
+    .edge-nav.next { right: clamp(4px, 1.5vw, 18px); }
+    .edge-nav:disabled { opacity: 0; pointer-events: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .edge-nav:hover:not(:disabled) { opacity: 1; transform: translateY(-50%) scale(1.12); }
+    }
+    .edge-nav:active:not(:disabled) { transform: translateY(-50%) scale(0.92); }
+    .nav-whisper {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom, 10px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 44;
+      font: 700 9.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.42;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .tap-zone { position: fixed; top: 68px; bottom: 0; width: 10vw; z-index: 6; cursor: pointer; }
     .tap-left { left: 0; }
     .tap-right { right: 0; }
 
@@ -1269,9 +1373,37 @@
       .eco-prod:nth-child(odd) { border-left: none; }
       .eco-prod:nth-child(even) { border-left: 1px solid rgba(244,241,234,0.12); }
       .fin-slab { width: 84vw; height: 30vh; }
-      .book-grid { grid-template-columns: 1fr; gap: 16px; }
-      .book-cover { max-width: 170px; margin: 0 auto; aspect-ratio: 4 / 3; transform: rotate(-1deg); padding: 14px; }
-      .book-cover h3 { font-size: 1.25rem; }
+      .hof-wrap { grid-template-columns: 1fr; gap: 14px; }
+      .hof-rail { flex-direction: row; overflow-x: auto; border-top: none; border-bottom: 1.5px solid #0a0a0a; scrollbar-width: none; }
+      .hof-rail::-webkit-scrollbar { display: none; }
+      .hof-tab { flex: 0 0 auto; width: auto; padding: 10px 12px; border-bottom: none; font-size: 0.88rem; gap: 6px; white-space: nowrap; }
+      .hof-tab::before { top: auto; left: 0; right: 0; bottom: 0; height: 4px; width: auto; transform: scaleX(0); }
+      .hof-tab.is-on { padding-left: 12px; }
+      .hof-tab.is-on::before { transform: scaleX(1); }
+      .hof-feature { border-left: none; border-top: 5px solid var(--hof-col, #ff6ad5); padding: 14px 4px 4px; }
+      .hof-hero { font-size: 3.1rem; }
+      .hof-stats { margin-top: 12px; }
+      .book-wedge { width: 78vw; height: 28vh; }
+      .book-grid { grid-template-columns: 1fr; gap: 38px; }
+      .book-cover {
+        max-width: 184px;
+        margin: 0 auto 6px;
+        aspect-ratio: 4 / 3.45;
+        padding: 14px 14px 0;
+        box-shadow:
+          inset 10px 0 14px rgba(0, 0, 0, 0.52),
+          3px 3px 0 #f4f1ea,
+          5px 5px 0 #d8d1c2,
+          8px 8px 0 #f4f1ea,
+          10px 10px 0 #c9c1b0,
+          -10px 18px 30px rgba(0, 0, 0, 0.34);
+      }
+      .book-cover h3 { font-size: 1.38rem; }
+      .book-cover p { margin-top: 5px !important; font-size: 10px !important; line-height: 1.22; }
+      .book-obi { margin: 0 -14px; padding: 8px 14px; font-size: 8.5px; }
+      .tl-row { padding: 7px 4px; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; }
+      .edge-nav { display: none; }
+      .nav-whisper { display: block; bottom: 10px; opacity: 0.45; }
       .phase-strip { grid-template-columns: repeat(2, 1fr); }
       .phase-col:nth-child(3) { border-left: none; border-top: 1px solid rgba(244, 241, 234, 0.12); }
       .phase-col:nth-child(4) { border-top: 1px solid rgba(244, 241, 234, 0.12); }
@@ -1315,6 +1447,14 @@
 
     <div class="tap-zone tap-left" id="tap-left" aria-hidden="true"></div>
     <div class="tap-zone tap-right" id="tap-right" aria-hidden="true"></div>
+
+    <button type="button" class="edge-nav prev" id="edge-prev" aria-label="Capítulo anterior">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="edge-nav next" id="edge-next" aria-label="Siguiente capítulo">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="nav-whisper" id="nav-whisper">← → · desliza · barra superior</div>
 
     <main id="deck" aria-live="polite"></main>
   </div>
@@ -1594,20 +1734,14 @@
           </div>
         </section>
 
-        <!-- 03: Luxury Stacked 3D Collectible Cards -->
+        <!-- 03: Top 5 Hall of Fame Brutalist Showcase -->
         <section class="slide" data-idx="3">
-          <div class="scene" style="gap:10px;">
-            <div class="eyebrow anim-el">03 — TOP 5 CARTAS</div>
-            <h2 class="hero-title" style="font-size:clamp(1.65rem,4.6vw,2.55rem);">
-              <span class="k-mask"><span class="k-line">Toca para <em>voltear.</em></span></span>
-            </h2>
-            <div class="deck-viewport anim-el" id="deck-viewport"></div>
-            <div class="deck-rail anim-el">
-              <button type="button" class="deck-arrow" id="dc-prev" aria-label="Anterior">←</button>
-              <div class="deck-dots" id="dc-dots"></div>
-              <button type="button" class="deck-arrow" id="dc-next" aria-label="Siguiente">→</button>
+          <div class="scene" style="gap:18px;max-width:860px;">
+            <div class="eyebrow anim-el">03 — HALL OF FAME · TOP 5</div>
+            <div class="hof-wrap anim-el">
+              <div class="hof-rail" id="hof-rail" role="tablist" aria-label="Top 5 récords"></div>
+              <div class="hof-feature" id="hof-feature"></div>
             </div>
-            <div class="deck-hint anim-el">Desliza o pulsa la carta</div>
           </div>
         </section>
 
@@ -1717,26 +1851,37 @@
           </div>
         </section>
 
-        <!-- 08: Your Year as a Book -->
+        <!-- 08: Collector Hardcover Book & Chapter Ledger -->
         <section class="slide" data-idx="8">
-          <div class="scene">
+          <div class="book-wedge" aria-hidden="true"></div>
+          <div class="scene" style="gap:18px;max-width:840px;">
             <div class="eyebrow anim-el">08 — TU 2026 COMO LIBRO</div>
             <div class="book-grid">
-              <div class="book-cover anim-el">
-                <span style="font:700 9px/1 var(--font-mono);letter-spacing:0.14em;opacity:0.65;">28E EDITIONS · 2026</span>
-                <div>
-                  <h3>100,121 Líneas</h3>
-                  <p style="font-size:11.5px;margin-top:8px;opacity:0.72;">en ${t.calendarDays} días.</p>
+              <div class="book-cover anim-el" id="book-cover">
+                <div class="book-cover-top">
+                  <span>28E PRESS</span>
+                  <span>VOL. 01</span>
                 </div>
-                <span style="font:700 10px/1 var(--font-mono);color:#ffd400;">C &amp; Y</span>
+                <div>
+                  <h3>100,121<br>Líneas</h3>
+                  <p style="font-size:11.5px;margin-top:8px;opacity:0.7;">${t.calendarDays} días · ${fmt(t.words)} palabras.</p>
+                </div>
+                <div class="book-obi">
+                  <span>C &amp; Y</span>
+                  <span>ED. 2026</span>
+                </div>
               </div>
               <div class="tl-list" id="tl-list">
                 <div class="tl-track"></div>
                 <div class="tl-fill" id="tl-fill"></div>
-                ${d.milestones.map((m) => `
+                ${d.milestones.map((m, i) => `
                   <div class="tl-row ${m.number === 100000 ? 'is-final' : ''}">
-                    <strong>${esc(m.display)}</strong>
-                    <span>${esc(m.date)} · ${esc(m.sender)}</span>
+                    <span class="tl-roman">${['I','II','III','IV','V','VI'][i] || i+1}</span>
+                    <div class="tl-main">
+                      <strong>${esc(m.display)}</strong>
+                      <em>${esc(m.chapter || '')}</em>
+                    </div>
+                    <span class="tl-date">${esc(m.date)}<br>${esc(m.sender)}</span>
                   </div>
                 `).join('')}
               </div>
@@ -1968,140 +2113,69 @@
         .to('#sp-peak-guide, #sp-peak-pin', { opacity: 1, duration: 0.42, ease: 'back.out(1.6)' }, 1.0);
     }
 
-    // ── Stacked 3D Collectible Trading Cards (GSAP physics!) ──
+    // ── Top 5 Hall of Fame Brutalist Showcase (replaces card stack) ──
     function buildTradingDeck(cards) {
-      const vp = document.getElementById('deck-viewport');
-      const dots = document.getElementById('dc-dots');
-      if (!vp) return;
-
-      vp.innerHTML = cards.map((c, i) => `
-        <div class="c-card" data-ci="${i}">
-          <div class="c-inner">
-            <div class="c-face c-front" style="background: radial-gradient(circle at 86% 12%, ${c.accent}52, transparent 54%), ${c.bg}; color:#f4f1ea;">
-              <div class="c-stripe" style="background:${c.accent};"></div>
-              <div class="c-corners"></div>
-              <div class="c-foil"></div>
-              <div class="c-watermark">${esc(c.rank.replace('#', ''))}</div>
-              <div class="c-reg">
-                <span style="color:${c.accent};">${esc(c.rank)} · ${esc(c.tag)}</span>
-                <span style="color:#fff;">PWR ${c.power}</span>
-              </div>
-              <div class="c-body">
-                <div class="c-title">${esc(c.title)}</div>
-                <div class="c-hero" style="color:${c.accent};">${esc(c.hero)}</div>
-                <div class="c-sub">${esc(c.heroLabel)}</div>
-              </div>
-              <div class="c-meta-grid">
-                ${c.frontStats.map(([k, v]) => `<div class="c-meta-item"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}
-              </div>
-            </div>
-            <div class="c-face c-back" style="background: linear-gradient(155deg, ${c.accent}, ${c.bg} 78%); color:#f4f1ea;">
-              <div class="c-corners"></div>
-              <div class="c-foil"></div>
-              <div class="c-reg">
-                <span style="color:#fff;opacity:0.9;">${esc(c.rank)} · REVERSO</span>
-                <span style="color:#fff;">28E 2026</span>
-              </div>
-              <div class="c-body">
-                <div class="c-title" style="font-size:1.85rem;">${esc(c.backTitle)}</div>
-                <p style="font-size:0.86rem;line-height:1.48;margin-top:12px;font-weight:600;opacity:0.94;">${esc(c.backBody)}</p>
-              </div>
-              <div class="c-meta-grid">
-                ${c.backStats.map(([k, v]) => `<div class="c-meta-item"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}
-              </div>
-            </div>
-          </div>
-        </div>
+      const railEl = document.getElementById('hof-rail');
+      if (!railEl) return;
+      railEl.innerHTML = cards.map((c, i) => `
+        <button type="button" class="hof-tab ${i === 0 ? 'is-on' : ''}" data-hi="${i}" style="--tab-col:${c.accent};" role="tab">
+          <small>${esc(c.rank.replace('#', ''))}</small>
+          <span>${esc(c.title)}</span>
+        </button>
       `).join('');
-
-      dots.innerHTML = cards.map((_, i) => `<button type="button" class="deck-dot ${i === 0 ? 'is-on' : ''}" data-di="${i}" aria-label="Carta ${i + 1}"></button>`).join('');
-      dots.querySelectorAll('.deck-dot').forEach((dot) => {
-        dot.addEventListener('click', (e) => { e.stopPropagation(); jumpCard(Number(dot.dataset.di)); });
-      });
-
-      document.getElementById('dc-prev').addEventListener('click', (e) => { e.stopPropagation(); cycleCard(-1); });
-      document.getElementById('dc-next').addEventListener('click', (e) => { e.stopPropagation(); cycleCard(1); });
-
-      vp.querySelectorAll('.c-card').forEach((cardEl) => {
-        cardEl.addEventListener('click', (e) => {
+      railEl.querySelectorAll('.hof-tab').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (Number(cardEl.dataset.ci) === cardIdx) flipCard();
-        });
-        cardEl.addEventListener('mousemove', (e) => {
-          if (Number(cardEl.dataset.ci) !== cardIdx || reduced) return;
-          const r = cardEl.getBoundingClientRect();
-          const fx = ((e.clientX - r.left) / r.width) * 100;
-          const fy = ((e.clientY - r.top) / r.height) * 100;
-          cardEl.style.setProperty('--fx', `${fx.toFixed(1)}%`);
-          cardEl.style.setProperty('--fy', `${fy.toFixed(1)}%`);
+          selectHof(Number(btn.dataset.hi), true);
         });
       });
-
-      layoutCardStack(false);
+      selectHof(0, false);
     }
 
-    function layoutCardStack(animate = true) {
-      const cards = Array.from(document.querySelectorAll('#deck-viewport .c-card'));
-      const total = cards.length;
-      cards.forEach((el, i) => {
-        const rel = (i - cardIdx + total) % total;
-        const inner = el.querySelector('.c-inner');
-        if (rel !== 0 && inner) gsap.set(inner, { rotationY: 0 });
-        const props = rel === 0
-          ? { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, zIndex: 50 }
-          : rel === 1
-            ? { x: 26, y: 8, scale: 0.94, rotation: 5.5, opacity: 0.92, zIndex: 40 }
-            : rel === 2
-              ? { x: -24, y: 14, scale: 0.89, rotation: -5, opacity: 0.72, zIndex: 30 }
-              : { x: 0, y: 22, scale: 0.84, rotation: 0, opacity: 0, zIndex: 10 };
-        if (animate && !reduced) {
-          gsap.to(el, { ...props, duration: 0.48, ease: 'power3.out' });
-        } else {
-          gsap.set(el, props);
-        }
-      });
-      document.querySelectorAll('#dc-dots .deck-dot').forEach((d, i) => d.classList.toggle('is-on', i === cardIdx));
-    }
+    function selectHof(idx, animate = true) {
+      if (!DATA) return;
+      const cards = DATA.tradingCards;
+      const dir = idx >= cardIdx ? 1 : -1;
+      cardIdx = (idx + cards.length) % cards.length;
+      const c = cards[cardIdx];
+      const feat = document.getElementById('hof-feature');
+      if (!feat) return;
 
-    function cycleCard(dir) {
-      if (cardBusy || !DATA) return;
-      cardBusy = true;
-      cardFlipped = false;
-      const cards = Array.from(document.querySelectorAll('#deck-viewport .c-card'));
-      const out = cards[cardIdx];
-      cardIdx = (cardIdx + dir + cards.length) % cards.length;
-      if (reduced) {
-        layoutCardStack(false);
-        cardBusy = false;
+      document.querySelectorAll('#hof-rail .hof-tab').forEach((t, i) => t.classList.toggle('is-on', i === cardIdx));
+      feat.style.setProperty('--hof-col', c.accent);
+
+      const allStats = [...c.frontStats, ...c.backStats.slice(0, 2)];
+      const paint = () => {
+        feat.innerHTML = `
+          <div class="hof-ghost">${esc(c.rank.replace('#', ''))}</div>
+          <div class="hof-kicker"><b>${esc(c.rank)}</b><span>${esc(c.tag)} · PWR ${c.power}</span></div>
+          <div class="hof-name">${esc(c.title)}</div>
+          <div class="hof-hero">${esc(c.hero)}</div>
+          <div class="hof-unit">${esc(c.heroLabel)}</div>
+          <p class="hof-desc">${esc(c.backBody)}</p>
+          <div class="hof-stats">
+            ${allStats.map(([k, v]) => `<div class="hof-stat"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}
+          </div>
+        `;
+      };
+
+      if (!animate || reduced) {
+        paint();
         return;
       }
-      gsap.to(out, {
-        x: dir > 0 ? -190 : 190,
-        rotation: dir > 0 ? -14 : 14,
-        opacity: 0,
-        scale: 0.92,
-        duration: 0.24,
-        ease: 'power2.in',
+      gsap.killTweensOf(feat);
+      gsap.to(feat, {
+        x: -22 * dir, opacity: 0, duration: 0.14, ease: 'power2.in',
         onComplete: () => {
-          layoutCardStack(true);
-          cardBusy = false;
+          paint();
+          gsap.fromTo(feat, { x: 28 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: 'power3.out' });
         }
       });
     }
 
-    function jumpCard(idx) {
-      if (idx === cardIdx) return;
-      cardFlipped = false;
-      cardIdx = idx;
-      layoutCardStack(true);
-    }
-
-    function flipCard() {
-      const card = document.querySelector(`#deck-viewport .c-card[data-ci="${cardIdx}"] .c-inner`);
-      if (!card) return;
-      cardFlipped = !cardFlipped;
-      gsap.to(card, { rotationY: cardFlipped ? 180 : 0, duration: reduced ? 0.15 : 0.62, ease: 'power3.out' });
-    }
+    function layoutCardStack(animate = true) { selectHof(cardIdx, animate); }
+    function cycleCard(dir) { selectHof((cardIdx + dir + DATA.tradingCards.length) % DATA.tradingCards.length, true); }
+    function flipCard() { cycleCard(1); }
 
     // ── Polar 24h Clock Canvas (GSAP animated sweep) ──
     function drawPolarClock(tl) {
@@ -2219,7 +2293,8 @@
       } else if (idx === 2) {
         slideTL.add(() => playSprintSVG(), 0.15);
       } else if (idx === 3) {
-        layoutCardStack(true);
+        slideTL.fromTo(slide.querySelectorAll('#hof-rail .hof-tab'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, stagger: 0.05, ease: 'power3.out' }, 0.08);
+        slideTL.fromTo('#hof-feature', { x: 32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 0.14);
       } else if (idx === 5) {
         drawPolarClock(slideTL);
       } else if (idx === 6) {
@@ -2237,8 +2312,10 @@
           ambientLoops.push(gsap.to(b, { x: i % 2 === 0 ? 36 : -36, y: i === 1 ? -28 : 28, duration: 5.5 + i * 1.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         });
       } else if (idx === 8) {
+        slideTL.fromTo('#book-cover', { rotate: -9, x: -32, opacity: 0 }, { rotate: -3, x: 0, opacity: 1, duration: 0.64, ease: 'back.out(1.4)' }, 0.06);
         slideTL.fromTo('#tl-fill', { scaleY: 0 }, { scaleY: 1, duration: 0.85, ease: 'power3.out' }, 0.14);
-        slideTL.fromTo(slide.querySelectorAll('.tl-row'), { x: 22, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, stagger: 0.07, ease: 'power3.out' }, 0.18);
+        slideTL.fromTo(slide.querySelectorAll('.tl-row'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, stagger: 0.065, ease: 'power3.out' }, 0.16);
+        ambientLoops.push(gsap.to('#book-cover', { y: -7, rotate: -1.8, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
       } else if (idx === 9) {
         slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.78, ease: 'power3.out' }, 0.08);
         slideTL.fromTo('#rc-sheet', { y: -14 }, { y: 0, duration: 0.72, ease: 'power3.out' }, 0.08);
@@ -2271,6 +2348,12 @@
         s.classList.toggle('is-done', i < idx);
         s.classList.toggle('is-current', i === idx);
       });
+      const ep = document.getElementById('edge-prev');
+      const en = document.getElementById('edge-next');
+      const wh = document.getElementById('nav-whisper');
+      if (ep) ep.disabled = idx === 0;
+      if (en) en.disabled = idx === THEMES.length - 1;
+      if (wh) wh.style.opacity = idx <= 1 ? '0.44' : '0';
     }
 
     function goTo(nextIdx, instant = false) {
@@ -2278,15 +2361,24 @@
       if (nextIdx === current && !instant) return;
       if (wipeTL) { wipeTL.kill(); wipeTL = null; }
 
+      const dir = nextIdx >= current ? 1 : -1;
       const prevEl = document.querySelector(`.slide[data-idx="${current}"]`);
       const nextEl = document.querySelector(`.slide[data-idx="${nextIdx}"]`);
       if (!nextEl) return;
 
       const swap = () => {
-        if (prevEl && prevEl !== nextEl) prevEl.classList.remove('is-active');
+        if (prevEl && prevEl !== nextEl) {
+          prevEl.classList.remove('is-active');
+          gsap.set(prevEl, { clearProps: 'transform,opacity' });
+        }
         nextEl.classList.add('is-active');
         current = nextIdx;
         applyTheme(current);
+        if (!instant && !reduced) {
+          gsap.fromTo(nextEl, { x: dir * 48, scale: 0.965 }, { x: 0, scale: 1, duration: 0.44, ease: 'power3.out' });
+        } else {
+          gsap.set(nextEl, { clearProps: 'transform,opacity' });
+        }
         enterSlide(current);
       };
 
@@ -2303,32 +2395,41 @@
       const bands = Array.from(bandsWrap.querySelectorAll('.wipe-band'));
       wipeLayer.style.visibility = 'visible';
 
+      if (prevEl && prevEl !== nextEl) {
+        gsap.to(prevEl, { x: -dir * 52, scale: 0.95, duration: 0.24, ease: 'power2.in' });
+      }
+
       if (th.wipe === 'circle') {
         bandsWrap.style.display = 'none';
         circle.style.display = 'block';
         circle.style.background = th.bg;
+        circle.style.left = dir > 0 ? '82%' : '18%';
+        circle.style.top = '50%';
         gsap.set(circle, { scale: 0.01, opacity: 1 });
         wipeTL = gsap.timeline({
           onComplete: () => { wipeLayer.style.visibility = 'hidden'; wipeTL = null; }
         })
-          .to(circle, { scale: 1.05, duration: 0.28, ease: 'power3.inOut' })
+          .to(circle, { scale: 1.18, duration: 0.32, ease: 'power3.inOut' })
           .add(swap)
-          .to(circle, { opacity: 0, duration: 0.22, ease: 'power2.out' });
+          .to(circle, { opacity: 0, duration: 0.24, ease: 'power2.out' });
       } else {
         circle.style.display = 'none';
         bandsWrap.style.display = 'flex';
         bands.forEach((b, i) => { b.style.background = i % 2 === 0 ? th.bg : th.accent; });
-        gsap.set(bands, { yPercent: 115 });
+        const ordered = dir > 0 ? bands.slice().reverse() : bands;
+        gsap.set(ordered, { yPercent: dir > 0 ? 115 : -115 });
         wipeTL = gsap.timeline({
           onComplete: () => { wipeLayer.style.visibility = 'hidden'; wipeTL = null; }
         })
-          .to(bands, { yPercent: 0, duration: 0.26, stagger: 0.025, ease: 'power3.inOut' })
+          .to(ordered, { yPercent: 0, duration: 0.28, stagger: 0.028, ease: 'power3.inOut' })
           .add(swap)
-          .to(bands, { yPercent: -115, duration: 0.28, stagger: 0.025, ease: 'power3.inOut' });
+          .to(ordered, { yPercent: dir > 0 ? -115 : 115, duration: 0.3, stagger: 0.028, ease: 'power3.inOut' });
       }
     }
 
-    // ── Navigation (edge taps, swipe, wheel, keys, gamepad) ──
+    // ── Navigation (edge chevrons, edge taps, swipe, wheel, keys, gamepad) ──
+    document.getElementById('edge-prev').addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
+    document.getElementById('edge-next').addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
     document.getElementById('tap-left').addEventListener('click', () => goTo(current - 1));
     document.getElementById('tap-right').addEventListener('click', () => goTo(current + 1));
     document.getElementById('btn-home').addEventListener('click', () => { window.location.href = 'index.html'; });
@@ -2404,7 +2505,7 @@
       if (window.GamepadLite28E) {
         window.GamepadLite28E.init({
           getPrompts: (g) => current === 3
-            ? [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Carta' }, { key: g.confirm, label: 'Voltear' }, { key: g.back, label: 'Salir' }]
+            ? [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Siguiente' }, { key: g.back, label: 'Salir' }]
             : current === 11
               ? [{ key: g.confirm, label: 'Repetir' }, { key: g.back, label: 'Ir a 28E' }]
               : [{ key: g.dpadLR, label: 'Capítulo' }, { key: g.alt1, label: 'Audio' }, { key: g.back, label: 'Salir' }],
