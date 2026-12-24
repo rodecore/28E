@@ -1125,16 +1125,73 @@
     .tl-row.is-final .tl-date { color: #f4f1ea; opacity: 0.85; }
     .tl-row.is-final::before { background: #ffd400; left: -23px; box-shadow: 0 0 0 3px #0a0a0a; }
 
-    /* ── Slide 09: Wide Archival Thermal Ledger / Printer ── */
+    /* ── Slide 09: Realistic Interactive Thermal Printer & Ledger ── */
+    .rc-stage {
+      perspective: 1150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .rc-tilt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
     .slot-bar {
       width: min(748px, 92vw);
-      height: 11px;
-      border-radius: 99px;
-      background: linear-gradient(180deg, #1b1b1e 0%, #050506 100%);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      height: 22px;
+      padding: 0 14px;
+      border-radius: 7px 7px 4px 4px;
+      background: linear-gradient(180deg, #2d2d32 0%, #17171a 56%, #070708 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 6px 14px rgba(0, 0, 0, 0.24);
       position: relative;
       z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
+    .slot-bar::after {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 2px;
+      height: 4px;
+      border-radius: 99px;
+      background: #020203;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+    .rc-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1ed760;
+      box-shadow: 0 0 8px rgba(30, 215, 96, 0.85);
+      transform: translateY(-2px);
+      will-change: opacity, transform;
+    }
+    .rc-feed-btn {
+      border: none;
+      background: transparent;
+      color: rgba(244, 241, 234, 0.56);
+      font: 700 8px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 4px;
+      transform: translateY(-2px);
+      cursor: pointer;
+      transition: color 180ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rc-feed-btn:active { transform: translateY(-2px) scale(0.92); }
     .receipt-view {
       width: min(716px, 88vw);
       max-height: 78vh;
@@ -1142,12 +1199,15 @@
       margin-top: -3px;
       padding-bottom: 14px;
       scrollbar-width: none;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.13));
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.14));
     }
     .receipt-view::-webkit-scrollbar { display: none; }
     .receipt-sheet {
-      background: #fffefb;
-      color: #141414;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.03) 20px, rgba(0, 0, 0, 0) 44px),
+        linear-gradient(100deg, #f8f5ec 0%, #fffefb 24%, #fffefb 76%, #f4f0e4 100%);
+      color: #1c1c1e;
       padding: 18px 26px 26px;
       font: 500 10.5px/1.34 var(--font-mono);
       text-align: left;
@@ -1174,10 +1234,10 @@
       gap: 6px 14px;
       padding-bottom: 10px;
       margin-bottom: 12px;
-      border-bottom: 1.5px dashed #141414;
+      border-bottom: 1.5px dashed rgba(28, 28, 30, 0.72);
     }
     .rc-head strong { font-size: 13.5px; letter-spacing: 0.08em; }
-    .rc-head span { font-size: 9px; letter-spacing: 0.08em; opacity: 0.58; }
+    .rc-head span { font-size: 9px; letter-spacing: 0.08em; opacity: 0.56; }
     .rc-cols {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1185,7 +1245,7 @@
       position: relative;
     }
     .rc-col + .rc-col {
-      border-left: 1px dashed rgba(20, 20, 20, 0.24);
+      border-left: 1px dashed rgba(28, 28, 30, 0.24);
       padding-left: 28px;
     }
     .rc-sec {
@@ -1193,7 +1253,7 @@
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      opacity: 0.48;
+      opacity: 0.46;
       margin: 0 0 4px;
     }
     .rc-row {
@@ -1201,11 +1261,21 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
-      padding: 1.8px 0;
+      margin: 0 -6px;
+      padding: 1.8px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 160ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
     }
-    .rc-row span { opacity: 0.82; white-space: nowrap; }
+    .rc-row:active { transform: scale(0.985); }
+    .rc-row.is-marked {
+      background: linear-gradient(90deg, rgba(255, 212, 0, 0.36) 0%, rgba(255, 212, 0, 0.22) 100%);
+    }
+    .rc-row span { opacity: 0.84; white-space: nowrap; }
     .rc-row strong { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .rc-sep { border-top: 1px dashed rgba(20, 20, 20, 0.28); margin: 9px 0 8px; }
+    .rc-row.is-marked span { opacity: 1; font-weight: 700; }
+    .rc-sep { border-top: 1px dashed rgba(28, 28, 30, 0.26); margin: 9px 0 8px; }
     .rc-total-band {
       display: flex;
       justify-content: space-between;
@@ -1213,8 +1283,8 @@
       gap: 6px 20px;
       margin-top: 12px;
       padding: 7px 0;
-      border-top: 1.5px solid #141414;
-      border-bottom: 1.5px solid #141414;
+      border-top: 1.5px solid #1c1c1e;
+      border-bottom: 1.5px solid #1c1c1e;
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.05em;
@@ -1227,26 +1297,65 @@
       margin-top: 14px;
     }
     .rc-barcode {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 4px;
+      border: none;
+      background: transparent;
+      padding: 3px 4px;
+      margin: -3px -4px;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+      border-radius: 4px;
+      transition: background-color 160ms ease;
+    }
+    .rc-barcode-wrap {
+      position: relative;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .rc-scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: #ff2e3a;
+      box-shadow: 0 0 8px #ff2e3a, 0 0 14px rgba(255, 46, 58, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
     }
     .rc-barcode small {
       font-size: 8.5px;
       letter-spacing: 0.16em;
-      opacity: 0.52;
+      opacity: 0.56;
+      transition: color 180ms ease, opacity 180ms ease;
+    }
+    .rc-barcode.is-scanned small {
+      color: #0b8a3a;
+      opacity: 1;
+      font-weight: 800;
     }
     .rc-stamp {
       display: inline-block;
       padding: 6px 12px;
       border: 2.5px solid #0b8a3a;
+      outline: 1px dashed rgba(11, 138, 58, 0.48);
+      outline-offset: -4px;
+      border-radius: 2px;
+      background: transparent;
       color: #0b8a3a;
-      font-weight: 800;
-      font-size: 10.5px;
+      font: 800 10.5px/1 var(--font-mono);
       letter-spacing: 0.14em;
+      opacity: 0.88;
       transform: rotate(-3deg);
       flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
       will-change: transform, opacity;
     }
 
@@ -1608,6 +1717,9 @@
       .cta-btn:hover { opacity: 0.9; }
       .brand-link:hover { opacity: 1; }
       .prog-seg:not(.is-current):hover::before { opacity: 0.85; transform: scale(1.35); }
+      .rc-feed-btn:hover { color: #1ed760; }
+      .rc-row:not(.is-marked):hover { background-color: rgba(255, 212, 0, 0.14); }
+      .rc-barcode:hover { background-color: rgba(28, 28, 30, 0.045); }
       .cv-cta:hover { transform: translate(-2px, -2px); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 8px 8px 0 #1ed760; }
       .cv-cta:hover svg { transform: translateX(2px) scale(1.1); }
       .quiz-opt:hover:not(.is-correct):not(.is-wrong) { background: rgba(255, 255, 255, 0.1); padding-left: 18px; }
@@ -2187,9 +2299,16 @@
         <section class="slide" data-idx="9">
           <div class="scene" style="gap:0;max-width:780px;">
             <div class="eyebrow anim-el" style="margin-bottom:14px;"><span class="chap-no">09</span><span class="chap-name">Archivo oficial</span></div>
-            <div class="slot-bar anim-el"></div>
-            <div class="receipt-view">
-              <div class="receipt-sheet" id="rc-sheet">
+            <div class="rc-stage" id="rc-stage">
+              <div class="rc-tilt" id="rc-tilt">
+                <div class="slot-bar anim-el">
+                  <span class="rc-led" id="rc-led" aria-hidden="true"></span>
+                  <button type="button" class="rc-feed-btn" id="rc-reprint" title="Reimprimir ticket">
+                    FEED ↺
+                  </button>
+                </div>
+                <div class="receipt-view">
+                  <div class="receipt-sheet" id="rc-sheet">
                 <div class="rc-head">
                   <strong>28E REPLAY · EDICIÓN 2026</strong>
                   <span>FOLIO 28E-2026-${String(t.messages)} · ${esc(d.meta.spanLabel.toUpperCase())}</span>
@@ -2241,24 +2360,29 @@
                   <span>MSG #100,000: ${esc(t.hundredKDate.split(' · ')[0].toUpperCase())}</span>
                 </div>
                 <div class="rc-foot">
-                  <div class="rc-barcode rc-ln" aria-hidden="true">
-                    <svg width="164" height="30" viewBox="0 0 164 30" fill="#141414">
-                      <rect x="0" y="0" width="3" height="30"/><rect x="5" y="0" width="1.5" height="30"/><rect x="9" y="0" width="4" height="30"/>
-                      <rect x="15" y="0" width="1.5" height="30"/><rect x="20" y="0" width="2.5" height="30"/><rect x="25" y="0" width="4.5" height="30"/>
-                      <rect x="32" y="0" width="1.5" height="30"/><rect x="36" y="0" width="3" height="30"/><rect x="42" y="0" width="2" height="30"/>
-                      <rect x="47" y="0" width="4" height="30"/><rect x="54" y="0" width="1.5" height="30"/><rect x="58" y="0" width="3" height="30"/>
-                      <rect x="64" y="0" width="1.5" height="30"/><rect x="68" y="0" width="5" height="30"/><rect x="76" y="0" width="2" height="30"/>
-                      <rect x="81" y="0" width="1.5" height="30"/><rect x="85" y="0" width="3.5" height="30"/><rect x="91" y="0" width="2" height="30"/>
-                      <rect x="96" y="0" width="4" height="30"/><rect x="103" y="0" width="1.5" height="30"/><rect x="108" y="0" width="2.5" height="30"/>
-                      <rect x="113" y="0" width="4" height="30"/><rect x="120" y="0" width="1.5" height="30"/><rect x="124" y="0" width="3" height="30"/>
-                      <rect x="130" y="0" width="2" height="30"/><rect x="135" y="0" width="4.5" height="30"/><rect x="142" y="0" width="1.5" height="30"/>
-                      <rect x="146" y="0" width="3" height="30"/><rect x="152" y="0" width="2" height="30"/><rect x="157" y="0" width="1.5" height="30"/>
-                      <rect x="161" y="0" width="3" height="30"/>
-                    </svg>
-                    <small>28E · ${esc(d.meta.signature)} · ${String(t.messages)}</small>
-                  </div>
-                  <span class="rc-stamp" id="rc-stamp">VERIFICADO ✓</span>
+                  <button type="button" class="rc-barcode rc-ln" id="rc-barcode" aria-label="Escanear código de barras">
+                    <span class="rc-barcode-wrap">
+                      <svg width="164" height="30" viewBox="0 0 164 30" fill="#1c1c1e">
+                        <rect x="0" y="0" width="3" height="30"/><rect x="5" y="0" width="1.5" height="30"/><rect x="9" y="0" width="4" height="30"/>
+                        <rect x="15" y="0" width="1.5" height="30"/><rect x="20" y="0" width="2.5" height="30"/><rect x="25" y="0" width="4.5" height="30"/>
+                        <rect x="32" y="0" width="1.5" height="30"/><rect x="36" y="0" width="3" height="30"/><rect x="42" y="0" width="2" height="30"/>
+                        <rect x="47" y="0" width="4" height="30"/><rect x="54" y="0" width="1.5" height="30"/><rect x="58" y="0" width="3" height="30"/>
+                        <rect x="64" y="0" width="1.5" height="30"/><rect x="68" y="0" width="5" height="30"/><rect x="76" y="0" width="2" height="30"/>
+                        <rect x="81" y="0" width="1.5" height="30"/><rect x="85" y="0" width="3.5" height="30"/><rect x="91" y="0" width="2" height="30"/>
+                        <rect x="96" y="0" width="4" height="30"/><rect x="103" y="0" width="1.5" height="30"/><rect x="108" y="0" width="2.5" height="30"/>
+                        <rect x="113" y="0" width="4" height="30"/><rect x="120" y="0" width="1.5" height="30"/><rect x="124" y="0" width="3" height="30"/>
+                        <rect x="130" y="0" width="2" height="30"/><rect x="135" y="0" width="4.5" height="30"/><rect x="142" y="0" width="1.5" height="30"/>
+                        <rect x="146" y="0" width="3" height="30"/><rect x="152" y="0" width="2" height="30"/><rect x="157" y="0" width="1.5" height="30"/>
+                        <rect x="161" y="0" width="3" height="30"/>
+                      </svg>
+                      <span class="rc-scan-line" id="rc-scan-line" aria-hidden="true"></span>
+                    </span>
+                    <small id="rc-barcode-txt">28E · ${esc(d.meta.signature)} · ${String(t.messages)}</small>
+                  </button>
+                  <button type="button" class="rc-stamp" id="rc-stamp" aria-label="Sellar comprobante">VERIFICADO ✓</button>
                 </div>
+              </div>
+            </div>
               </div>
             </div>
           </div>
@@ -2363,6 +2487,89 @@
       document.getElementById('btn-sp-replay').addEventListener('click', (e) => { e.stopPropagation(); playSprintSVG(); });
       document.getElementById('btn-restart').addEventListener('click', () => goTo(0));
       document.getElementById('btn-exit-home').addEventListener('click', () => { window.location.href = 'index.html'; });
+
+      // Interactive Receipt: Highlighter rows, Re-stamp, Barcode Laser Scan, Feed Re-Print, 3D Paper Tilt
+      const rcStage = document.getElementById('rc-stage');
+      const rcTilt = document.getElementById('rc-tilt');
+      const rcLed = document.getElementById('rc-led');
+      const rcStamp = document.getElementById('rc-stamp');
+      const rcBarcode = document.getElementById('rc-barcode');
+      const rcBarcodeTxt = document.getElementById('rc-barcode-txt');
+      const rcScanLine = document.getElementById('rc-scan-line');
+      const rcReprint = document.getElementById('rc-reprint');
+      const baseBarcodeLabel = rcBarcodeTxt ? rcBarcodeTxt.textContent : '';
+      let rcScanTimer = null, stampIdx = 0;
+      const stampLabels = ['VERIFICADO ✓', 'ORIGINAL ✓', 'ARCHIVADO ✓'];
+
+      document.querySelectorAll('.slide[data-idx="9"] .rc-row').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          e.stopPropagation();
+          row.classList.toggle('is-marked');
+        });
+      });
+
+      if (rcStamp) {
+        rcStamp.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stampIdx = (stampIdx + 1) % stampLabels.length;
+          rcStamp.textContent = stampLabels[stampIdx];
+          const rot = -6 + Math.random() * 8;
+          gsap.fromTo(rcStamp, { scale: 1.32, y: -6, rotate: rot - 6, opacity: 0.7 }, { scale: 1, y: 0, rotate: rot, opacity: 0.9, duration: 0.34, ease: 'back.out(2.1)' });
+        });
+      }
+
+      if (rcBarcode && rcScanLine && rcBarcodeTxt) {
+        rcBarcode.addEventListener('click', (e) => {
+          e.stopPropagation();
+          gsap.killTweensOf(rcScanLine);
+          gsap.fromTo(rcScanLine, { y: 0, opacity: 1 }, { y: 28, duration: 0.42, ease: 'power2.inOut', repeat: 1, yoyo: true, onComplete: () => gsap.set(rcScanLine, { opacity: 0 }) });
+          if (rcLed) {
+            gsap.fromTo(rcLed, { opacity: 0.25 }, { opacity: 1, duration: 0.12, repeat: 5, yoyo: true });
+          }
+          rcBarcode.classList.add('is-scanned');
+          rcBarcodeTxt.textContent = `ESCANEADO · ${fmt(t.messages)} MSGS · ${d.meta.signature}`;
+          if (rcScanTimer) clearTimeout(rcScanTimer);
+          rcScanTimer = setTimeout(() => {
+            rcBarcode.classList.remove('is-scanned');
+            rcBarcodeTxt.textContent = baseBarcodeLabel;
+          }, 2400);
+        });
+      }
+
+      const playReceiptPrint = () => {
+        const s9 = document.querySelector('.slide[data-idx="9"]');
+        if (!s9 || reduced) return;
+        const tl = gsap.timeline();
+        if (rcLed) {
+          gsap.fromTo(rcLed, { opacity: 0.2 }, { opacity: 1, duration: 0.11, repeat: 9, yoyo: true });
+        }
+        tl.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0)
+          .fromTo('#rc-sheet', { y: -18 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0)
+          .fromTo(s9.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.08)
+          .fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.78);
+        return tl;
+      };
+      if (rcReprint) {
+        rcReprint.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.slide[data-idx="9"] .rc-row.is-marked').forEach((r) => r.classList.remove('is-marked'));
+          playReceiptPrint();
+        });
+      }
+
+      if (rcStage && rcTilt && !reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const rX = gsap.quickTo(rcTilt, 'rotationX', { duration: 0.42, ease: 'power3.out' });
+        const rY = gsap.quickTo(rcTilt, 'rotationY', { duration: 0.42, ease: 'power3.out' });
+        rcStage.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const b = rcStage.getBoundingClientRect();
+          const nx = (e.clientX - b.left) / b.width - 0.5;
+          const ny = (e.clientY - b.top) / b.height - 0.5;
+          rY(nx * 5.2);
+          rX(-ny * 3.8);
+        });
+        rcStage.addEventListener('pointerleave', () => { rX(0); rY(0); });
+      }
 
       // Quiz
       document.querySelectorAll('.quiz-opt').forEach((btn) => {
@@ -2735,7 +2942,9 @@
         slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0.06);
         slideTL.fromTo('#rc-sheet', { y: -16 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0.06);
         slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.14);
-        slideTL.fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 1, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.82);
+        slideTL.fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.82);
+        const led = document.getElementById('rc-led');
+        if (led) slideTL.add(() => { gsap.fromTo(led, { opacity: 0.2 }, { opacity: 1, duration: 0.11, repeat: 7, yoyo: true }); }, 0.06);
       } else if (idx === 10) {
         slideTL.fromTo('#eco-slash', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.82, ease: 'power4.out' }, 0);
         const isMob = window.innerWidth <= 640;
