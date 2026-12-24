@@ -2584,7 +2584,7 @@ var logDebug = window.logDebug;
                             type: 'wrapped',
                             emoji: '🎉',
                             title: t.univ_wrapped_title || '28E Replay 2026',
-                            desc: 'Resumen anual interactivo de 2026 · 100,121 mensajes',
+                            desc: 'Resumen anual del 2026',
                             badge: 'Ver Replay',
                             keys: ['replay', '28e replay', 'wrapped', '28e wrapped', 'resumen', '2026', 'stats', 'estadisticas', 'estadísticas', 'recuento'],
                             action: () => {
