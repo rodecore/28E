@@ -2279,8 +2279,8 @@
       gateAudioEl.currentTime = 0;
     }
 
-    // ── Silent Background Audio + Analyser + Repo SFX Engine (toggle with M / gamepad X) ──
-    let audioCtx = null, analyser = null, freqData = null, audioEnergy = 0, muted = false;
+    // ── Silent Background Audio + Low-Pass Focus Filter + Repo SFX Engine (M / gamepad X) ──
+    let audioCtx = null, analyser = null, musicFilter = null, musicGain = null, freqData = null, audioEnergy = 0, muted = false;
     function ensureAudioCtx() {
       if (!audioCtx) {
         try {
@@ -2290,6 +2290,26 @@
       }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
+    }
+
+    function setMusicFocus(freq = 20000, gainVal = 0.44, dur = 0.55) {
+      if (!audioCtx || !musicFilter || !musicGain) return;
+      try {
+        const now = audioCtx.currentTime;
+        musicFilter.frequency.cancelScheduledValues(now);
+        musicFilter.frequency.setValueAtTime(musicFilter.frequency.value, now);
+        musicFilter.frequency.exponentialRampToValueAtTime(Math.max(200, freq), now + dur);
+        musicGain.gain.cancelScheduledValues(now);
+        musicGain.gain.setValueAtTime(musicGain.gain.value, now);
+        musicGain.gain.linearRampToValueAtTime(gainVal, now + dur);
+      } catch (_) {}
+    }
+
+    function updateMusicFocusForSlide(idx) {
+      if (idx === 4 && !quizSolved) setMusicFocus(1100, 0.25, 0.55);
+      else if (idx === 9) setMusicFocus(1100, 0.25, 0.55);
+      else if (idx === 5) setMusicFocus(4200, 0.36, 0.55);
+      else setMusicFocus(20000, 0.44, 0.55);
     }
 
     const SFX_FILES = {
@@ -2307,7 +2327,12 @@
       revelacion: 'sounds/revelacion.wav',
       typing: 'sounds/typing.wav',
       seleccionsi: 'sounds/seleccionsi.wav',
-      celebration: 'sounds/celebration.wav'
+      celebration: 'sounds/celebration.wav',
+      modos: 'sounds/modos.wav',
+      colors: 'sounds/colors.wav',
+      scroll: 'sounds/scroll.wav',
+      flyin: 'sounds/flyin.wav',
+      launch: 'sounds/activity_launch.mp3'
     };
     const sfxBuffers = new Map();
     const sfxLastAt = new Map();
@@ -2332,12 +2357,14 @@
     function playSfx(name, vol = 0.34, opts = {}) {
       if (muted || gateOpen || !SFX_FILES[name]) return;
       const nowMs = performance.now();
-      const minGap = opts.minGap != null ? opts.minGap : 40;
-      if (nowMs - (sfxLastAt.get(name) || 0) < minGap) return;
-      sfxLastAt.set(name, nowMs);
+      const minGap = opts.minGap != null ? opts.minGap : 38;
+      const key = opts.key || name;
+      if (nowMs - (sfxLastAt.get(key) || 0) < minGap) return;
+      sfxLastAt.set(key, nowMs);
 
       const ctx = ensureAudioCtx();
       if (!ctx) return;
+      preloadSfx();
       const playBuf = (buf) => {
         if (!buf || muted || gateOpen) return;
         try {
@@ -2362,18 +2389,27 @@
       if (!analyser && ctx) {
         try {
           const src = ctx.createMediaElementSource(audioEl);
+          musicFilter = ctx.createBiquadFilter();
+          musicFilter.type = 'lowpass';
+          musicFilter.frequency.value = 20000;
+          musicFilter.Q.value = 0.8;
+          musicGain = ctx.createGain();
+          musicGain.gain.value = 0.44;
           analyser = ctx.createAnalyser();
           analyser.fftSize = 64;
           analyser.smoothingTimeConstant = 0.8;
           freqData = new Uint8Array(analyser.frequencyBinCount);
-          src.connect(analyser);
+          src.connect(musicFilter);
+          musicFilter.connect(musicGain);
+          musicGain.connect(analyser);
           analyser.connect(ctx.destination);
         } catch (_) {}
       }
       if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
       preloadSfx();
+      updateMusicFocusForSlide(current);
       audioEl.muted = false;
-      audioEl.volume = 0.42;
+      audioEl.volume = 1;
       audioEl.play().catch(() => {});
     }
     function toggleMute() {
@@ -2484,13 +2520,32 @@
       ambientLoops = [];
     }
 
-    function countUp(el, target, tl, at, dur = 1.15) {
+    function countUp(el, target, tl, at, dur = 1.15, opts = {}) {
       if (!el) return;
       if (reduced) { el.textContent = fmt(target); return; }
       const obj = { v: 0 };
+      let lastInt = -1;
+      const tickSound = opts.tick === true;
+      const tickVol = opts.tickVol != null ? opts.tickVol : 0.14;
+      const baseRate = opts.baseRate != null ? opts.baseRate : 0.9;
+      const endRate = opts.endRate != null ? opts.endRate : 1.36;
+      const minGap = opts.minGap != null ? opts.minGap : 64;
       tl.to(obj, {
         v: target, duration: dur, ease: 'expo.out',
-        onUpdate: () => { el.textContent = fmt(Math.round(obj.v)); }
+        onUpdate: () => {
+          const cur = Math.round(obj.v);
+          el.textContent = fmt(cur);
+          if (tickSound && cur !== lastInt) {
+            lastInt = cur;
+            const prog = target > 0 ? Math.min(1, cur / target) : 1;
+            const rate = baseRate + (endRate - baseRate) * prog;
+            playSfx('clickgirasol', tickVol, { minGap, rate, key: 'count_tick' });
+          }
+        },
+        onComplete: () => {
+          el.textContent = fmt(target);
+          if (opts.landSfx) playSfx(opts.landSfx, opts.landVol != null ? opts.landVol : 0.34, { minGap: 60, rate: opts.landRate || 1 });
+        }
       }, at);
     }
 
@@ -2931,28 +2986,38 @@
       `;
 
       // Progress Rail
+      const fineHov = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       rail.innerHTML = THEMES.map((_, i) => `<button type="button" class="prog-seg" data-go="${i}" role="tab" aria-label="Capítulo ${i + 1}"></button>`).join('');
       rail.querySelectorAll('.prog-seg').forEach((seg) => {
+        if (fineHov) seg.addEventListener('pointerenter', () => {
+          if (!seg.classList.contains('is-current')) playSfx('toggle_on', 0.06, { minGap: 75, key: 'rail_hov' });
+        });
         seg.addEventListener('click', (e) => { e.stopPropagation(); goTo(Number(seg.dataset.go)); });
       });
 
       // Events
-      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      document.getElementById('btn-start').addEventListener('click', () => {
+      const fineHover = fineHov;
+      const startBtn = document.getElementById('btn-start');
+      if (fineHover && startBtn) startBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'cta_hov' }));
+      startBtn.addEventListener('click', () => {
         startAudio();
         playSfx('entry', 0.56);
         goTo(1, false, true);
       });
       document.getElementById('btn-sp-replay').addEventListener('click', (e) => {
         e.stopPropagation();
-        playSfx('slideralto', 0.32);
+        playSfx('slideralto', 0.34);
         playSprintSVG();
       });
-      document.getElementById('btn-restart').addEventListener('click', () => {
+      const restartBtn = document.getElementById('btn-restart');
+      const exitBtn = document.getElementById('btn-exit-home');
+      if (fineHover && restartBtn) restartBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'fin_hov' }));
+      if (fineHover && exitBtn) exitBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'fin_hov' }));
+      restartBtn.addEventListener('click', () => {
         playSfx('entry', 0.46);
         goTo(0, false, true);
       });
-      document.getElementById('btn-exit-home').addEventListener('click', () => {
+      exitBtn.addEventListener('click', () => {
         playSfx('sliderbajo', 0.4);
         setTimeout(() => { window.location.href = 'index.html'; }, 120);
       });
@@ -2993,6 +3058,7 @@
         rcBarcode.addEventListener('click', (e) => {
           e.stopPropagation();
           playSfx('slideralto', 0.38);
+          setTimeout(() => playSfx('correcto', 0.22, { minGap: 100, rate: 1.15, key: 'scan_ok' }), 170);
           gsap.killTweensOf(rcScanLine);
           gsap.fromTo(rcScanLine, { y: 0, opacity: 1 }, { y: 28, duration: 0.42, ease: 'power2.inOut', repeat: 1, yoyo: true, onComplete: () => gsap.set(rcScanLine, { opacity: 0 }) });
           if (rcLed) {
@@ -3018,10 +3084,12 @@
         tl.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0)
           .fromTo('#rc-sheet', { y: -18 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0)
           .fromTo(s9.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.08)
-          .add(() => playSfx('typing', 0.28, { minGap: 80 }), 0.08)
-          .add(() => playSfx('typing', 0.24, { minGap: 80, rate: 1.06 }), 0.34)
-          .add(() => playSfx('typing', 0.22, { minGap: 80, rate: 0.96 }), 0.58)
-          .add(() => playSfx('seleccionsi', 0.36, { minGap: 80 }), 0.78)
+          .add(() => playSfx('typing', 0.28, { minGap: 60, rate: 0.96, key: 'prt1' }), 0.08)
+          .add(() => playSfx('typing', 0.26, { minGap: 60, rate: 1.04, key: 'prt2' }), 0.24)
+          .add(() => playSfx('typing', 0.25, { minGap: 60, rate: 0.98, key: 'prt3' }), 0.4)
+          .add(() => playSfx('typing', 0.24, { minGap: 60, rate: 1.08, key: 'prt4' }), 0.56)
+          .add(() => playSfx('typing', 0.2, { minGap: 60, rate: 0.94, key: 'prt5' }), 0.7)
+          .add(() => playSfx('seleccionsi', 0.42, { minGap: 80 }), 0.78)
           .fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.78);
         return tl;
       };
@@ -3061,7 +3129,8 @@
           const msg = document.getElementById('quiz-msg');
           if (ok) {
             quizSolved = true;
-            playSfx('correcto', 0.56);
+            playSfx('correcto', 0.58);
+            setMusicFocus(20000, 0.44, 0.65);
             btn.classList.add('is-correct');
             msg.innerHTML = `Exacto — <strong>${esc(cl.peakHourLabel)}</strong> (${fmt(cl.peakHourCount)} msgs).`;
             const r = btn.getBoundingClientRect();
@@ -3085,15 +3154,24 @@
       };
       setWordSplit(topWords[0]);
       document.querySelectorAll('.w-row').forEach((row) => {
+        if (fineHover) row.addEventListener('pointerenter', () => {
+          if (!row.classList.contains('is-on')) playSfx('toggle_on', 0.065, { minGap: 75, key: 'w_hov' });
+        });
         row.addEventListener('click', (e) => {
           e.stopPropagation();
-          playSfx('navegacion', 0.34, { minGap: 45 });
+          playSfx('navegacion', 0.36, { minGap: 45 });
+          setTimeout(() => playSfx('slideralto', 0.14, { minGap: 60, key: 'w_bar' }), 90);
           document.querySelectorAll('.w-row').forEach((r) => r.classList.remove('is-on'));
           row.classList.add('is-on');
           setWordSplit(topWords[Number(row.dataset.wi)]);
           gsap.fromTo(row, { scale: 0.98 }, { scale: 1, duration: 0.28, ease: 'power3.out' });
         });
       });
+      if (fineHover) {
+        document.querySelectorAll('.eco-track').forEach((tr) => {
+          tr.addEventListener('pointerenter', () => playSfx('toggle_on', 0.06, { minGap: 80, key: 'eco_hov' }));
+        });
+      }
 
       buildSprintSVG(d);
       buildTradingDeck(d.tradingCards);
@@ -3178,10 +3256,12 @@
       sprintTL = gsap.timeline();
       sprintTL
         .set('#sp-area-ch, #sp-area-ya, #sp-peak-guide, #sp-peak-pin, #sp-dots-ch circle, #sp-dots-ya circle', { opacity: 0 })
+        .add(() => playSfx('scroll', 0.24, { minGap: 180 }), 0.04)
         .to(lCh, { strokeDashoffset: 0, duration: 1.25, ease: 'power3.inOut' }, 0)
         .to(lYa, { strokeDashoffset: 0, duration: 1.25, ease: 'power3.inOut' }, 0.08)
         .to('#sp-area-ch, #sp-area-ya', { opacity: 1, duration: 0.55, ease: 'power2.out' }, 0.72)
         .to('#sp-dots-ch circle, #sp-dots-ya circle', { opacity: 1, duration: 0.28, stagger: 0.03, ease: 'power2.out' }, 0.48)
+        .add(() => playSfx('modos', 0.34, { minGap: 180 }), 1.0)
         .to('#sp-peak-guide, #sp-peak-pin', { opacity: 1, duration: 0.42, ease: 'back.out(1.6)' }, 1.0);
     }
 
@@ -3452,6 +3532,10 @@
       if (needle) {
         gsap.set(needle, { rotation: 0, svgOrigin: '190 190', opacity: 0 });
         tl.to(needle, { rotation: DATA.clock.peakHourIndex * 15, opacity: 1, duration: 0.85, ease: 'power4.out', svgOrigin: '190 190' }, 0.22);
+        [0.24, 0.36, 0.48, 0.62, 0.78].forEach((tAt, i) => {
+          tl.add(() => playSfx('clickgirasol', 0.14, { minGap: 50, rate: 0.92 + i * 0.08, key: 'clk_sw' + i }), tAt);
+        });
+        tl.add(() => playSfx('toggle_on', 0.24, { minGap: 80, rate: 1.1, key: 'clk_land' }), 0.96);
       }
       fills.forEach((f, i) => {
         tl.fromTo(f, { scaleX: 0 }, { scaleX: Number(f.dataset.mx) || 0.4, duration: 0.68, ease: 'power3.out' }, 0.2 + i * 0.065);
@@ -3550,36 +3634,49 @@
           ambientLoops.push(gsap.to('#cv-replay-word', { rotate: -1.4, y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         }, 0.92);
       } else if (idx === 1) {
-        countUp(document.getElementById('odo-total'), DATA.totals.messages, slideTL, 0.08, 1.35);
-        countUp(document.getElementById('odo-words'), DATA.totals.words, slideTL, 0.18, 1.15);
-        countUp(document.getElementById('odo-avg'), DATA.totals.dailyAvgActive, slideTL, 0.22, 1.0);
-        countUp(document.getElementById('odo-pages'), DATA.totals.bookPages, slideTL, 0.26, 1.05);
+        countUp(document.getElementById('odo-total'), DATA.totals.messages, slideTL, 0.08, 1.35, { tick: true, tickVol: 0.16, baseRate: 0.9, endRate: 1.4, minGap: 62, landSfx: 'launch', landVol: 0.42 });
+        countUp(document.getElementById('odo-words'), DATA.totals.words, slideTL, 0.18, 1.15, { landSfx: 'toggle_on', landVol: 0.14, landRate: 0.96 });
+        countUp(document.getElementById('odo-avg'), DATA.totals.dailyAvgActive, slideTL, 0.22, 1.0, { landSfx: 'toggle_on', landVol: 0.14, landRate: 1.08 });
+        countUp(document.getElementById('odo-pages'), DATA.totals.bookPages, slideTL, 0.26, 1.05, { landSfx: 'toggle_on', landVol: 0.14, landRate: 1.2 });
       } else if (idx === 2) {
         slideTL.add(() => playSprintSVG(), 0.12);
       } else if (idx === 3) {
         slideTL.fromTo(slide.querySelectorAll('#hof-rail .hof-tab'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, stagger: 0.06, ease: 'power3.out' }, 0.08);
+        slide.querySelectorAll('#hof-rail .hof-tab').forEach((_, i) => {
+          slideTL.add(() => playSfx('toggle_on', 0.1, { minGap: 45, rate: 0.92 + i * 0.08, key: 'hof_in' + i }), 0.1 + i * 0.06);
+        });
         slideTL.fromTo('#hof-feature', { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.58, ease: 'power3.out' }, 0.14);
+        slideTL.add(() => playSfx('tarjetas', 0.28, { minGap: 160 }), 0.16);
       } else if (idx === 5) {
         drawPolarClock(slideTL);
       } else if (idx === 6) {
         slideTL.fromTo(slide.querySelectorAll('.w-row'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44, stagger: 0.05, ease: 'power3.out' }, 0.12);
+        slide.querySelectorAll('.w-row').forEach((_, i) => {
+          slideTL.add(() => playSfx('toggle_on', 0.08, { minGap: 40, rate: 0.9 + i * 0.06, key: 'w_in' + i }), 0.12 + i * 0.05);
+        });
       } else if (idx === 7) {
-        countUp(document.getElementById('em-hero-num'), DATA.emojis.top[0].count, slideTL, 0.12, 1.05);
+        slideTL.add(() => playSfx('colors', 0.34, { minGap: 180 }), 0.08);
+        countUp(document.getElementById('em-hero-num'), DATA.emojis.top[0].count, slideTL, 0.12, 1.05, { tick: true, tickVol: 0.13, baseRate: 0.94, endRate: 1.32, minGap: 68, landSfx: 'modos', landVol: 0.28 });
         slideTL.fromTo('#em-hero-glyph', { scale: 0.72, rotate: -10, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0.08);
         slideTL.fromTo(slide.querySelectorAll('.em-rank-row'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, stagger: 0.065, ease: 'power3.out' }, 0.14);
         slide.querySelectorAll('.em-meter-fill').forEach((f, i) => {
           const mx = Number(f.dataset.mx) || 0.2;
           slideTL.fromTo(f, { scaleX: 0 }, { scaleX: mx, duration: 0.76, ease: 'power3.out' }, 0.22 + i * 0.07);
+          slideTL.add(() => playSfx('toggle_on', 0.09, { minGap: 45, rate: 0.94 + i * 0.08, key: 'em_b' + i }), 0.24 + i * 0.07);
         });
         ambientLoops.push(gsap.to('#em-hero-glyph', { y: -10, scale: 1.05, duration: 2.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         slide.querySelectorAll('.em-blob').forEach((b, i) => {
           ambientLoops.push(gsap.to(b, { x: i % 2 === 0 ? 36 : -36, y: i === 1 ? -28 : 28, duration: 5.5 + i * 1.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         });
       } else if (idx === 8) {
-        slideTL.add(() => playSfx('revelacion', 0.26, { minGap: 180 }), 0.14);
+        slideTL.add(() => playSfx('revelacion', 0.3, { minGap: 180 }), 0.1);
         slideTL.fromTo('#book-cover', { rotate: -9, x: -34, opacity: 0 }, { rotate: -3, x: 0, opacity: 1, duration: 0.74, ease: 'back.out(1.35)' }, 0.06);
         slideTL.fromTo('#tl-fill', { scaleY: 0 }, { scaleY: 1, duration: 0.96, ease: 'power3.out' }, 0.14);
         slideTL.fromTo(slide.querySelectorAll('.tl-row'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, stagger: 0.075, ease: 'power3.out' }, 0.16);
+        slide.querySelectorAll('.tl-row').forEach((row, i) => {
+          const isFinal = row.classList.contains('is-final');
+          slideTL.add(() => playSfx(isFinal ? 'seleccionsi' : 'toggle_on', isFinal ? 0.3 : 0.095, { minGap: 45, rate: isFinal ? 1 : 0.92 + i * 0.07, key: 'bk_' + i }), 0.18 + i * 0.075);
+        });
         slideTL.add(() => {
           ambientLoops.push(gsap.to('#book-cover', { y: -7, rotate: -1.8, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         }, 0.85);
@@ -3587,15 +3684,16 @@
         slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0.06);
         slideTL.fromTo('#rc-sheet', { y: -16 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0.06);
         slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.14);
-        slideTL.add(() => playSfx('typing', 0.26, { minGap: 80 }), 0.12);
-        slideTL.add(() => playSfx('typing', 0.22, { minGap: 80, rate: 1.05 }), 0.36);
-        slideTL.add(() => playSfx('typing', 0.2, { minGap: 80, rate: 0.96 }), 0.6);
-        slideTL.add(() => playSfx('seleccionsi', 0.34, { minGap: 80 }), 0.82);
+        slideTL.add(() => playSfx('typing', 0.28, { minGap: 60, rate: 0.96, key: 'p_1' }), 0.08);
+        slideTL.add(() => playSfx('typing', 0.26, { minGap: 60, rate: 1.04, key: 'p_2' }), 0.24);
+        slideTL.add(() => playSfx('typing', 0.25, { minGap: 60, rate: 0.98, key: 'p_3' }), 0.4);
+        slideTL.add(() => playSfx('typing', 0.24, { minGap: 60, rate: 1.08, key: 'p_4' }), 0.56);
+        slideTL.add(() => playSfx('typing', 0.2, { minGap: 60, rate: 0.94, key: 'p_5' }), 0.7);
+        slideTL.add(() => playSfx('seleccionsi', 0.42, { minGap: 80 }), 0.82);
         slideTL.fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.82);
         const led = document.getElementById('rc-led');
         if (led) slideTL.add(() => { gsap.fromTo(led, { opacity: 0.2 }, { opacity: 1, duration: 0.11, repeat: 7, yoyo: true }); }, 0.06);
       } else if (idx === 10) {
-        slideTL.add(() => playSfx('slideralto', 0.24, { minGap: 180 }), 0.14);
         slideTL.fromTo('#eco-slash', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.82, ease: 'power4.out' }, 0);
         const isMob = window.innerWidth <= 640;
         const tileTargets = [
@@ -3612,16 +3710,19 @@
             { scale: 1, y: tg.y, rotate: tg.r, opacity: 1, duration: 0.6, ease: 'back.out(1.45)', clearProps: 'transform' },
             0.12 + i * 0.075
           );
+          slideTL.add(() => playSfx('toggle_on', 0.14, { minGap: 45, rate: 0.92 + i * 0.12, key: 'eco_t' + i }), 0.14 + i * 0.075);
         });
-        countUp(document.getElementById('eco-commits'), DATA.ecosystem.commits, slideTL, 0.18, 1.05);
+        countUp(document.getElementById('eco-commits'), DATA.ecosystem.commits, slideTL, 0.18, 1.05, { tick: true, tickVol: 0.12, baseRate: 0.94, endRate: 1.32, minGap: 72 });
         countUp(document.getElementById('eco-songs'), DATA.ecosystem.songs, slideTL, 0.24, 0.95);
         countUp(document.getElementById('eco-radio'), DATA.ecosystem.radioTracks, slideTL, 0.3, 1.0);
         countUp(document.getElementById('eco-prods'), DATA.ecosystem.activeProducts, slideTL, 0.36, 0.78);
         slideTL.fromTo(slide.querySelectorAll('.eco-track'), { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, stagger: 0.065, ease: 'power3.out', clearProps: 'transform' }, 0.2);
+        slideTL.add(() => playSfx('colors', 0.28, { minGap: 180 }), 0.42);
         slideTL.fromTo(slide.querySelectorAll('.eco-track-bar'), { scaleY: 0 }, { scaleY: 1, duration: 0.42, stagger: 0.065, ease: 'power3.out' }, 0.24);
         ambientLoops.push(gsap.to('#eco-live-dot', { scale: 1.45, opacity: 0.45, duration: 0.95, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
       } else if (idx === 11) {
         gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50, rotation: 0 });
+        slideTL.add(() => playSfx('launch', 0.36, { minGap: 250 }), 0.02);
         slideTL.fromTo('#fin-slab', { xPercent: -44, yPercent: 34, rotate: 20 }, { xPercent: 0, yPercent: 0, rotate: 12, duration: 0.84, ease: 'power4.out' }, 0);
         slideTL.fromTo('#fin-arc', { scale: 0.74, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.88, ease: 'back.out(1.2)' }, 0.04);
         slideTL.fromTo('#fin-wedge', { xPercent: 75, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.68, ease: 'power4.out' }, 0.14);
@@ -3658,14 +3759,15 @@
             queueBurst(4.2);
           }));
         };
-        slideTL.add(() => { playSfx('celebration', 0.48, { minGap: 250 }); spawnBurst(tW * 0.34, tH * 0.38, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 36); }, 0.22);
-        slideTL.add(() => spawnBurst(tW * 0.66, tH * 0.38, ['#ff6ad5', '#ffd400', '#1ed760', '#f4f1ea'], 36), 0.42);
+        slideTL.add(() => { playSfx('celebration', 0.54, { minGap: 250 }); spawnBurst(tW * 0.34, tH * 0.38, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 36); }, 0.22);
+        slideTL.add(() => { playSfx('revelacion', 0.28, { minGap: 200 }); spawnBurst(tW * 0.66, tH * 0.38, ['#ff6ad5', '#ffd400', '#1ed760', '#f4f1ea'], 36); }, 0.42);
         queueBurst(4.8);
       }
     }
 
     function applyTheme(idx) {
       const th = THEMES[idx] || THEMES[0];
+      updateMusicFocusForSlide(idx);
       app.style.setProperty('--bg', th.bg);
       app.style.setProperty('--ink', th.ink);
       app.style.setProperty('--accent', th.accent);
@@ -3747,7 +3849,10 @@
       const th = THEMES[nextIdx];
       wipeTarget = nextIdx;
       wipeLayer.style.visibility = 'visible';
-      if (!silentSfx) playSfx(dir > 0 ? 'transicion' : 'sliderbajo', dir > 0 ? 0.34 : 0.26, { minGap: 80 });
+      if (!silentSfx) {
+        if (th.wipe === 'circle') playSfx('flyin', 0.24, { minGap: 90, key: 'wipe_fly' });
+        playSfx(dir > 0 ? 'transicion' : 'sliderbajo', dir > 0 ? 0.32 : 0.26, { minGap: 80 });
+      }
 
       if (th.wipe === 'circle') {
         bandsWrap.style.display = 'none';
