@@ -2650,7 +2650,7 @@
       const en = document.getElementById('edge-next');
       const wh = document.getElementById('nav-whisper');
       if (ep) ep.disabled = idx === 0;
-      if (en) en.disabled = idx === THEMES.length - 1;
+      if (en) en.disabled = idx === 0 || idx === THEMES.length - 1;
       if (wh) wh.style.opacity = idx <= 1 ? '0.44' : '0';
     }
 
