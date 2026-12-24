@@ -1125,57 +1125,129 @@
     .tl-row.is-final .tl-date { color: #f4f1ea; opacity: 0.85; }
     .tl-row.is-final::before { background: #ffd400; left: -23px; box-shadow: 0 0 0 3px #0a0a0a; }
 
-    /* ── Slide 09: Thermal Receipt Printer ── */
+    /* ── Slide 09: Wide Archival Thermal Ledger / Printer ── */
     .slot-bar {
-      width: min(346px, 88vw);
-      height: 10px;
+      width: min(748px, 92vw);
+      height: 11px;
       border-radius: 99px;
-      background: #0a0a0a;
+      background: linear-gradient(180deg, #1b1b1e 0%, #050506 100%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
       position: relative;
       z-index: 4;
     }
     .receipt-view {
-      width: min(322px, 82vw);
-      max-height: 62vh;
+      width: min(716px, 88vw);
+      max-height: 78vh;
       overflow-y: auto;
       margin-top: -3px;
-      padding-bottom: 20px;
+      padding-bottom: 14px;
       scrollbar-width: none;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.13));
     }
     .receipt-view::-webkit-scrollbar { display: none; }
     .receipt-sheet {
       background: #fffefb;
-      color: #111;
-      padding: 20px 18px 26px;
-      font: 500 11px/1.52 var(--font-mono);
+      color: #141414;
+      padding: 18px 26px 26px;
+      font: 500 10.5px/1.34 var(--font-mono);
       text-align: left;
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.14);
       clip-path: polygon(
-        0 0, 100% 0, 100% calc(100% - 9px),
-        96% 100%, 92% calc(100% - 9px), 88% 100%, 84% calc(100% - 9px),
-        80% 100%, 76% calc(100% - 9px), 72% 100%, 68% calc(100% - 9px),
-        64% 100%, 60% calc(100% - 9px), 56% 100%, 52% calc(100% - 9px),
-        48% 100%, 44% calc(100% - 9px), 40% 100%, 36% calc(100% - 9px),
-        32% 100%, 28% calc(100% - 9px), 24% 100%, 20% calc(100% - 9px),
-        16% 100%, 12% calc(100% - 9px), 8% 100%, 4% calc(100% - 9px),
-        0 calc(100% - 9px)
+        0 0, 100% 0, 100% calc(100% - 10px),
+        97.5% 100%, 95% calc(100% - 10px), 92.5% 100%, 90% calc(100% - 10px),
+        87.5% 100%, 85% calc(100% - 10px), 82.5% 100%, 80% calc(100% - 10px),
+        77.5% 100%, 75% calc(100% - 10px), 72.5% 100%, 70% calc(100% - 10px),
+        67.5% 100%, 65% calc(100% - 10px), 62.5% 100%, 60% calc(100% - 10px),
+        57.5% 100%, 55% calc(100% - 10px), 52.5% 100%, 50% calc(100% - 10px),
+        47.5% 100%, 45% calc(100% - 10px), 42.5% 100%, 40% calc(100% - 10px),
+        37.5% 100%, 35% calc(100% - 10px), 32.5% 100%, 30% calc(100% - 10px),
+        27.5% 100%, 25% calc(100% - 10px), 22.5% 100%, 20% calc(100% - 10px),
+        17.5% 100%, 15% calc(100% - 10px), 12.5% 100%, 10% calc(100% - 10px),
+        7.5% 100%, 5% calc(100% - 10px), 2.5% 100%, 0 calc(100% - 10px)
       );
       will-change: transform, clip-path, opacity;
     }
-    .rc-head { text-align: center; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1.5px dashed #111; }
-    .rc-head strong { display: block; font-size: 13px; letter-spacing: 0.08em; }
-    .rc-head span { font-size: 9px; opacity: 0.6; }
-    .rc-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
-    .rc-sep { border-top: 1px dashed rgba(17, 17, 17, 0.35); margin: 8px 0; }
+    .rc-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed #141414;
+    }
+    .rc-head strong { font-size: 13.5px; letter-spacing: 0.08em; }
+    .rc-head span { font-size: 9px; letter-spacing: 0.08em; opacity: 0.58; }
+    .rc-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      position: relative;
+    }
+    .rc-col + .rc-col {
+      border-left: 1px dashed rgba(20, 20, 20, 0.24);
+      padding-left: 28px;
+    }
+    .rc-sec {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.48;
+      margin: 0 0 4px;
+    }
+    .rc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 1.8px 0;
+    }
+    .rc-row span { opacity: 0.82; white-space: nowrap; }
+    .rc-row strong { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rc-sep { border-top: 1px dashed rgba(20, 20, 20, 0.28); margin: 9px 0 8px; }
+    .rc-total-band {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      margin-top: 12px;
+      padding: 7px 0;
+      border-top: 1.5px solid #141414;
+      border-bottom: 1.5px solid #141414;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+    .rc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .rc-barcode {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .rc-barcode small {
+      font-size: 8.5px;
+      letter-spacing: 0.16em;
+      opacity: 0.52;
+    }
     .rc-stamp {
       display: inline-block;
-      margin-top: 14px;
-      padding: 5px 10px;
-      border: 2px solid #0b8a3a;
+      padding: 6px 12px;
+      border: 2.5px solid #0b8a3a;
       color: #0b8a3a;
-      font-weight: 700;
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
+      font-weight: 800;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      transform: rotate(-3deg);
+      flex-shrink: 0;
+      will-change: transform, opacity;
     }
 
     /* ── Slide 10: Ecosistema 28E 2026 (Editorial Poster + Brutalist Blocks + Tracklist) ── */
@@ -1547,6 +1619,17 @@
       .fin-btn.primary:hover svg { transform: rotate(-180deg); }
       .fin-btn.secondary:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #ff6ad5; }
       .fin-btn.secondary:hover svg { transform: translateX(4px); }
+    }
+
+    @media (max-width: 720px) {
+      .slot-bar { width: min(358px, 92vw); }
+      .receipt-view { width: min(334px, 86vw); max-height: 70vh; }
+      .receipt-sheet { padding: 18px 16px 26px; font-size: 10px; }
+      .rc-cols { grid-template-columns: 1fr; gap: 0; }
+      .rc-col + .rc-col { border-left: none; padding-left: 0; border-top: 1px dashed rgba(20, 20, 20, 0.28); margin-top: 9px; padding-top: 9px; }
+      .rc-total-band { font-size: 9.5px; }
+      .rc-foot { flex-direction: column; align-items: center; gap: 10px; }
+      .rc-barcode { align-items: center; }
     }
 
     @media (max-width: 640px) {
@@ -2100,32 +2183,82 @@
           </div>
         </section>
 
-        <!-- 09: Thermal Receipt -->
+        <!-- 09: Wide Archival Thermal Ledger -->
         <section class="slide" data-idx="9">
-          <div class="scene" style="gap:0;">
+          <div class="scene" style="gap:0;max-width:780px;">
             <div class="eyebrow anim-el" style="margin-bottom:14px;"><span class="chap-no">09</span><span class="chap-name">Archivo oficial</span></div>
             <div class="slot-bar anim-el"></div>
             <div class="receipt-view">
               <div class="receipt-sheet" id="rc-sheet">
                 <div class="rc-head">
-                  <strong>28E REPLAY · 2026</strong>
-                  <span>${esc(d.meta.spanLabel.toUpperCase())}</span>
+                  <strong>28E REPLAY · EDICIÓN 2026</strong>
+                  <span>FOLIO 28E-2026-${String(t.messages)} · ${esc(d.meta.spanLabel.toUpperCase())}</span>
                 </div>
-                <div class="rc-row rc-ln"><span>MENSAJES TOTALES</span><strong>${fmt(t.messages)}</strong></div>
-                <div class="rc-row rc-ln"><span>PALABRAS REALES</span><strong>${fmt(t.words)}</strong></div>
-                <div class="rc-row rc-ln"><span>MULTIMEDIA OMITIDO</span><strong>${fmt(t.media)}</strong></div>
-                <div class="rc-row rc-ln"><span>LINKS COMPARTIDOS</span><strong>${fmt(t.links)}</strong></div>
-                <div class="rc-row rc-ln"><span>MENSAJES FIJADOS</span><strong>${fmt(t.pinned)}</strong></div>
-                <div class="rc-row rc-ln"><span>RISAS</span><strong>${fmt(t.laughs)}</strong></div>
-                <div class="rc-row rc-ln"><span>BUENOS DÍAS</span><strong>${fmt(t.buenosDias)}</strong></div>
-                <div class="rc-row rc-ln"><span>INICIOS TRAS PAUSA</span><strong>${pY.starters} / ${pC.starters}</strong></div>
-                <div class="rc-sep"></div>
-                <div class="rc-row rc-ln"><span>28E · COMMITS 2026</span><strong>${d.ecosystem.commits}</strong></div>
-                <div class="rc-row rc-ln"><span>28E · CANCIONES</span><strong>${d.ecosystem.songs}</strong></div>
-                <div class="rc-row rc-ln"><span>28E · PISTAS /RADIO</span><strong>${d.ecosystem.radioTracks}</strong></div>
-                <div class="rc-sep"></div>
-                <div class="rc-row rc-ln" style="font-weight:700;"><span>DÍAS ACTIVOS</span><strong>${t.activeDays} / ${t.calendarDays}</strong></div>
-                <div style="text-align:center;"><span class="rc-stamp" id="rc-stamp">VERIFICADO ✓</span></div>
+                <div class="rc-cols">
+                  <div class="rc-col">
+                    <div class="rc-sec rc-ln">Volumen &amp; ritmo</div>
+                    <div class="rc-row rc-ln"><span>MENSAJES TOTALES</span><strong>${fmt(t.messages)}</strong></div>
+                    <div class="rc-row rc-ln"><span>PALABRAS REALES</span><strong>${fmt(t.words)}</strong></div>
+                    <div class="rc-row rc-ln"><span>PÁGINAS DE LIBRO</span><strong>${fmt(t.bookPages)}</strong></div>
+                    <div class="rc-row rc-ln"><span>PROM. / DÍA ACTIVO</span><strong>${fmt(t.dailyAvgActive)}</strong></div>
+                    <div class="rc-row rc-ln"><span>MULTIMEDIA OMITIDO</span><strong>${fmt(t.media)}</strong></div>
+                    <div class="rc-row rc-ln"><span>LINKS COMPARTIDOS</span><strong>${fmt(t.links)}</strong></div>
+                    <div class="rc-row rc-ln"><span>MENSAJES FIJADOS</span><strong>${fmt(t.pinned)}</strong></div>
+                    <div class="rc-sep"></div>
+                    <div class="rc-sec rc-ln">Récords 2026</div>
+                    <div class="rc-row rc-ln"><span>RACHA RÉCORD</span><strong>${d.streak.days} días</strong></div>
+                    <div class="rc-row rc-ln"><span>MES PICO (${esc(sp.peakFull.toUpperCase())})</span><strong>${fmt(sp.peakValue)}</strong></div>
+                    <div class="rc-row rc-ln"><span>DÍA RÉCORD (${esc(d.peakDay.shortDate.slice(0, 6).toUpperCase())})</span><strong>${fmt(d.peakDay.messages)}</strong></div>
+                    <div class="rc-row rc-ln"><span>MARATÓN CONTINUO</span><strong>${fmt(d.marathon.messages)}</strong></div>
+                    <div class="rc-row rc-ln"><span>HORA PICO (${esc(cl.peakHourLabel)})</span><strong>${fmt(cl.peakHourCount)}</strong></div>
+                    <div class="rc-row rc-ln"><span>DÍA PICO (${esc(cl.peakDow.toUpperCase())})</span><strong>${fmt(cl.peakDowCount)}</strong></div>
+                    <div class="rc-row rc-ln"><span>RESPUESTA MEDIANA</span><strong>${cl.medianReplyMin} min</strong></div>
+                  </div>
+                  <div class="rc-col">
+                    <div class="rc-sec rc-ln">Saludos &amp; huella</div>
+                    <div class="rc-row rc-ln"><span>BUENOS DÍAS</span><strong>${fmt(t.buenosDias)}</strong></div>
+                    <div class="rc-row rc-ln"><span>BUENAS NOCHES</span><strong>${fmt(t.buenasNoches)}</strong></div>
+                    <div class="rc-row rc-ln"><span>RISAS</span><strong>${fmt(t.laughs)}</strong></div>
+                    <div class="rc-row rc-ln"><span>EMOJIS DISTINTOS</span><strong>${fmt(t.uniqueEmojis)}</strong></div>
+                    <div class="rc-sep"></div>
+                    <div class="rc-sec rc-ln">Yaire / Charles</div>
+                    <div class="rc-row rc-ln"><span>MENSAJES</span><strong>${fmt(pY.count)} / ${fmt(pC.count)}</strong></div>
+                    <div class="rc-row rc-ln"><span>PARTICIPACIÓN</span><strong>${pY.pct}% / ${pC.pct}%</strong></div>
+                    <div class="rc-row rc-ln"><span>PALABRAS / MSG</span><strong>${pY.avgWords} / ${pC.avgWords}</strong></div>
+                    <div class="rc-row rc-ln"><span>MENSAJES LARGOS</span><strong>${fmt(pY.longMsgs)} / ${fmt(pC.longMsgs)}</strong></div>
+                    <div class="rc-row rc-ln"><span>INICIOS TRAS PAUSA</span><strong>${pY.starters} / ${pC.starters}</strong></div>
+                    <div class="rc-row rc-ln"><span>EMOJI #1</span><strong>${pY.topEmoji} / ${pC.topEmoji}</strong></div>
+                    <div class="rc-sep"></div>
+                    <div class="rc-sec rc-ln">Ecosistema 28E</div>
+                    <div class="rc-row rc-ln"><span>COMMITS 2026</span><strong>${fmt(d.ecosystem.commits)}</strong></div>
+                    <div class="rc-row rc-ln"><span>CANCIONES</span><strong>${fmt(d.ecosystem.songs)}</strong></div>
+                    <div class="rc-row rc-ln"><span>PISTAS /RADIO</span><strong>${fmt(d.ecosystem.radioTracks)}</strong></div>
+                    <div class="rc-row rc-ln"><span>EXPERIENCIAS</span><strong>${d.ecosystem.activeProducts}</strong></div>
+                  </div>
+                </div>
+                <div class="rc-total-band rc-ln">
+                  <span>DÍAS ACTIVOS: ${t.activeDays} / ${t.calendarDays}</span>
+                  <span>MSG #100,000: ${esc(t.hundredKDate.split(' · ')[0].toUpperCase())}</span>
+                </div>
+                <div class="rc-foot">
+                  <div class="rc-barcode rc-ln" aria-hidden="true">
+                    <svg width="164" height="30" viewBox="0 0 164 30" fill="#141414">
+                      <rect x="0" y="0" width="3" height="30"/><rect x="5" y="0" width="1.5" height="30"/><rect x="9" y="0" width="4" height="30"/>
+                      <rect x="15" y="0" width="1.5" height="30"/><rect x="20" y="0" width="2.5" height="30"/><rect x="25" y="0" width="4.5" height="30"/>
+                      <rect x="32" y="0" width="1.5" height="30"/><rect x="36" y="0" width="3" height="30"/><rect x="42" y="0" width="2" height="30"/>
+                      <rect x="47" y="0" width="4" height="30"/><rect x="54" y="0" width="1.5" height="30"/><rect x="58" y="0" width="3" height="30"/>
+                      <rect x="64" y="0" width="1.5" height="30"/><rect x="68" y="0" width="5" height="30"/><rect x="76" y="0" width="2" height="30"/>
+                      <rect x="81" y="0" width="1.5" height="30"/><rect x="85" y="0" width="3.5" height="30"/><rect x="91" y="0" width="2" height="30"/>
+                      <rect x="96" y="0" width="4" height="30"/><rect x="103" y="0" width="1.5" height="30"/><rect x="108" y="0" width="2.5" height="30"/>
+                      <rect x="113" y="0" width="4" height="30"/><rect x="120" y="0" width="1.5" height="30"/><rect x="124" y="0" width="3" height="30"/>
+                      <rect x="130" y="0" width="2" height="30"/><rect x="135" y="0" width="4.5" height="30"/><rect x="142" y="0" width="1.5" height="30"/>
+                      <rect x="146" y="0" width="3" height="30"/><rect x="152" y="0" width="2" height="30"/><rect x="157" y="0" width="1.5" height="30"/>
+                      <rect x="161" y="0" width="3" height="30"/>
+                    </svg>
+                    <small>28E · ${esc(d.meta.signature)} · ${String(t.messages)}</small>
+                  </div>
+                  <span class="rc-stamp" id="rc-stamp">VERIFICADO ✓</span>
+                </div>
               </div>
             </div>
           </div>
@@ -2601,7 +2734,7 @@
       } else if (idx === 9) {
         slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0.06);
         slideTL.fromTo('#rc-sheet', { y: -16 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0.06);
-        slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.22, stagger: 0.04, ease: 'none' }, 0.16);
+        slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.14);
         slideTL.fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 1, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.82);
       } else if (idx === 10) {
         slideTL.fromTo('#eco-slash', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.82, ease: 'power4.out' }, 0);
