@@ -1158,65 +1158,152 @@
       letter-spacing: 0.1em;
     }
 
-    /* ── Slide 10: Ecosistema 28E 2026 ── */
-    .eco-grid {
+    /* ── Slide 10: Ecosistema 28E 2026 (Editorial Poster + Brutalist Blocks + Tracklist) ── */
+    .eco-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .eco-slash {
+      position: absolute;
+      top: -18%;
+      right: -12%;
+      width: 44vw;
+      height: 140%;
+      background: linear-gradient(180deg, rgba(30, 215, 96, 0.14) 0%, rgba(255, 106, 213, 0.08) 100%);
+      transform: rotate(16deg);
+      will-change: transform;
+    }
+    .eco-ghost {
+      position: absolute;
+      bottom: -0.18em;
+      left: -0.04em;
+      font-size: clamp(10rem, 28vw, 24rem);
+      font-weight: 900;
+      letter-spacing: -0.07em;
+      line-height: 0.78;
+      color: rgba(244, 241, 234, 0.045);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .eco-spread {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: clamp(26px, 5vw, 60px);
+      align-items: center;
       width: 100%;
-      max-width: 820px;
-      border-top: 2px solid rgba(244, 241, 234, 0.28);
-      border-bottom: 2px solid rgba(244, 241, 234, 0.28);
+      max-width: 980px;
+      text-align: left;
+    }
+    .eco-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .eco-blocks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+      width: 100%;
+      max-width: 390px;
       margin-top: 6px;
     }
-    .eco-cell {
-      padding: clamp(16px, 3vh, 26px) 10px;
-      text-align: center;
+    .eco-tile {
+      position: relative;
+      padding: 16px 16px 14px;
+      border-radius: 6px;
+      color: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100px;
+      will-change: transform, opacity;
+      transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
     }
-    .eco-cell + .eco-cell { border-left: 1px solid rgba(244, 241, 234, 0.16); }
-    .eco-cell strong {
-      display: block;
-      font-size: clamp(2.1rem, 6.2vw, 3.6rem);
+    .eco-tile.t1 { background: #1ed760; box-shadow: 6px 6px 0 #f4f1ea; transform: rotate(-2deg); }
+    .eco-tile.t2 { background: #ff6ad5; box-shadow: 6px 6px 0 #1ed760; transform: rotate(2.2deg) translateY(8px); }
+    .eco-tile.t3 { background: #ffd400; box-shadow: 6px 6px 0 #ff6ad5; transform: rotate(1.6deg); }
+    .eco-tile.t4 { background: #f4f1ea; box-shadow: 6px 6px 0 #ffd400; transform: rotate(-1.8deg) translateY(8px); }
+    .eco-tile strong {
+      font-size: clamp(2.3rem, 5.2vw, 3.35rem);
       font-weight: 900;
-      letter-spacing: -0.055em;
-      line-height: 0.92;
+      letter-spacing: -0.06em;
+      line-height: 0.9;
       font-variant-numeric: tabular-nums;
     }
-    .eco-cell span {
-      display: block;
+    .eco-tile span {
       margin-top: 8px;
-      font: 700 9.5px/1.25 var(--font-mono);
+      font: 800 9.5px/1.15 var(--font-mono);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      opacity: 0.72;
+      opacity: 0.85;
     }
-    .eco-products {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      width: 100%;
-      max-width: 820px;
-      gap: 0;
-      border-bottom: 1.5px solid rgba(244, 241, 234, 0.22);
-    }
-    .eco-prod {
-      padding: 16px 12px;
-      text-align: left;
-      border-top: 1px solid rgba(244, 241, 234, 0.14);
+    .eco-catalog {
       display: flex;
-      align-items: baseline;
+      flex-direction: column;
+      width: 100%;
+    }
+    .eco-cat-head {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f4f1ea;
+      font: 800 10px/1 var(--font-mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.82);
     }
-    .eco-prod:nth-child(3n+2), .eco-prod:nth-child(3n+3) {
-      border-left: 1px solid rgba(244, 241, 234, 0.12);
+    .eco-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #1ed760;
     }
-    .eco-prod small {
-      font: 700 9.5px/1 var(--font-mono);
-      opacity: 0.5;
+    .eco-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1ed760;
+      will-change: transform, opacity;
     }
-    .eco-prod b {
-      font-size: clamp(0.92rem, 2.2vw, 1.15rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
+    .eco-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: 5px 32px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 6px 15px 0;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+      will-change: transform, opacity;
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease;
+    }
+    .eco-track-bar {
+      width: 5px;
+      height: 28px;
+      border-radius: 2px;
+      background: var(--tr-col, #1ed760);
+      transform-origin: center bottom;
+    }
+    .eco-track-idx {
+      font: 800 11px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      color: var(--tr-col, #1ed760);
+    }
+    .eco-track-name {
+      font-size: clamp(1.12rem, 2.3vw, 1.52rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #f4f1ea;
+    }
+    .eco-track-arrow {
+      font: 700 13px/1 var(--font-mono);
+      color: rgba(244, 241, 234, 0.35);
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms ease;
     }
 
     /* ── Slide 11: Kinetic Finale / Closing ── */
@@ -1229,35 +1316,62 @@
     }
     .fin-slab {
       position: absolute;
-      bottom: -20%;
+      bottom: -22%;
       left: -12%;
-      width: 58vw;
-      height: 46vh;
+      width: 56vw;
+      height: 44vh;
       background: #1ed760;
       transform: rotate(12deg);
       will-change: transform;
     }
     .fin-arc {
       position: absolute;
-      top: -20vmax;
-      right: -16vmax;
+      top: -22vmax;
+      right: -18vmax;
       width: 48vmax;
       height: 48vmax;
       border-radius: 50%;
       background: #ff6ad5;
       will-change: transform;
     }
-    .fin-disc {
+    .fin-wedge {
+      position: absolute;
+      bottom: 8%;
+      right: -6%;
+      width: 22vw;
+      height: 18px;
+      background: #ffd400;
+      transform: rotate(-18deg);
+      will-change: transform;
+    }
+    .fin-disc, .fin-disc-2 {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: min(600px, 88vw);
-      height: min(600px, 88vw);
       border-radius: 50%;
-      border: 1.5px dashed rgba(244, 241, 234, 0.22);
-      transform: translate(-50%, -50%);
       will-change: transform;
     }
+    .fin-disc {
+      width: min(640px, 92vw);
+      height: min(640px, 92vw);
+      border: 1.5px dashed rgba(244, 241, 234, 0.24);
+    }
+    .fin-disc-2 {
+      width: min(490px, 72vw);
+      height: min(490px, 72vw);
+      border: 1px solid rgba(255, 212, 0, 0.2);
+      border-top-color: #1ed760;
+      border-right-color: #ff6ad5;
+    }
+    .fin-spark {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .fin-spark.sp1 { top: 20%; left: 16%; color: #ffd400; }
+    .fin-spark.sp2 { bottom: 26%; right: 17%; color: #1ed760; }
+    .fin-spark.sp3 { top: 24%; right: 24%; color: #f4f1ea; }
+    .fin-spark.sp4 { bottom: 32%; left: 22%; color: #ff6ad5; }
     .fin-highlight {
       font-family: var(--font-serif);
       font-style: italic;
@@ -1268,17 +1382,65 @@
       background: #ffd400;
       padding: 0.04em 0.28em 0.1em;
       transform: rotate(-2.5deg);
-      box-shadow: 8px 8px 0 #ff6ad5;
+      box-shadow: 9px 9px 0 #ff6ad5;
       display: inline-block;
+      will-change: transform, opacity;
     }
-    .fin-summary {
-      font: 700 clamp(10px, 1.9vw, 11.5px)/1.6 var(--font-mono);
-      letter-spacing: 0.12em;
+    .fin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .fin-btn {
+      position: relative;
+      overflow: hidden;
+      height: 54px;
+      min-width: 196px;
+      padding: 0 28px;
+      border-radius: 8px;
+      font: 900 12px/1 var(--font-sans);
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      opacity: 0.85;
-      max-width: 640px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease;
     }
-    .fin-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px; }
+    .fin-btn svg {
+      transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+      flex-shrink: 0;
+    }
+    .fin-btn.primary {
+      background: #f4f1ea;
+      color: #0a0a0a;
+      border: 2px solid #0a0a0a;
+      box-shadow: 6px 6px 0 #1ed760;
+    }
+    .fin-btn.secondary {
+      background: #101014;
+      color: #f4f1ea;
+      border: 2px solid #f4f1ea;
+      box-shadow: 6px 6px 0 #ff6ad5;
+    }
+    .fin-btn-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(30, 215, 96, 0.4) 50%, transparent 78%);
+      transform: translateX(-115%);
+      pointer-events: none;
+    }
+    .fin-btn.primary:active {
+      transform: translate(3px, 3px) scale(0.97);
+      box-shadow: 2px 2px 0 #1ed760;
+    }
+    .fin-btn.secondary:active {
+      transform: translate(3px, 3px) scale(0.97);
+      box-shadow: 2px 2px 0 #ff6ad5;
+    }
 
     /* ── Minimal Bare Edge Chevrons (no heavy pills or boxes!) ── */
     .edge-nav {
@@ -1311,6 +1473,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 44;
+      display: none;
       font: 700 9.5px/1 var(--font-mono);
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -1318,7 +1481,7 @@
       pointer-events: none;
       white-space: nowrap;
     }
-    .tap-zone { position: fixed; top: 68px; bottom: 0; width: 10vw; z-index: 6; cursor: pointer; }
+    .tap-zone { position: fixed; top: 68px; bottom: 0; width: 10vw; z-index: 6; cursor: pointer; display: none; }
     .tap-left { left: 0; }
     .tap-right { right: 0; }
 
@@ -1353,6 +1516,13 @@
       .cta-btn:hover { opacity: 0.9; }
       .quiz-opt:hover:not(.is-correct):not(.is-wrong) { background: rgba(255, 255, 255, 0.1); padding-left: 18px; }
       .w-row:hover:not(.is-on) { background: rgba(10, 10, 10, 0.08); }
+      .eco-tile:hover { transform: translate(-2px, -3px) rotate(0deg) scale(1.03); }
+      .eco-track:hover { transform: translateX(6px); background-color: rgba(244, 241, 234, 0.045); }
+      .eco-track:hover .eco-track-arrow { color: var(--tr-col, #1ed760); transform: translateX(3px); }
+      .fin-btn.primary:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1ed760; }
+      .fin-btn.primary:hover svg { transform: rotate(-180deg); }
+      .fin-btn.secondary:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #ff6ad5; }
+      .fin-btn.secondary:hover svg { transform: translateX(4px); }
     }
 
     @media (max-width: 640px) {
@@ -1366,13 +1536,28 @@
       .cv-sticker.s2 { bottom: 13%; right: 14px; font-size: 10px; padding: 7px 10px; }
       .cv-sticker.s3 { display: none; }
       .cv-slab { width: 82vw; height: 34vh; }
-      .eco-grid { grid-template-columns: repeat(2, 1fr); }
-      .eco-cell:nth-child(3) { border-left: none; border-top: 1px solid rgba(244,241,234,0.16); }
-      .eco-cell:nth-child(4) { border-top: 1px solid rgba(244,241,234,0.16); }
-      .eco-products { grid-template-columns: repeat(2, 1fr); }
-      .eco-prod:nth-child(odd) { border-left: none; }
-      .eco-prod:nth-child(even) { border-left: 1px solid rgba(244,241,234,0.12); }
+      .eco-spread { grid-template-columns: 1fr; gap: 22px; }
+      .eco-left { gap: 10px; }
+      .eco-blocks { max-width: 100%; gap: 10px 12px; margin-top: 2px; }
+      .eco-tile { min-height: 76px; padding: 12px 12px 10px; }
+      .eco-tile.t1 { box-shadow: 4px 4px 0 #f4f1ea; }
+      .eco-tile.t2 { box-shadow: 4px 4px 0 #1ed760; transform: rotate(2deg) translateY(4px); }
+      .eco-tile.t3 { box-shadow: 4px 4px 0 #ff6ad5; }
+      .eco-tile.t4 { box-shadow: 4px 4px 0 #ffd400; transform: rotate(-1.5deg) translateY(4px); }
+      .eco-tile strong { font-size: 2rem; }
+      .eco-tile span { font-size: 8.5px; margin-top: 5px; }
+      .eco-cat-head { padding-bottom: 8px; font-size: 9px; }
+      .eco-track { padding: 10px 2px 10px 0; gap: 10px; grid-template-columns: 4px 26px minmax(0, 1fr) auto; }
+      .eco-track-bar { height: 22px; width: 4px; }
+      .eco-track-name { font-size: 1.04rem; }
+      .eco-slash { width: 78vw; }
       .fin-slab { width: 84vw; height: 30vh; }
+      .fin-wedge { width: 34vw; bottom: 16%; }
+      .fin-spark.sp1 { top: 14%; left: 10%; }
+      .fin-spark.sp2 { bottom: 20%; right: 10%; }
+      .fin-spark.sp3, .fin-spark.sp4 { display: none; }
+      .fin-actions { gap: 14px; width: 100%; max-width: 300px; flex-direction: column; }
+      .fin-btn { width: 100%; min-width: 0; height: 50px; }
       .hof-wrap { grid-template-columns: 1fr; gap: 14px; }
       .hof-rail { flex-direction: row; overflow-x: auto; border-top: none; border-bottom: 1.5px solid #0a0a0a; scrollbar-width: none; }
       .hof-rail::-webkit-scrollbar { display: none; }
@@ -1404,6 +1589,7 @@
       .tl-row { padding: 7px 4px; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; }
       .edge-nav { display: none; }
       .nav-whisper { display: block; bottom: 10px; opacity: 0.45; }
+      .tap-zone { display: block; width: 12vw; }
       .phase-strip { grid-template-columns: repeat(2, 1fr); }
       .phase-col:nth-child(3) { border-left: none; border-top: 1px solid rgba(244, 241, 234, 0.12); }
       .phase-col:nth-child(4) { border-top: 1px solid rgba(244, 241, 234, 0.12); }
@@ -1454,7 +1640,7 @@
     <button type="button" class="edge-nav next" id="edge-next" aria-label="Siguiente capítulo">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
-    <div class="nav-whisper" id="nav-whisper">← → · desliza · barra superior</div>
+    <div class="nav-whisper" id="nav-whisper">desliza · barra superior</div>
 
     <main id="deck" aria-live="polite"></main>
   </div>
@@ -1922,26 +2108,53 @@
 
         <!-- 10: Ecosistema 28E 2026 -->
         <section class="slide" data-idx="10">
-          ${marqueeHTML('28E · CONSTRUIDO EN 2026', 'top')}
-          <div class="scene" style="gap:20px;max-width:860px;">
-            <div class="eyebrow anim-el" style="color:#1ed760;">10 — ECOSISTEMA 28E</div>
-            <h2 class="hero-title" style="font-size:clamp(2rem,5.8vw,3.6rem);">
-              <span class="k-mask"><span class="k-line">Y además, nació</span></span>
-              <span class="k-mask"><span class="k-line" style="color:#1ed760;"><em>todo 28E.</em></span></span>
-            </h2>
-            <div class="eco-grid anim-el">
-              <div class="eco-cell"><strong id="eco-commits" style="color:#1ed760;">0</strong><span>Commits 2026</span></div>
-              <div class="eco-cell"><strong id="eco-songs" style="color:#ff6ad5;">0</strong><span>Canciones</span></div>
-              <div class="eco-cell"><strong id="eco-radio" style="color:#ffd400;">0</strong><span>Pistas /radio</span></div>
-              <div class="eco-cell"><strong id="eco-prods" style="color:#f4f1ea;">0</strong><span>Experiencias</span></div>
-            </div>
-            <div class="eco-products anim-el">
-              ${d.ecosystem.products.map((name, i) => `
-                <div class="eco-prod">
-                  <b>${esc(name)}</b>
-                  <small>0${i + 1}</small>
+          <div class="eco-art" aria-hidden="true">
+            <div class="eco-slash" id="eco-slash"></div>
+            <div class="eco-ghost">28E</div>
+          </div>
+          <div class="scene" style="max-width:1020px;">
+            <div class="eco-spread">
+              <div class="eco-left">
+                <div class="eyebrow anim-el" style="color:#1ed760;">10 — ECOSISTEMA 28E</div>
+                <h2 class="hero-title" style="font-size:clamp(2.25rem,5.4vw,3.95rem);line-height:0.96;">
+                  <span class="k-mask"><span class="k-line">Y además, nació</span></span>
+                  <span class="k-mask"><span class="k-line" style="color:#1ed760;"><em>todo 28E.</em></span></span>
+                </h2>
+                <div class="eco-blocks">
+                  <div class="eco-tile t1">
+                    <strong id="eco-commits">0</strong>
+                    <span>Commits 2026</span>
+                  </div>
+                  <div class="eco-tile t2">
+                    <strong id="eco-songs">0</strong>
+                    <span>Canciones</span>
+                  </div>
+                  <div class="eco-tile t3">
+                    <strong id="eco-radio">0</strong>
+                    <span>Pistas /radio</span>
+                  </div>
+                  <div class="eco-tile t4">
+                    <strong id="eco-prods">0</strong>
+                    <span>Experiencias</span>
+                  </div>
                 </div>
-              `).join('')}
+              </div>
+              <div class="eco-catalog">
+                <div class="eco-cat-head anim-el">
+                  <span>CATÁLOGO · 2026</span>
+                  <span class="eco-live"><span class="eco-live-dot" id="eco-live-dot"></span>EN LÍNEA</span>
+                </div>
+                ${d.ecosystem.products.map((name, i) => {
+                  const cols = ['#1ed760', '#ff6ad5', '#ffd400', '#7ca6ff', '#1ed760', '#ff6ad5'];
+                  return `
+                  <div class="eco-track" style="--tr-col:${cols[i % cols.length]};">
+                    <span class="eco-track-bar" aria-hidden="true"></span>
+                    <span class="eco-track-idx">0${i + 1}</span>
+                    <span class="eco-track-name">${esc(name)}</span>
+                    <span class="eco-track-arrow" aria-hidden="true">↗</span>
+                  </div>`;
+                }).join('')}
+              </div>
             </div>
           </div>
         </section>
@@ -1951,21 +2164,31 @@
           <div class="fin-art" aria-hidden="true">
             <div class="fin-slab" id="fin-slab"></div>
             <div class="fin-arc" id="fin-arc"></div>
+            <div class="fin-wedge" id="fin-wedge"></div>
             <div class="fin-disc" id="fin-disc"></div>
+            <div class="fin-disc-2" id="fin-disc-2"></div>
+            <svg class="fin-spark sp1" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+            <svg class="fin-spark sp2" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+            <svg class="fin-spark sp3" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+            <svg class="fin-spark sp4" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="4" y1="20" x2="20" y2="4"/></svg>
           </div>
-          <div class="scene" style="gap:18px;">
+          <div class="scene" style="gap:20px;">
             <div class="eyebrow anim-el" style="color:#f4f1ea;opacity:0.9;">11 — HASTA EL 2027</div>
             <div class="cv-lockup">
               <span class="k-mask"><span class="k-line" style="font-size:clamp(2.6rem,8vw,5.2rem);font-weight:900;letter-spacing:-0.055em;">Gracias por</span></span>
-              <span class="k-line fin-highlight" id="fin-highlight">un 2026</span>
+              <span class="fin-hl fin-highlight" id="fin-highlight">un 2026</span>
               <span class="k-mask"><span class="k-line" style="font-size:clamp(2.7rem,8.4vw,5.4rem);font-weight:900;letter-spacing:-0.055em;">inolvidable.</span></span>
             </div>
-            <div class="fin-summary anim-el">
-              ${fmt(t.messages)} mensajes · ${d.streak.days} días de racha · ${esc(cl.peakHourLabel)} · ${esc(d.meta.signature)}
-            </div>
-            <div class="fin-actions anim-el">
-              <button type="button" class="cta-btn" id="btn-restart">↺ Ver otra vez</button>
-              <button type="button" class="cta-btn outline" id="btn-exit-home" style="color:#f4f1ea;border-color:rgba(244,241,234,0.72);">Ir a 28E</button>
+            <div class="fin-actions" id="fin-actions">
+              <button type="button" class="fin-btn primary" id="btn-restart">
+                <span class="fin-btn-sheen" id="fin-btn-sheen"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                Ver otra vez
+              </button>
+              <button type="button" class="fin-btn secondary" id="btn-exit-home">
+                Ir a 28E
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
           </div>
         </section>
@@ -2250,17 +2473,7 @@
       if (reduced) {
         gsap.set(lines, { yPercent: 0, opacity: 1, rotate: 0 });
         gsap.set(anims, { y: 0, opacity: 1, scale: 1 });
-        if (idx === 0) {
-        slideTL.fromTo('#cv-slab', { xPercent: 45, yPercent: -35, rotate: -24 }, { xPercent: 0, yPercent: 0, rotate: -14, duration: 0.72, ease: 'power4.out' }, 0);
-        slideTL.fromTo('#cv-arc', { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.78, ease: 'back.out(1.25)' }, 0.05);
-        slideTL.fromTo('#cv-replay-word', { rotate: -12, scale: 0.82, opacity: 0 }, { rotate: -3, scale: 1, opacity: 1, duration: 0.62, ease: 'back.out(1.7)' }, 0.16);
-        slideTL.fromTo(slide.querySelectorAll('.cv-sticker'), { scale: 0.6, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.52, stagger: 0.08, ease: 'back.out(1.8)' }, 0.24);
-        ambientLoops.push(gsap.to('#cv-disc', { rotation: 360, duration: 36, ease: 'none', repeat: -1 }));
-        ambientLoops.push(gsap.to('#cv-cta-sheen', { xPercent: 230, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.2 }));
-        slide.querySelectorAll('.cv-sticker').forEach((st, i) => {
-          ambientLoops.push(gsap.to(st, { y: i % 2 === 0 ? -8 : 8, rotation: (i === 0 ? -6 : i === 1 ? 9 : 3), duration: 2.4 + i * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
-        });
-      } else if (idx === 1) {
+        if (idx === 1) {
           document.getElementById('odo-total').textContent = fmt(DATA.totals.messages);
           document.getElementById('odo-words').textContent = fmt(DATA.totals.words);
           document.getElementById('odo-avg').textContent = fmt(DATA.totals.dailyAvgActive);
@@ -2268,6 +2481,17 @@
         }
         if (idx === 2) playSprintSVG();
         if (idx === 5) drawPolarClock(gsap.timeline());
+        if (idx === 10) {
+          document.getElementById('eco-commits').textContent = fmt(DATA.ecosystem.commits);
+          document.getElementById('eco-songs').textContent = fmt(DATA.ecosystem.songs);
+          document.getElementById('eco-radio').textContent = fmt(DATA.ecosystem.radioTracks);
+          document.getElementById('eco-prods').textContent = fmt(DATA.ecosystem.activeProducts);
+          gsap.set(slide.querySelectorAll('.eco-tile, .eco-track'), { opacity: 1, clearProps: 'transform' });
+        }
+        if (idx === 11) {
+          gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50 });
+          gsap.set('#fin-highlight, #fin-actions button, .fin-spark', { opacity: 1 });
+        }
         return;
       }
 
@@ -2322,17 +2546,71 @@
         slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.032, ease: 'none' }, 0.16);
         slideTL.fromTo('#rc-stamp', { scale: 1.4, opacity: 0, rotate: -14 }, { scale: 1, opacity: 1, rotate: -3, duration: 0.32, ease: 'back.out(2)' }, 0.72);
       } else if (idx === 10) {
-        countUp(document.getElementById('eco-commits'), DATA.ecosystem.commits, slideTL, 0.1, 0.95);
-        countUp(document.getElementById('eco-songs'), DATA.ecosystem.songs, slideTL, 0.16, 0.85);
-        countUp(document.getElementById('eco-radio'), DATA.ecosystem.radioTracks, slideTL, 0.22, 0.9);
-        countUp(document.getElementById('eco-prods'), DATA.ecosystem.activeProducts, slideTL, 0.28, 0.65);
-        slideTL.fromTo(slide.querySelectorAll('.eco-prod'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, stagger: 0.055, ease: 'power3.out' }, 0.22);
+        slideTL.fromTo('#eco-slash', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.72, ease: 'power4.out' }, 0);
+        const isMob = window.innerWidth <= 640;
+        const tileTargets = [
+          { r: -2,   y: 0 },
+          { r: isMob ? 2 : 2.2,  y: isMob ? 4 : 8 },
+          { r: 1.6,  y: 0 },
+          { r: isMob ? -1.5 : -1.8, y: isMob ? 4 : 8 }
+        ];
+        slide.querySelectorAll('.eco-tile').forEach((tile, i) => {
+          const tg = tileTargets[i] || { r: 0, y: 0 };
+          slideTL.fromTo(
+            tile,
+            { scale: 0.86, y: tg.y + 24, rotate: tg.r - 5, opacity: 0 },
+            { scale: 1, y: tg.y, rotate: tg.r, opacity: 1, duration: 0.52, ease: 'back.out(1.55)', clearProps: 'transform' },
+            0.1 + i * 0.065
+          );
+        });
+        countUp(document.getElementById('eco-commits'), DATA.ecosystem.commits, slideTL, 0.16, 0.95);
+        countUp(document.getElementById('eco-songs'), DATA.ecosystem.songs, slideTL, 0.22, 0.85);
+        countUp(document.getElementById('eco-radio'), DATA.ecosystem.radioTracks, slideTL, 0.28, 0.9);
+        countUp(document.getElementById('eco-prods'), DATA.ecosystem.activeProducts, slideTL, 0.34, 0.7);
+        slideTL.fromTo(slide.querySelectorAll('.eco-track'), { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }, 0.18);
+        slideTL.fromTo(slide.querySelectorAll('.eco-track-bar'), { scaleY: 0 }, { scaleY: 1, duration: 0.34, stagger: 0.055, ease: 'power3.out' }, 0.22);
+        ambientLoops.push(gsap.to('#eco-live-dot', { scale: 1.45, opacity: 0.45, duration: 0.95, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
       } else if (idx === 11) {
-        slideTL.fromTo('#fin-slab', { xPercent: -40, yPercent: 32 }, { xPercent: 0, yPercent: 0, duration: 0.72, ease: 'power4.out' }, 0);
-        slideTL.fromTo('#fin-arc', { scale: 0.68, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.76, ease: 'back.out(1.25)' }, 0.06);
-        slideTL.fromTo('#fin-highlight', { rotate: -10, scale: 0.84, opacity: 0 }, { rotate: -2.5, scale: 1, opacity: 1, duration: 0.58, ease: 'back.out(1.7)' }, 0.14);
-        ambientLoops.push(gsap.to('#fin-disc', { rotation: -360, duration: 38, ease: 'none', repeat: -1 }));
-        slideTL.add(() => spawnBurst(tW * 0.5, tH * 0.42, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 52), 0.26);
+        gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50, rotation: 0 });
+        slideTL.fromTo('#fin-slab', { xPercent: -44, yPercent: 34, rotate: 20 }, { xPercent: 0, yPercent: 0, rotate: 12, duration: 0.76, ease: 'power4.out' }, 0);
+        slideTL.fromTo('#fin-arc', { scale: 0.74, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.25)' }, 0.04);
+        slideTL.fromTo('#fin-wedge', { xPercent: 75, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.62, ease: 'power4.out' }, 0.12);
+        slideTL.fromTo('#fin-disc', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }, 0.06);
+        slideTL.fromTo('#fin-disc-2', { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }, 0.1);
+        slideTL.fromTo('#fin-highlight', { rotate: -9, scale: 0.88, y: 18, opacity: 0 }, { rotate: -2.5, scale: 1, y: 0, opacity: 1, duration: 0.6, ease: 'back.out(1.65)' }, 0.14);
+        slideTL.fromTo(slide.querySelectorAll('.fin-spark'), { scale: 0.6, opacity: 0, rotate: -35 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.56, stagger: 0.07, ease: 'back.out(1.8)' }, 0.24);
+        slideTL.fromTo(slide.querySelectorAll('#fin-actions .fin-btn'), { y: 20, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.46, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' }, 0.34);
+
+        ambientLoops.push(gsap.to('#fin-disc', { rotation: -360, duration: 36, ease: 'none', repeat: -1 }));
+        ambientLoops.push(gsap.to('#fin-disc-2', { rotation: 360, duration: 24, ease: 'none', repeat: -1 }));
+        ambientLoops.push(gsap.to('#fin-btn-sheen', { xPercent: 240, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.4 }));
+        slideTL.add(() => {
+          ambientLoops.push(gsap.to('#fin-slab', { y: -12, rotation: 10.5, duration: 4.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          ambientLoops.push(gsap.to('#fin-arc', { x: -16, y: 12, scale: 1.03, duration: 5.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          ambientLoops.push(gsap.to('#fin-wedge', { x: -14, duration: 3.6, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          ambientLoops.push(gsap.to('#fin-highlight', { rotate: -1.4, y: -4, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          slide.querySelectorAll('.fin-spark').forEach((sp, i) => {
+            ambientLoops.push(gsap.to(sp, {
+              y: i % 2 === 0 ? -12 : 10,
+              rotation: i % 2 === 0 ? 45 : -45,
+              duration: 2.6 + i * 0.45,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            }));
+          });
+        }, 0.82);
+
+        const queueBurst = (delay) => {
+          ambientLoops.push(gsap.delayedCall(delay, () => {
+            if (current !== 11) return;
+            spawnBurst(tW * (0.28 + Math.random() * 0.44), tH * (0.28 + Math.random() * 0.24), ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 34);
+            queueBurst(4.2);
+          }));
+        };
+        slideTL.add(() => spawnBurst(tW * 0.34, tH * 0.38, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 36), 0.22);
+        slideTL.add(() => spawnBurst(tW * 0.66, tH * 0.38, ['#ff6ad5', '#ffd400', '#1ed760', '#f4f1ea'], 36), 0.42);
+        queueBurst(4.6);
       }
     }
 
@@ -2427,32 +2705,31 @@
       }
     }
 
-    // ── Navigation (edge chevrons, edge taps, swipe, wheel, keys, gamepad) ──
+    // ── Navigation (PC: edge chevrons + keyboard arrows; Mobile: touch swipe + edge taps) ──
     document.getElementById('edge-prev').addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
     document.getElementById('edge-next').addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
     document.getElementById('tap-left').addEventListener('click', () => goTo(current - 1));
     document.getElementById('tap-right').addEventListener('click', () => goTo(current + 1));
     document.getElementById('btn-home').addEventListener('click', () => { window.location.href = 'index.html'; });
 
-    let px = 0, py = 0, pOn = false;
+    let px = 0, py = 0, pOn = false, activePointerId = null;
     app.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view')) return;
-      pOn = true; px = e.clientX; py = e.clientY;
+      if (e.pointerType !== 'touch' || pOn) return;
+      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail')) return;
+      pOn = true;
+      activePointerId = e.pointerId;
+      px = e.clientX;
+      py = e.clientY;
     }, { passive: true });
     app.addEventListener('pointerup', (e) => {
-      if (!pOn) return;
+      if (!pOn || e.pointerType !== 'touch' || e.pointerId !== activePointerId) return;
       pOn = false;
+      activePointerId = null;
       const dx = e.clientX - px, dy = e.clientY - py;
       if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) goTo(dx < 0 ? current + 1 : current - 1);
     }, { passive: true });
-
-    app.addEventListener('wheel', (e) => {
-      if (e.target.closest('.receipt-view') || wheelLocked) return;
-      if (Math.abs(e.deltaY) < 28 && Math.abs(e.deltaX) < 28) return;
-      wheelLocked = true;
-      const dir = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? Math.sign(e.deltaX) : Math.sign(e.deltaY);
-      goTo(current + dir);
-      setTimeout(() => { wheelLocked = false; }, 520);
+    app.addEventListener('pointercancel', (e) => {
+      if (e.pointerId === activePointerId) { pOn = false; activePointerId = null; }
     }, { passive: true });
 
     document.addEventListener('keydown', (e) => {
