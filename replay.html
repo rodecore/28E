@@ -414,39 +414,71 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       border-bottom: 1px solid rgba(244, 241, 234, 0.16);
       padding-bottom: 10px;
     }
     .sprint-legend {
       display: inline-flex;
-      gap: 16px;
+      gap: 14px;
       font: 700 11px/1 var(--font-mono);
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
+    .sp-leg-btn {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      padding: 4px 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 200ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .sp-leg-btn:active { transform: scale(0.95); }
+    .sp-leg-btn.is-dim { opacity: 0.34; }
     .sprint-legend i {
       display: inline-block;
       width: 10px;
       height: 3px;
       margin-right: 6px;
       vertical-align: middle;
+      transition: width 200ms cubic-bezier(0.23, 1, 0.32, 1);
     }
+    .sp-leg-btn.is-solo i { width: 16px; }
     .sprint-peak-readout {
       font: 700 11px/1 var(--font-mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #ffd400;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: color 200ms ease;
     }
     .sprint-svg-wrap {
       width: 100%;
       position: relative;
       height: clamp(200px, 34vh, 280px);
+      touch-action: none;
+      cursor: crosshair;
+      user-select: none;
     }
     #sprint-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
+    }
+    #sp-line-ch, #sp-line-ya, #sp-area-ch, #sp-area-ya, #sp-dots-ch, #sp-dots-ya {
+      transition: opacity 220ms ease, stroke-width 220ms ease;
+    }
+    .sp-month-lbl {
+      transition: fill 180ms ease;
+    }
+    .sp-dot {
+      transition: r 180ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .sprint-foot {
       display: flex;
@@ -2015,6 +2047,7 @@
 
     @media (hover: hover) and (pointer: fine) {
       .cta-btn:hover { opacity: 0.9; }
+      .sp-leg-btn:hover { opacity: 1; }
       .gate-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1ed760; }
       .gate-btn:hover svg { transform: translateX(-3px); }
       .brand-link:hover { opacity: 1; }
@@ -2052,6 +2085,9 @@
     }
 
     @media (max-width: 640px) {
+      .sprint-head { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 9px; }
+      .sprint-peak-readout { font-size: 10px; letter-spacing: 0.06em; }
+      .sprint-svg-wrap { height: clamp(190px, 31vh, 236px); }
       .topbar-inner { grid-template-columns: 1fr auto; gap: 4px 12px; }
       .gate-slab { width: 82vw; height: 32vh; }
       .gate-grid { grid-template-columns: repeat(2, minmax(112px, 136px)); gap: 12px; }
@@ -2609,14 +2645,14 @@
             </h2>
             <div class="sprint-stage anim-el">
               <div class="sprint-head">
-                <div class="sprint-legend">
-                  <span><i style="background:#1ed760;"></i>Charles</span>
-                  <span><i style="background:#ff6ad5;"></i>Yaire</span>
+                <div class="sprint-legend" id="sp-legend">
+                  <button type="button" class="sp-leg-btn" data-solo="charles"><i style="background:#1ed760;"></i>Charles</button>
+                  <button type="button" class="sp-leg-btn" data-solo="yaire"><i style="background:#ff6ad5;"></i>Yaire</button>
                 </div>
                 <div class="sprint-peak-readout" id="sp-readout">PICO · ${esc(sp.peakFull.toUpperCase())} · ${fmt(sp.peakValue)}</div>
               </div>
-              <div class="sprint-svg-wrap">
-                <svg id="sprint-svg" viewBox="0 0 820 260" preserveAspectRatio="none" aria-label="Evolución mensual Charles vs Yaire"></svg>
+              <div class="sprint-svg-wrap" id="sp-svg-wrap">
+                <svg id="sprint-svg" viewBox="0 0 820 260" aria-label="Evolución mensual interactiva Charles vs Yaire"></svg>
               </div>
               <div class="sprint-foot">
                 <span class="sprint-caption">Charles lideró Feb–Abr y Jun · Yaire lideró May y Jul–Dic</span>
@@ -3178,14 +3214,129 @@
       buildEmojiAura(d.emojis.top);
     }
 
-    // ── Editorial Full-Bleed Dual-Line SVG Sprint Chart ──
-    function buildSprintSVG(d) {
+    // ── Editorial Full-Bleed Dual-Line SVG Sprint Chart (Interactive Scrub + Legend Solo) ──
+    const spState = { activeIdx: -1, peakIdx: 6, solo: null, built: false, geom: null };
+
+    function updateSprintFocus(i, withSfx = false) {
+      if (!DATA || !spState.geom) return;
+      const months = DATA.sprint.months;
+      const peakI = spState.peakIdx;
+      const idx = i == null ? peakI : Math.max(0, Math.min(months.length - 1, i));
+      const changed = idx !== spState.activeIdx;
+      spState.activeIdx = idx;
+
+      const m = months[idx];
+      const { pL, pT, plotW, plotH, maxVal, isNarrow } = spState.geom;
+      const x = pL + (idx / (months.length - 1)) * plotW;
+      const focusVal = spState.solo === 'charles' ? m.charles : spState.solo === 'yaire' ? m.yaire : Math.max(m.charles, m.yaire);
+      const y = pT + plotH - (focusVal / maxVal) * plotH;
+      const col = spState.solo === 'charles' ? '#1ed760' : spState.solo === 'yaire' ? '#ff6ad5' : (idx === peakI ? '#ffd400' : (m.leader === 'Charles' ? '#1ed760' : '#ff6ad5'));
+      const activeR = isNarrow ? '5.5' : '6.5';
+      const restR = isNarrow ? '3' : '3.5';
+
+      const guide = document.getElementById('sp-peak-guide');
+      const pinHalo = document.getElementById('sp-pin-halo');
+      const pinTxt = document.getElementById('sp-pin-txt');
+      if (guide) {
+        guide.setAttribute('x1', x.toFixed(1));
+        guide.setAttribute('x2', x.toFixed(1));
+        guide.setAttribute('y1', y.toFixed(1));
+        guide.setAttribute('y2', (pT + plotH).toFixed(1));
+        guide.setAttribute('stroke', col);
+      }
+      if (pinHalo) {
+        pinHalo.setAttribute('cx', x.toFixed(1));
+        pinHalo.setAttribute('cy', y.toFixed(1));
+        pinHalo.setAttribute('fill', col);
+      }
+      if (pinTxt) {
+        pinTxt.setAttribute('x', x.toFixed(1));
+        pinTxt.setAttribute('y', Math.max(13, y - (isNarrow ? 14 : 16)).toFixed(1));
+        pinTxt.setAttribute('fill', col);
+        const pinVal = spState.solo ? focusVal : m.total;
+        pinTxt.textContent = idx === peakI && !spState.solo ? `${(pinVal / 1000).toFixed(1)}K ★` : `${(pinVal / 1000).toFixed(1)}K`;
+      }
+
+      document.querySelectorAll('#sprint-svg .sp-month-lbl').forEach((el, k) => {
+        el.setAttribute('fill', k === idx ? col : (k === peakI ? 'rgba(255,212,0,0.68)' : 'rgba(244,241,234,0.5)'));
+        el.setAttribute('font-weight', k === idx ? '800' : '700');
+      });
+      document.querySelectorAll('#sp-dots-ch circle').forEach((el, k) => {
+        el.setAttribute('r', k === idx ? activeR : restR);
+      });
+      document.querySelectorAll('#sp-dots-ya circle').forEach((el, k) => {
+        el.setAttribute('r', k === idx ? activeR : restR);
+      });
+
+      const readout = document.getElementById('sp-readout');
+      if (readout) {
+        readout.style.color = col;
+        if (spState.solo === 'charles') {
+          readout.textContent = `${m.full.toUpperCase()} · CHARLES · ${fmt(m.charles)}`;
+        } else if (spState.solo === 'yaire') {
+          readout.textContent = `${m.full.toUpperCase()} · YAIRE · ${fmt(m.yaire)}`;
+        } else if (idx === peakI && i == null) {
+          readout.textContent = `PICO · ${m.full.toUpperCase()} · ${fmt(m.total)}`;
+        } else {
+          readout.textContent = `${m.full.toUpperCase()} · C ${fmt(m.charles)} · Y ${fmt(m.yaire)}`;
+        }
+      }
+
+      if (withSfx && changed) {
+        playSfx('clickgirasol', 0.16, { minGap: 55, rate: 0.92 + (idx / Math.max(1, months.length - 1)) * 0.3, key: 'sp_tick' });
+      }
+    }
+
+    function applySprintSoloVisuals() {
+      const { isNarrow } = spState.geom || { isNarrow: false };
+      const baseW = isNarrow ? '2.8' : '3.6';
+      const soloW = isNarrow ? '3.8' : '4.6';
+      document.querySelectorAll('#sp-legend .sp-leg-btn').forEach((b) => {
+        const isMe = b.dataset.solo === spState.solo;
+        b.classList.toggle('is-solo', isMe);
+        b.classList.toggle('is-dim', !!spState.solo && !isMe);
+      });
+      ['#sp-line-ch', '#sp-area-ch', '#sp-dots-ch'].forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el) el.style.opacity = spState.solo === 'yaire' ? '0.16' : '1';
+      });
+      ['#sp-line-ya', '#sp-area-ya', '#sp-dots-ya'].forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el) el.style.opacity = spState.solo === 'charles' ? '0.16' : '1';
+      });
+      const lCh = document.getElementById('sp-line-ch');
+      const lYa = document.getElementById('sp-line-ya');
+      if (lCh) lCh.setAttribute('stroke-width', spState.solo === 'charles' ? soloW : baseW);
+      if (lYa) lYa.setAttribute('stroke-width', spState.solo === 'yaire' ? soloW : baseW);
+    }
+
+    function applySprintSolo(who) {
+      spState.solo = spState.solo === who ? null : who;
+      playSfx(spState.solo ? 'toggle_on' : 'toggle_off', 0.32, { minGap: 45 });
+      applySprintSoloVisuals();
+      updateSprintFocus(spState.activeIdx >= 0 ? spState.activeIdx : spState.peakIdx, false);
+    }
+
+    function buildSprintSVG(d, preserveVisuals = false) {
       const svg = document.getElementById('sprint-svg');
-      if (!svg) return;
+      const wrap = document.getElementById('sp-svg-wrap');
+      if (!svg || !wrap) return;
       const months = d.sprint.months;
-      const W = 820, H = 260, pL = 26, pR = 26, pT = 26, pB = 34;
-      const plotW = W - pL - pR, plotH = H - pT - pB;
+      const rectW = Math.round(wrap.clientWidth) || 820;
+      const rectH = Math.round(wrap.clientHeight) || 260;
+      const isNarrow = rectW < 520;
+      const W = Math.max(300, rectW);
+      const H = Math.max(185, rectH);
+      const pL = isNarrow ? 18 : 26;
+      const pR = isNarrow ? 18 : 26;
+      const pT = isNarrow ? 26 : 28;
+      const pB = isNarrow ? 28 : 34;
+      const plotW = W - pL - pR;
+      const plotH = H - pT - pB;
       const maxVal = Math.max(...months.map((m) => Math.max(m.charles, m.yaire))) * 1.12;
+      spState.geom = { W, H, pL, pR, pT, pB, plotW, plotH, maxVal, isNarrow };
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
       const xOf = (i) => pL + (i / (months.length - 1)) * plotW;
       const yOf = (v) => pT + plotH - (v / maxVal) * plotH;
 
@@ -3205,8 +3356,17 @@
       const chPath = smoothPath(chVals);
       const yaPath = smoothPath(yaVals);
       const peakI = months.findIndex((m) => m.peak);
-      const peakX = xOf(peakI);
-      const peakY = yOf(Math.max(months[peakI].charles, months[peakI].yaire));
+      spState.peakIdx = peakI >= 0 ? peakI : 0;
+      if (!preserveVisuals || spState.activeIdx < 0) spState.activeIdx = spState.peakIdx;
+      const peakX = xOf(spState.peakIdx);
+      const peakY = yOf(Math.max(months[spState.peakIdx].charles, months[spState.peakIdx].yaire));
+      const baseStroke = isNarrow ? '2.8' : '3.6';
+      const dotStroke = isNarrow ? '2' : '2.5';
+      const activeR = isNarrow ? '5.5' : '6.5';
+      const restR = isNarrow ? '3' : '3.5';
+      const lblSize = isNarrow ? '9.2' : '11';
+      const pinSize = isNarrow ? '10.2' : '11.5';
+      const vis = preserveVisuals ? '1' : '0';
 
       // Subtle hairline grid
       let grid = '';
@@ -3216,7 +3376,7 @@
       }
       // Month labels
       let labels = months.map((m, i) =>
-        `<text x="${xOf(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="${m.peak ? '#ffd400' : 'rgba(244,241,234,0.62)'}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${m.label}</text>`
+        `<text class="sp-month-lbl" data-mi="${i}" x="${xOf(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="${m.peak ? '#ffd400' : 'rgba(244,241,234,0.5)'}" font-family="JetBrains Mono, monospace" font-size="${lblSize}" font-weight="${m.peak ? 800 : 700}">${m.label}</text>`
       ).join('');
 
       svg.innerHTML = `
@@ -3225,19 +3385,78 @@
           <linearGradient id="areaYa" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff6ad5" stop-opacity="0.24"/><stop offset="100%" stop-color="#ff6ad5" stop-opacity="0"/></linearGradient>
         </defs>
         ${grid}
-        <line id="sp-peak-guide" x1="${peakX.toFixed(1)}" y1="${pT}" x2="${peakX.toFixed(1)}" y2="${pT + plotH}" stroke="#ffd400" stroke-width="1.2" stroke-dasharray="4 4" opacity="0" />
-        <path id="sp-area-ch" d="${chPath} L ${xOf(months.length - 1)} ${pT + plotH} L ${xOf(0)} ${pT + plotH} Z" fill="url(#areaCh)" opacity="0" />
-        <path id="sp-area-ya" d="${yaPath} L ${xOf(months.length - 1)} ${pT + plotH} L ${xOf(0)} ${pT + plotH} Z" fill="url(#areaYa)" opacity="0" />
-        <path id="sp-line-ch" d="${chPath}" fill="none" stroke="#1ed760" stroke-width="3.6" stroke-linecap="round" />
-        <path id="sp-line-ya" d="${yaPath}" fill="none" stroke="#ff6ad5" stroke-width="3.6" stroke-linecap="round" />
-        <g id="sp-dots-ch">${chVals.map((v, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${i === peakI ? 6 : 3.5}" fill="#0c0c10" stroke="#1ed760" stroke-width="2.5" opacity="0"/>`).join('')}</g>
-        <g id="sp-dots-ya">${yaVals.map((v, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${i === peakI ? 6.5 : 3.5}" fill="#0c0c10" stroke="#ff6ad5" stroke-width="2.5" opacity="0"/>`).join('')}</g>
-        <g id="sp-peak-pin" opacity="0">
-          <circle cx="${peakX.toFixed(1)}" cy="${peakY.toFixed(1)}" r="10" fill="rgba(255,212,0,0.22)" />
-          <text x="${peakX.toFixed(1)}" y="${(peakY - 16).toFixed(1)}" text-anchor="middle" fill="#ffd400" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">11.9K ★</text>
+        <line id="sp-peak-guide" x1="${peakX.toFixed(1)}" y1="${peakY.toFixed(1)}" x2="${peakX.toFixed(1)}" y2="${pT + plotH}" stroke="#ffd400" stroke-width="1.2" stroke-dasharray="4 4" opacity="${vis}" />
+        <path id="sp-area-ch" d="${chPath} L ${xOf(months.length - 1)} ${pT + plotH} L ${xOf(0)} ${pT + plotH} Z" fill="url(#areaCh)" opacity="${vis}" />
+        <path id="sp-area-ya" d="${yaPath} L ${xOf(months.length - 1)} ${pT + plotH} L ${xOf(0)} ${pT + plotH} Z" fill="url(#areaYa)" opacity="${vis}" />
+        <path id="sp-line-ch" d="${chPath}" fill="none" stroke="#1ed760" stroke-width="${baseStroke}" stroke-linecap="round" />
+        <path id="sp-line-ya" d="${yaPath}" fill="none" stroke="#ff6ad5" stroke-width="${baseStroke}" stroke-linecap="round" />
+        <g id="sp-dots-ch">${chVals.map((v, i) => `<circle class="sp-dot" cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${i === spState.activeIdx ? activeR : restR}" fill="#0c0c10" stroke="#1ed760" stroke-width="${dotStroke}" opacity="${vis}"/>`).join('')}</g>
+        <g id="sp-dots-ya">${yaVals.map((v, i) => `<circle class="sp-dot" cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${i === spState.activeIdx ? activeR : restR}" fill="#0c0c10" stroke="#ff6ad5" stroke-width="${dotStroke}" opacity="${vis}"/>`).join('')}</g>
+        <g id="sp-peak-pin" opacity="${vis}">
+          <circle id="sp-pin-halo" cx="${peakX.toFixed(1)}" cy="${peakY.toFixed(1)}" r="${isNarrow ? 8.5 : 10}" fill="#ffd400" fill-opacity="0.22" />
+          <text id="sp-pin-txt" x="${peakX.toFixed(1)}" y="${(peakY - (isNarrow ? 14 : 16)).toFixed(1)}" text-anchor="middle" fill="#ffd400" font-family="JetBrains Mono, monospace" font-size="${pinSize}" font-weight="700">11.9K ★</text>
         </g>
         ${labels}
       `;
+
+      if (preserveVisuals) {
+        applySprintSoloVisuals();
+        updateSprintFocus(spState.activeIdx, false);
+      }
+
+      if (!spState.built) {
+        spState.built = true;
+        const idxFromEvent = (e) => {
+          const r = svg.getBoundingClientRect();
+          const g = spState.geom;
+          const padPx = (g.pL / g.W) * r.width;
+          const usable = Math.max(1, r.width - padPx * 2);
+          const ratio = Math.max(0, Math.min(1, (e.clientX - r.left - padPx) / usable));
+          return Math.round(ratio * (months.length - 1));
+        };
+        let scrubbing = false;
+        let lastType = 'mouse';
+        wrap.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          scrubbing = true;
+          lastType = e.pointerType || 'mouse';
+          if (wrap.setPointerCapture) try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+          updateSprintFocus(idxFromEvent(e), true);
+        });
+        wrap.addEventListener('pointermove', (e) => {
+          if (scrubbing) {
+            lastType = e.pointerType || lastType;
+            updateSprintFocus(idxFromEvent(e), true);
+          } else if (e.pointerType === 'mouse') {
+            lastType = 'mouse';
+            updateSprintFocus(idxFromEvent(e), true);
+          }
+        });
+        wrap.addEventListener('pointerup', () => { scrubbing = false; });
+        wrap.addEventListener('pointercancel', () => { scrubbing = false; });
+        wrap.addEventListener('pointerleave', (e) => {
+          if (!scrubbing && e.pointerType === 'mouse' && lastType === 'mouse') updateSprintFocus(null, false);
+        });
+        document.querySelectorAll('#sp-legend .sp-leg-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            applySprintSolo(btn.dataset.solo);
+          });
+        });
+        let resizeRaf = 0;
+        let lastW = W, lastH = H;
+        const handleResize = () => {
+          const nw = Math.round(wrap.clientWidth), nh = Math.round(wrap.clientHeight);
+          if (!nw || !nh || (nw === lastW && nh === lastH)) return;
+          lastW = nw; lastH = nh;
+          cancelAnimationFrame(resizeRaf);
+          resizeRaf = requestAnimationFrame(() => {
+            if (DATA) buildSprintSVG(DATA, true);
+          });
+        };
+        if (window.ResizeObserver) new ResizeObserver(handleResize).observe(wrap);
+        else window.addEventListener('resize', handleResize);
+      }
     }
 
     function playSprintSVG() {
@@ -3245,6 +3464,9 @@
       const lYa = document.getElementById('sp-line-ya');
       if (!lCh || !lYa) return;
       if (sprintTL) sprintTL.kill();
+      spState.solo = null;
+      applySprintSoloVisuals();
+      updateSprintFocus(null, false);
       const lenCh = lCh.getTotalLength();
       const lenYa = lYa.getTotalLength();
       gsap.set(lCh, { strokeDasharray: lenCh, strokeDashoffset: reduced ? 0 : lenCh });
@@ -3921,7 +4143,7 @@
     let px = 0, py = 0, pOn = false, activePointerId = null;
     app.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch' || pOn) return;
-      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial')) return;
+      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap')) return;
       pOn = true;
       activePointerId = e.pointerId;
       px = e.clientX;
