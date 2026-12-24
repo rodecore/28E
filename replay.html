@@ -757,60 +757,94 @@
       height: 56vmax;
       border-radius: 50%;
       background: #ff6ad5;
-      will-change: transform;
+      will-change: transform, opacity;
     }
-    .cv-disc {
+    .cv-wedge {
+      position: absolute;
+      top: 14%;
+      left: -5%;
+      width: 19vw;
+      height: 16px;
+      background: #ffd400;
+      transform: rotate(-16deg);
+      will-change: transform, opacity;
+    }
+    .cv-ribbon {
+      position: absolute;
+      left: -25%;
+      right: -25%;
+      height: 18vh;
+      top: 41%;
+      transform: rotate(-11deg) translateX(-140%);
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, opacity;
+    }
+    .cv-ribbon.r1 { background: #ff6ad5; top: 34%; height: 15vh; }
+    .cv-ribbon.r2 { background: #ffd400; top: 47%; height: 12vh; }
+    .cv-disc, .cv-disc-2, .cv-pulse {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: min(640px, 92vw);
-      height: min(640px, 92vw);
       border-radius: 50%;
-      border: 1.5px dashed rgba(244, 241, 234, 0.22);
-      transform: translate(-50%, -50%);
-      will-change: transform;
-    }
-    .cv-disc::after {
-      content: '';
-      position: absolute;
-      inset: 14%;
-      border-radius: 50%;
-      border: 2px solid rgba(30, 215, 96, 0.34);
-    }
-    .cv-sticker {
-      position: absolute;
-      padding: 9px 14px;
-      font: 900 12px/1 var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      z-index: 4;
       pointer-events: none;
       will-change: transform, opacity;
     }
-    .cv-sticker.s1 {
-      top: 19%;
-      left: clamp(16px, 7vw, 96px);
-      background: #ffd400;
-      color: #0a0a0a;
-      transform: rotate(-8deg);
-      box-shadow: 5px 5px 0 #0a0a0a;
+    .cv-disc {
+      width: min(650px, 94vw);
+      height: min(650px, 94vw);
+      border: 1.5px dashed rgba(244, 241, 234, 0.24);
     }
-    .cv-sticker.s2 {
-      bottom: 20%;
-      right: clamp(16px, 7vw, 96px);
-      background: #f4f1ea;
-      color: #0a0a0a;
-      transform: rotate(7deg);
-      box-shadow: -5px 5px 0 #1ed760;
+    .cv-disc-2 {
+      width: min(500px, 74vw);
+      height: min(500px, 74vw);
+      border: 2px solid rgba(255, 212, 0, 0.16);
+      border-top-color: #1ed760;
+      border-right-color: #ff6ad5;
+      border-bottom-color: rgba(255, 212, 0, 0.55);
     }
-    .cv-sticker.s3 {
-      top: 23%;
-      right: clamp(20px, 9vw, 130px);
-      background: #0a0a0a;
-      color: #1ed760;
-      transform: rotate(5deg);
-      border: 2px solid #0a0a0a;
+    .cv-pulse {
+      width: min(460px, 68vw);
+      height: min(460px, 68vw);
+      border: 1.5px solid rgba(30, 215, 96, 0.42);
+      opacity: 0;
     }
+    .cv-pulse.p2 { border-color: rgba(255, 106, 213, 0.42); }
+    .cv-spark {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .cv-spark.sp1 { top: 24%; left: 19%; color: #ffd400; }
+    .cv-spark.sp2 { bottom: 21%; right: 17%; color: #1ed760; }
+    .cv-spark.sp3 { top: 28%; right: 24%; color: #0a0a0a; }
+    .cv-spark.sp4 { bottom: 30%; left: 22%; color: #f4f1ea; }
+    .cv-eq {
+      position: absolute;
+      bottom: max(22px, env(safe-area-inset-bottom, 16px));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .cv-eq span {
+      display: block;
+      width: 4px;
+      height: 100%;
+      border-radius: 99px;
+      background: #1ed760;
+      transform-origin: center bottom;
+      opacity: 0.78;
+      will-change: transform;
+    }
+    .cv-eq span:nth-child(3n+2) { background: #ff6ad5; }
+    .cv-eq span:nth-child(3n+3) { background: #ffd400; }
     .cv-lockup {
       position: relative;
       display: flex;
@@ -862,7 +896,16 @@
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 5px 5px 0 #1ed760;
+      border: 2px solid #0a0a0a;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 6px 6px 0 #1ed760;
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .cv-cta svg {
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .cv-cta:active {
+      transform: translate(3px, 3px) scale(0.97);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), 2px 2px 0 #1ed760;
     }
     .cv-cta-sheen {
       position: absolute;
@@ -1529,6 +1572,8 @@
 
     @media (hover: hover) and (pointer: fine) {
       .cta-btn:hover { opacity: 0.9; }
+      .cv-cta:hover { transform: translate(-2px, -2px); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 8px 8px 0 #1ed760; }
+      .cv-cta:hover svg { transform: translateX(2px) scale(1.1); }
       .quiz-opt:hover:not(.is-correct):not(.is-wrong) { background: rgba(255, 255, 255, 0.1); padding-left: 18px; }
       .w-row:hover:not(.is-on) { background: rgba(10, 10, 10, 0.08); }
       .eco-tile:hover { transform: translate(-2px, -3px) rotate(0deg) scale(1.03); }
@@ -1547,10 +1592,13 @@
       .em-rank-row { padding: 8px 0; grid-template-columns: 24px 32px minmax(0, 1fr) 46px; }
       .sig-split { grid-template-columns: 1fr; gap: 8px; padding-top: 10px; }
       .sig-side + .sig-side { border-left: none; padding-left: 0; border-top: 1px solid rgba(10,10,10,0.18); padding-top: 8px; }
-      .cv-sticker.s1 { top: 13%; left: 14px; font-size: 10px; padding: 7px 10px; }
-      .cv-sticker.s2 { bottom: 13%; right: 14px; font-size: 10px; padding: 7px 10px; }
-      .cv-sticker.s3 { display: none; }
       .cv-slab { width: 82vw; height: 34vh; }
+      .cv-wedge { width: 32vw; top: 15%; }
+      .cv-spark.sp1 { top: 19%; left: 10%; }
+      .cv-spark.sp2 { bottom: 20%; right: 10%; }
+      .cv-spark.sp3, .cv-spark.sp4 { display: none; }
+      .cv-eq { bottom: 38px; height: 22px; gap: 5px; }
+      .cv-eq span:nth-child(3n+2) { background: #f4f1ea; }
       .eco-spread { grid-template-columns: 1fr; gap: 22px; }
       .eco-left { gap: 10px; }
       .eco-blocks { max-width: 100%; gap: 10px 12px; margin-top: 2px; }
@@ -1866,29 +1914,39 @@
       const topWords = d.words.slice(0, 7);
 
       deck.innerHTML = `
-        <!-- 00: Opening — High-Energy Spotify Motion Poster -->
+        <!-- 00: Opening — High-Energy Spotify Cold-Open Welcome Intro -->
         <section class="slide" data-idx="0">
           <div class="cover-art" aria-hidden="true">
             <div class="cv-slab" id="cv-slab"></div>
             <div class="cv-arc" id="cv-arc"></div>
+            <div class="cv-wedge" id="cv-wedge"></div>
             <div class="cv-disc" id="cv-disc"></div>
+            <div class="cv-disc-2" id="cv-disc-2"></div>
+            <div class="cv-pulse p1" id="cv-pulse-1"></div>
+            <div class="cv-pulse p2" id="cv-pulse-2"></div>
+            <svg class="cv-spark sp1" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+            <svg class="cv-spark sp2" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z"/></svg>
+            <svg class="cv-spark sp3" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7.5"/></svg>
+            <svg class="cv-spark sp4" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="4" y1="20" x2="20" y2="4"/></svg>
+            <div class="cv-ribbon r1" id="cv-ribbon-1"></div>
+            <div class="cv-ribbon r2" id="cv-ribbon-2"></div>
           </div>
           ${marqueeHTML('28E REPLAY 2026', 'top')}
-          <div class="cv-sticker s1">100,121 MSGS</div>
-          <div class="cv-sticker s2">★ 318 DÍAS</div>
-          <div class="cv-sticker s3">FEB → DIC</div>
-          <div class="scene" style="gap:16px;">
+          <div class="scene" style="gap:18px;">
             <div class="eyebrow anim-el"><span class="chap-no">★</span><span class="chap-name">Edición oficial · ${esc(d.meta.spanLabel)}</span></div>
             <div class="cv-lockup">
               <span class="k-mask"><span class="k-line cv-word-28e">28E</span></span>
               <span class="cv-hl cv-word-replay" id="cv-replay-word">Replay</span>
               <span class="k-mask"><span class="k-line cv-word-year">2026.</span></span>
             </div>
-            <button type="button" class="cv-cta anim-el" id="btn-start">
+            <button type="button" class="cv-cta" id="btn-start">
               <span class="cv-cta-sheen" id="cv-cta-sheen"></span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               Iniciar
             </button>
+          </div>
+          <div class="cv-eq" id="cv-eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
         </section>
 
@@ -2506,6 +2564,12 @@
       if (reduced) {
         gsap.set(lines, { yPercent: 0, opacity: 1, rotate: 0 });
         gsap.set(anims, { y: 0, opacity: 1, scale: 1 });
+        if (idx === 0) {
+          gsap.set('#cv-disc, #cv-disc-2, #cv-pulse-1, #cv-pulse-2', { xPercent: -50, yPercent: -50 });
+          gsap.set('#cv-ribbon-1, #cv-ribbon-2', { display: 'none' });
+          gsap.set('#cv-replay-word, #btn-start, .cv-spark', { opacity: 1 });
+          gsap.set('#cv-eq span', { scaleY: 0.45 });
+        }
         if (idx === 1) {
           document.getElementById('odo-total').textContent = fmt(DATA.totals.messages);
           document.getElementById('odo-words').textContent = fmt(DATA.totals.words);
@@ -2534,15 +2598,70 @@
       slideTL.fromTo(anims, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: 'power3.out' }, 0.06);
 
       if (idx === 0) {
-        slideTL.fromTo('#cv-slab', { xPercent: 45, yPercent: -35, rotate: -24 }, { xPercent: 0, yPercent: 0, rotate: -14, duration: 0.84, ease: 'power4.out' }, 0);
-        slideTL.fromTo('#cv-arc', { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.88, ease: 'back.out(1.2)' }, 0.05);
-        slideTL.fromTo('#cv-replay-word', { rotate: -10, scale: 0.86, y: 16, opacity: 0 }, { rotate: -3, scale: 1, y: 0, opacity: 1, duration: 0.7, ease: 'back.out(1.55)' }, 0.16);
-        slideTL.fromTo(slide.querySelectorAll('.cv-sticker'), { scale: 0.72, opacity: 0, y: 22 }, { scale: 1, opacity: 1, y: 0, duration: 0.58, stagger: 0.085, ease: 'back.out(1.6)' }, 0.24);
+        gsap.set('#cv-disc, #cv-disc-2, #cv-pulse-1, #cv-pulse-2', { xPercent: -50, yPercent: -50, rotation: 0 });
+        gsap.set('#cv-ribbon-1', { xPercent: -130, rotate: -11, opacity: 0.96, visibility: 'visible' });
+        gsap.set('#cv-ribbon-2', { xPercent: 130, rotate: -11, opacity: 0.96, visibility: 'visible' });
+
+        // Cold-open diagonal ribbon slashes shooting past and clearing completely off-screen
+        slideTL
+          .to('#cv-ribbon-1', { xPercent: 130, duration: 0.72, ease: 'power3.inOut' }, 0)
+          .to('#cv-ribbon-1', { opacity: 0, duration: 0.22, ease: 'power2.out' }, 0.52)
+          .set('#cv-ribbon-1', { visibility: 'hidden' }, 0.75)
+          .to('#cv-ribbon-2', { xPercent: -130, duration: 0.76, ease: 'power3.inOut' }, 0.05)
+          .to('#cv-ribbon-2', { opacity: 0, duration: 0.22, ease: 'power2.out' }, 0.58)
+          .set('#cv-ribbon-2', { visibility: 'hidden' }, 0.82)
+          .fromTo('#cv-slab', { xPercent: 52, yPercent: -38, rotate: -26 }, { xPercent: 0, yPercent: 0, rotate: -14, duration: 0.86, ease: 'power4.out' }, 0.06)
+          .fromTo('#cv-arc', { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.92, ease: 'back.out(1.18)' }, 0.08)
+          .fromTo('#cv-wedge', { xPercent: -85, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.72, ease: 'power4.out' }, 0.14)
+          .fromTo('#cv-disc', { scale: 0.82, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.82, ease: 'power3.out' }, 0.12)
+          .fromTo('#cv-disc-2', { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.82, ease: 'power3.out' }, 0.16)
+          .fromTo('#cv-replay-word', { rotate: -11, scale: 0.82, y: 20, opacity: 0 }, { rotate: -3, scale: 1, y: 0, opacity: 1, duration: 0.68, ease: 'back.out(1.72)' }, 0.24)
+          .fromTo('#btn-start', { y: 24, scale: 0.92, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.54, ease: 'back.out(1.5)', clearProps: 'transform' }, 0.42)
+          .fromTo(slide.querySelectorAll('.cv-spark'), { scale: 0.65, opacity: 0, rotate: -40 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.64, stagger: 0.08, ease: 'back.out(1.75)' }, 0.34)
+          .fromTo(slide.querySelectorAll('#cv-eq span'), { scaleY: 0.15, opacity: 0 }, { scaleY: 0.55, opacity: 0.82, duration: 0.46, stagger: { each: 0.04, from: 'center' }, ease: 'power3.out' }, 0.46);
+
+        slideTL.add(() => spawnBurst(tW * 0.5, tH * 0.46, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 28), 0.32);
+
+        // Continuous living welcome atmosphere (started cleanly after entrance settles)
         ambientLoops.push(gsap.to('#cv-disc', { rotation: 360, duration: 36, ease: 'none', repeat: -1 }));
-        ambientLoops.push(gsap.to('#cv-cta-sheen', { xPercent: 230, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.2 }));
-        slide.querySelectorAll('.cv-sticker').forEach((st, i) => {
-          ambientLoops.push(gsap.to(st, { y: i % 2 === 0 ? -8 : 8, rotation: (i === 0 ? -6 : i === 1 ? 9 : 3), duration: 2.4 + i * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
-        });
+        ambientLoops.push(gsap.to('#cv-disc-2', { rotation: -360, duration: 22, ease: 'none', repeat: -1 }));
+        ambientLoops.push(gsap.to('#cv-cta-sheen', { xPercent: 240, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.1 }));
+
+        slideTL.add(() => {
+          ambientLoops.push(gsap.to('#cv-slab', { y: -14, rotation: -12.4, duration: 4.8, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          ambientLoops.push(gsap.to('#cv-arc', { x: 18, y: -12, scale: 1.035, duration: 5.5, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          ambientLoops.push(gsap.to('#cv-wedge', { x: 14, y: 6, duration: 3.9, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          ambientLoops.push(gsap.to('#cv-replay-word', { rotate: -1.8, y: -3, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          slide.querySelectorAll('.cv-spark').forEach((sp, i) => {
+            ambientLoops.push(gsap.to(sp, {
+              y: i % 2 === 0 ? -12 : 10,
+              rotation: i % 2 === 0 ? 45 : -45,
+              duration: 2.6 + i * 0.45,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            }));
+          });
+          slide.querySelectorAll('#cv-eq span').forEach((bar, i) => {
+            const peaks = [0.78, 1.0, 0.56, 0.92, 0.68, 0.96, 0.58, 0.88, 0.72];
+            ambientLoops.push(gsap.to(bar, {
+              scaleY: peaks[i % peaks.length],
+              duration: 0.48 + (i % 4) * 0.14,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut',
+              delay: i * 0.06
+            }));
+          });
+          [document.getElementById('cv-pulse-1'), document.getElementById('cv-pulse-2')].forEach((p, i) => {
+            if (!p) return;
+            ambientLoops.push(gsap.fromTo(
+              p,
+              { scale: 0.88, opacity: 0.36 },
+              { scale: 1.44, opacity: 0, duration: 2.8, repeat: -1, ease: 'power1.out', delay: i * 1.4 }
+            ));
+          });
+        }, 0.94);
       } else if (idx === 1) {
         countUp(document.getElementById('odo-total'), DATA.totals.messages, slideTL, 0.08, 1.35);
         countUp(document.getElementById('odo-words'), DATA.totals.words, slideTL, 0.18, 1.15);
