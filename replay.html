@@ -96,22 +96,20 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 170vmax;
-      height: 170vmax;
+      width: 240vmax;
+      height: 240vmax;
       border-radius: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      will-change: transform;
+      will-change: transform, opacity;
     }
     .wipe-bands {
       position: absolute;
-      inset: -24%;
+      inset: -30%;
       display: flex;
       transform: rotate(-12deg);
     }
     .wipe-band {
       flex: 1;
       height: 100%;
-      transform: translateY(115%);
       will-change: transform;
     }
 
@@ -124,6 +122,7 @@
       z-index: 70;
       padding: max(16px, env(safe-area-inset-top, 14px)) clamp(16px, 4vw, 32px) 0;
       pointer-events: none;
+      transition: color 320ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .progress-rail {
       display: flex;
@@ -141,6 +140,7 @@
       overflow: hidden;
       pointer-events: auto;
       cursor: pointer;
+      transition: opacity 280ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .prog-seg.is-done { opacity: 0.92; }
     .prog-seg.is-current { opacity: 1; }
@@ -1703,6 +1703,7 @@
     let DATA = null;
     let current = 0;
     let wipeTL = null;
+    let wipeTarget = null;
     let slideTL = null;
     let sprintTL = null;
     let ambientLoops = [];
@@ -1880,7 +1881,7 @@
             <div class="eyebrow anim-el"><span class="chap-no">★</span><span class="chap-name">Edición oficial · ${esc(d.meta.spanLabel)}</span></div>
             <div class="cv-lockup">
               <span class="k-mask"><span class="k-line cv-word-28e">28E</span></span>
-              <span class="k-line cv-word-replay" id="cv-replay-word">Replay</span>
+              <span class="cv-hl cv-word-replay" id="cv-replay-word">Replay</span>
               <span class="k-mask"><span class="k-line cv-word-year">2026.</span></span>
             </div>
             <button type="button" class="cv-cta anim-el" id="btn-start">
@@ -2459,15 +2460,32 @@
       };
 
       if (reduced) { draw(1); return; }
+      draw(0);
       const st = { p: 0 };
-      tl.to(st, { p: 1, duration: 1.05, ease: 'power3.out', onUpdate: () => draw(st.p) }, 0.14);
+      tl.to(st, { p: 1, duration: 1.15, ease: 'power3.out', onUpdate: () => draw(st.p) }, 0.12);
     }
 
     // ── Emoji Aura Layout (rendered declaratively in Slide 07) ──
     function buildEmojiAura() {}
 
-    // ── Master GSAP Slide Enter Choreography (zero stuck states!) ──
-    function enterSlide(idx) {
+    // ── Pre-reset dynamic SVG/canvas elements before curtain lifts (zero frame-0 flash) ──
+    function primeSlideVisuals(idx) {
+      if (idx === 2) {
+        const lCh = document.getElementById('sp-line-ch');
+        const lYa = document.getElementById('sp-line-ya');
+        if (lCh && lYa) {
+          gsap.set(lCh, { strokeDasharray: lCh.getTotalLength(), strokeDashoffset: lCh.getTotalLength() });
+          gsap.set(lYa, { strokeDasharray: lYa.getTotalLength(), strokeDashoffset: lYa.getTotalLength() });
+        }
+        gsap.set('#sp-area-ch, #sp-area-ya, #sp-peak-guide, #sp-peak-pin, #sp-dots-ch circle, #sp-dots-ya circle', { opacity: 0 });
+      }
+      if (idx === 9) {
+        gsap.set('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' });
+      }
+    }
+
+    // ── Master GSAP Slide Enter Choreography (fluid, zero flash, interruption-safe) ──
+    function enterSlide(idx, startPaused = false) {
       if (slideTL) { slideTL.kill(); slideTL = null; }
       if (sprintTL) { sprintTL.kill(); sprintTL = null; }
       killAmbientLoops();
@@ -2510,58 +2528,61 @@
         return;
       }
 
-      slideTL = gsap.timeline();
-      slideTL.fromTo(lines, { yPercent: 108, opacity: 0, rotate: 1 }, { yPercent: 0, opacity: 1, rotate: 0, duration: 0.58, stagger: 0.055, ease: 'power4.out' }, 0);
-      slideTL.fromTo(anims, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, stagger: 0.05, ease: 'power3.out' }, 0.06);
+      primeSlideVisuals(idx);
+      slideTL = gsap.timeline({ paused: startPaused });
+      slideTL.fromTo(lines, { yPercent: 108, opacity: 0, rotate: 1 }, { yPercent: 0, opacity: 1, rotate: 0, duration: 0.72, stagger: 0.075, ease: 'power4.out' }, 0);
+      slideTL.fromTo(anims, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: 'power3.out' }, 0.06);
 
       if (idx === 0) {
-        slideTL.fromTo('#cv-slab', { xPercent: 45, yPercent: -35, rotate: -24 }, { xPercent: 0, yPercent: 0, rotate: -14, duration: 0.72, ease: 'power4.out' }, 0);
-        slideTL.fromTo('#cv-arc', { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.78, ease: 'back.out(1.25)' }, 0.05);
-        slideTL.fromTo('#cv-replay-word', { rotate: -12, scale: 0.82, opacity: 0 }, { rotate: -3, scale: 1, opacity: 1, duration: 0.62, ease: 'back.out(1.7)' }, 0.16);
-        slideTL.fromTo(slide.querySelectorAll('.cv-sticker'), { scale: 0.6, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.52, stagger: 0.08, ease: 'back.out(1.8)' }, 0.24);
+        slideTL.fromTo('#cv-slab', { xPercent: 45, yPercent: -35, rotate: -24 }, { xPercent: 0, yPercent: 0, rotate: -14, duration: 0.84, ease: 'power4.out' }, 0);
+        slideTL.fromTo('#cv-arc', { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.88, ease: 'back.out(1.2)' }, 0.05);
+        slideTL.fromTo('#cv-replay-word', { rotate: -10, scale: 0.86, y: 16, opacity: 0 }, { rotate: -3, scale: 1, y: 0, opacity: 1, duration: 0.7, ease: 'back.out(1.55)' }, 0.16);
+        slideTL.fromTo(slide.querySelectorAll('.cv-sticker'), { scale: 0.72, opacity: 0, y: 22 }, { scale: 1, opacity: 1, y: 0, duration: 0.58, stagger: 0.085, ease: 'back.out(1.6)' }, 0.24);
         ambientLoops.push(gsap.to('#cv-disc', { rotation: 360, duration: 36, ease: 'none', repeat: -1 }));
         ambientLoops.push(gsap.to('#cv-cta-sheen', { xPercent: 230, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.2 }));
         slide.querySelectorAll('.cv-sticker').forEach((st, i) => {
           ambientLoops.push(gsap.to(st, { y: i % 2 === 0 ? -8 : 8, rotation: (i === 0 ? -6 : i === 1 ? 9 : 3), duration: 2.4 + i * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         });
       } else if (idx === 1) {
-        countUp(document.getElementById('odo-total'), DATA.totals.messages, slideTL, 0.08, 1.2);
-        countUp(document.getElementById('odo-words'), DATA.totals.words, slideTL, 0.16, 1.05);
-        countUp(document.getElementById('odo-avg'), DATA.totals.dailyAvgActive, slideTL, 0.2, 0.9);
-        countUp(document.getElementById('odo-pages'), DATA.totals.bookPages, slideTL, 0.24, 0.95);
+        countUp(document.getElementById('odo-total'), DATA.totals.messages, slideTL, 0.08, 1.35);
+        countUp(document.getElementById('odo-words'), DATA.totals.words, slideTL, 0.18, 1.15);
+        countUp(document.getElementById('odo-avg'), DATA.totals.dailyAvgActive, slideTL, 0.22, 1.0);
+        countUp(document.getElementById('odo-pages'), DATA.totals.bookPages, slideTL, 0.26, 1.05);
       } else if (idx === 2) {
-        slideTL.add(() => playSprintSVG(), 0.15);
+        slideTL.add(() => playSprintSVG(), 0.12);
       } else if (idx === 3) {
-        slideTL.fromTo(slide.querySelectorAll('#hof-rail .hof-tab'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, stagger: 0.05, ease: 'power3.out' }, 0.08);
-        slideTL.fromTo('#hof-feature', { x: 32, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, 0.14);
+        slideTL.fromTo(slide.querySelectorAll('#hof-rail .hof-tab'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, stagger: 0.06, ease: 'power3.out' }, 0.08);
+        slideTL.fromTo('#hof-feature', { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.58, ease: 'power3.out' }, 0.14);
       } else if (idx === 5) {
         drawPolarClock(slideTL);
       } else if (idx === 6) {
-        slideTL.fromTo(slide.querySelectorAll('.w-row'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, stagger: 0.04, ease: 'power3.out' }, 0.12);
+        slideTL.fromTo(slide.querySelectorAll('.w-row'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44, stagger: 0.05, ease: 'power3.out' }, 0.12);
       } else if (idx === 7) {
-        countUp(document.getElementById('em-hero-num'), DATA.emojis.top[0].count, slideTL, 0.12, 0.9);
-        slideTL.fromTo('#em-hero-glyph', { scale: 0.62, rotate: -12, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.62, ease: 'back.out(1.8)' }, 0.08);
-        slideTL.fromTo(slide.querySelectorAll('.em-rank-row'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, stagger: 0.055, ease: 'power3.out' }, 0.14);
+        countUp(document.getElementById('em-hero-num'), DATA.emojis.top[0].count, slideTL, 0.12, 1.05);
+        slideTL.fromTo('#em-hero-glyph', { scale: 0.72, rotate: -10, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0.08);
+        slideTL.fromTo(slide.querySelectorAll('.em-rank-row'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, stagger: 0.065, ease: 'power3.out' }, 0.14);
         slide.querySelectorAll('.em-meter-fill').forEach((f, i) => {
           const mx = Number(f.dataset.mx) || 0.2;
-          slideTL.fromTo(f, { scaleX: 0 }, { scaleX: mx, duration: 0.64, ease: 'power3.out' }, 0.22 + i * 0.06);
+          slideTL.fromTo(f, { scaleX: 0 }, { scaleX: mx, duration: 0.76, ease: 'power3.out' }, 0.22 + i * 0.07);
         });
         ambientLoops.push(gsap.to('#em-hero-glyph', { y: -10, scale: 1.05, duration: 2.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         slide.querySelectorAll('.em-blob').forEach((b, i) => {
           ambientLoops.push(gsap.to(b, { x: i % 2 === 0 ? 36 : -36, y: i === 1 ? -28 : 28, duration: 5.5 + i * 1.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         });
       } else if (idx === 8) {
-        slideTL.fromTo('#book-cover', { rotate: -9, x: -32, opacity: 0 }, { rotate: -3, x: 0, opacity: 1, duration: 0.64, ease: 'back.out(1.4)' }, 0.06);
-        slideTL.fromTo('#tl-fill', { scaleY: 0 }, { scaleY: 1, duration: 0.85, ease: 'power3.out' }, 0.14);
-        slideTL.fromTo(slide.querySelectorAll('.tl-row'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, stagger: 0.065, ease: 'power3.out' }, 0.16);
-        ambientLoops.push(gsap.to('#book-cover', { y: -7, rotate: -1.8, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        slideTL.fromTo('#book-cover', { rotate: -9, x: -34, opacity: 0 }, { rotate: -3, x: 0, opacity: 1, duration: 0.74, ease: 'back.out(1.35)' }, 0.06);
+        slideTL.fromTo('#tl-fill', { scaleY: 0 }, { scaleY: 1, duration: 0.96, ease: 'power3.out' }, 0.14);
+        slideTL.fromTo(slide.querySelectorAll('.tl-row'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, stagger: 0.075, ease: 'power3.out' }, 0.16);
+        slideTL.add(() => {
+          ambientLoops.push(gsap.to('#book-cover', { y: -7, rotate: -1.8, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        }, 0.85);
       } else if (idx === 9) {
-        slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.78, ease: 'power3.out' }, 0.08);
-        slideTL.fromTo('#rc-sheet', { y: -14 }, { y: 0, duration: 0.72, ease: 'power3.out' }, 0.08);
-        slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.032, ease: 'none' }, 0.16);
-        slideTL.fromTo('#rc-stamp', { scale: 1.4, opacity: 0, rotate: -14 }, { scale: 1, opacity: 1, rotate: -3, duration: 0.32, ease: 'back.out(2)' }, 0.72);
+        slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0.06);
+        slideTL.fromTo('#rc-sheet', { y: -16 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0.06);
+        slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.22, stagger: 0.04, ease: 'none' }, 0.16);
+        slideTL.fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 1, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.82);
       } else if (idx === 10) {
-        slideTL.fromTo('#eco-slash', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.72, ease: 'power4.out' }, 0);
+        slideTL.fromTo('#eco-slash', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.82, ease: 'power4.out' }, 0);
         const isMob = window.innerWidth <= 640;
         const tileTargets = [
           { r: -2,   y: 0 },
@@ -2574,27 +2595,27 @@
           slideTL.fromTo(
             tile,
             { scale: 0.86, y: tg.y + 24, rotate: tg.r - 5, opacity: 0 },
-            { scale: 1, y: tg.y, rotate: tg.r, opacity: 1, duration: 0.52, ease: 'back.out(1.55)', clearProps: 'transform' },
-            0.1 + i * 0.065
+            { scale: 1, y: tg.y, rotate: tg.r, opacity: 1, duration: 0.6, ease: 'back.out(1.45)', clearProps: 'transform' },
+            0.12 + i * 0.075
           );
         });
-        countUp(document.getElementById('eco-commits'), DATA.ecosystem.commits, slideTL, 0.16, 0.95);
-        countUp(document.getElementById('eco-songs'), DATA.ecosystem.songs, slideTL, 0.22, 0.85);
-        countUp(document.getElementById('eco-radio'), DATA.ecosystem.radioTracks, slideTL, 0.28, 0.9);
-        countUp(document.getElementById('eco-prods'), DATA.ecosystem.activeProducts, slideTL, 0.34, 0.7);
-        slideTL.fromTo(slide.querySelectorAll('.eco-track'), { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }, 0.18);
-        slideTL.fromTo(slide.querySelectorAll('.eco-track-bar'), { scaleY: 0 }, { scaleY: 1, duration: 0.34, stagger: 0.055, ease: 'power3.out' }, 0.22);
+        countUp(document.getElementById('eco-commits'), DATA.ecosystem.commits, slideTL, 0.18, 1.05);
+        countUp(document.getElementById('eco-songs'), DATA.ecosystem.songs, slideTL, 0.24, 0.95);
+        countUp(document.getElementById('eco-radio'), DATA.ecosystem.radioTracks, slideTL, 0.3, 1.0);
+        countUp(document.getElementById('eco-prods'), DATA.ecosystem.activeProducts, slideTL, 0.36, 0.78);
+        slideTL.fromTo(slide.querySelectorAll('.eco-track'), { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, stagger: 0.065, ease: 'power3.out', clearProps: 'transform' }, 0.2);
+        slideTL.fromTo(slide.querySelectorAll('.eco-track-bar'), { scaleY: 0 }, { scaleY: 1, duration: 0.42, stagger: 0.065, ease: 'power3.out' }, 0.24);
         ambientLoops.push(gsap.to('#eco-live-dot', { scale: 1.45, opacity: 0.45, duration: 0.95, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
       } else if (idx === 11) {
         gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50, rotation: 0 });
-        slideTL.fromTo('#fin-slab', { xPercent: -44, yPercent: 34, rotate: 20 }, { xPercent: 0, yPercent: 0, rotate: 12, duration: 0.76, ease: 'power4.out' }, 0);
-        slideTL.fromTo('#fin-arc', { scale: 0.74, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.25)' }, 0.04);
-        slideTL.fromTo('#fin-wedge', { xPercent: 75, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.62, ease: 'power4.out' }, 0.12);
-        slideTL.fromTo('#fin-disc', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }, 0.06);
-        slideTL.fromTo('#fin-disc-2', { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }, 0.1);
-        slideTL.fromTo('#fin-highlight', { rotate: -9, scale: 0.88, y: 18, opacity: 0 }, { rotate: -2.5, scale: 1, y: 0, opacity: 1, duration: 0.6, ease: 'back.out(1.65)' }, 0.14);
-        slideTL.fromTo(slide.querySelectorAll('.fin-spark'), { scale: 0.6, opacity: 0, rotate: -35 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.56, stagger: 0.07, ease: 'back.out(1.8)' }, 0.24);
-        slideTL.fromTo(slide.querySelectorAll('#fin-actions .fin-btn'), { y: 20, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.46, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' }, 0.34);
+        slideTL.fromTo('#fin-slab', { xPercent: -44, yPercent: 34, rotate: 20 }, { xPercent: 0, yPercent: 0, rotate: 12, duration: 0.84, ease: 'power4.out' }, 0);
+        slideTL.fromTo('#fin-arc', { scale: 0.74, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.88, ease: 'back.out(1.2)' }, 0.04);
+        slideTL.fromTo('#fin-wedge', { xPercent: 75, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.68, ease: 'power4.out' }, 0.14);
+        slideTL.fromTo('#fin-disc', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.78, ease: 'power3.out' }, 0.06);
+        slideTL.fromTo('#fin-disc-2', { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.78, ease: 'power3.out' }, 0.1);
+        slideTL.fromTo('#fin-highlight', { rotate: -9, scale: 0.88, y: 18, opacity: 0 }, { rotate: -2.5, scale: 1, y: 0, opacity: 1, duration: 0.66, ease: 'back.out(1.6)' }, 0.14);
+        slideTL.fromTo(slide.querySelectorAll('.fin-spark'), { scale: 0.68, opacity: 0, rotate: -35 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.62, stagger: 0.08, ease: 'back.out(1.65)' }, 0.24);
+        slideTL.fromTo(slide.querySelectorAll('#fin-actions .fin-btn'), { y: 22, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.52, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' }, 0.36);
 
         ambientLoops.push(gsap.to('#fin-disc', { rotation: -360, duration: 36, ease: 'none', repeat: -1 }));
         ambientLoops.push(gsap.to('#fin-disc-2', { rotation: 360, duration: 24, ease: 'none', repeat: -1 }));
@@ -2614,7 +2635,7 @@
               ease: 'sine.inOut'
             }));
           });
-        }, 0.82);
+        }, 0.9);
 
         const queueBurst = (delay) => {
           ambientLoops.push(gsap.delayedCall(delay, () => {
@@ -2625,7 +2646,7 @@
         };
         slideTL.add(() => spawnBurst(tW * 0.34, tH * 0.38, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 36), 0.22);
         slideTL.add(() => spawnBurst(tW * 0.66, tH * 0.38, ['#ff6ad5', '#ffd400', '#1ed760', '#f4f1ea'], 36), 0.42);
-        queueBurst(4.6);
+        queueBurst(4.8);
       }
     }
 
@@ -2651,15 +2672,38 @@
 
     function goTo(nextIdx, instant = false) {
       if (!DATA || nextIdx < 0 || nextIdx >= THEMES.length) return;
-      if (nextIdx === current && !instant) return;
+      if (nextIdx === current && wipeTarget === null && !instant) return;
+
+      const wipeLayer = document.getElementById('wipe-layer');
+      const circle = document.getElementById('wipe-circle');
+      const bandsWrap = document.getElementById('wipe-bands');
+      const bands = Array.from(bandsWrap.querySelectorAll('.wipe-band'));
+      const allSlides = Array.from(document.querySelectorAll('.slide'));
+
+      // Interruption-safe reset: kill any in-flight wipe/slide tweens so nothing ghosts or stalls
       if (wipeTL) { wipeTL.kill(); wipeTL = null; }
+      gsap.killTweensOf([circle, ...bands, ...allSlides]);
+      allSlides.forEach((s) => {
+        if (Number(s.dataset.idx) !== current) {
+          s.classList.remove('is-active');
+          gsap.set(s, { clearProps: 'transform,opacity' });
+        }
+      });
+
+      if (nextIdx === current && !instant) {
+        wipeTarget = null;
+        wipeLayer.style.visibility = 'hidden';
+        const curEl = document.querySelector(`.slide[data-idx="${current}"]`);
+        if (curEl) gsap.to(curEl, { x: 0, scale: 1, opacity: 1, duration: 0.36, ease: 'power3.out', clearProps: 'transform,opacity' });
+        return;
+      }
 
       const dir = nextIdx >= current ? 1 : -1;
       const prevEl = document.querySelector(`.slide[data-idx="${current}"]`);
       const nextEl = document.querySelector(`.slide[data-idx="${nextIdx}"]`);
       if (!nextEl) return;
 
-      const swap = () => {
+      const swap = (startPaused) => {
         if (prevEl && prevEl !== nextEl) {
           prevEl.classList.remove('is-active');
           gsap.set(prevEl, { clearProps: 'transform,opacity' });
@@ -2668,29 +2712,27 @@
         current = nextIdx;
         applyTheme(current);
         if (!instant && !reduced) {
-          gsap.fromTo(nextEl, { x: dir * 48, scale: 0.965 }, { x: 0, scale: 1, duration: 0.44, ease: 'power3.out' });
+          gsap.set(nextEl, { x: dir * 56, scale: 0.955, opacity: 1 });
         } else {
           gsap.set(nextEl, { clearProps: 'transform,opacity' });
         }
-        enterSlide(current);
+        enterSlide(current, startPaused);
       };
 
-      const wipeLayer = document.getElementById('wipe-layer');
+      const revealSlide = () => {
+        if (slideTL) slideTL.play(0);
+        gsap.to(nextEl, { x: 0, scale: 1, duration: 0.68, ease: 'power3.out', clearProps: 'transform' });
+      };
+
       if (instant || reduced) {
         wipeLayer.style.visibility = 'hidden';
-        swap();
+        swap(false);
         return;
       }
 
       const th = THEMES[nextIdx];
-      const circle = document.getElementById('wipe-circle');
-      const bandsWrap = document.getElementById('wipe-bands');
-      const bands = Array.from(bandsWrap.querySelectorAll('.wipe-band'));
+      wipeTarget = nextIdx;
       wipeLayer.style.visibility = 'visible';
-
-      if (prevEl && prevEl !== nextEl) {
-        gsap.to(prevEl, { x: -dir * 52, scale: 0.95, duration: 0.24, ease: 'power2.in' });
-      }
 
       if (th.wipe === 'circle') {
         bandsWrap.style.display = 'none';
@@ -2698,33 +2740,59 @@
         circle.style.background = th.bg;
         circle.style.left = dir > 0 ? '82%' : '18%';
         circle.style.top = '50%';
-        gsap.set(circle, { scale: 0.01, opacity: 1 });
+        gsap.set(circle, { xPercent: -50, yPercent: -50, scale: 0.02, opacity: 1 });
+
         wipeTL = gsap.timeline({
-          onComplete: () => { wipeLayer.style.visibility = 'hidden'; wipeTL = null; }
-        })
-          .to(circle, { scale: 1.18, duration: 0.32, ease: 'power3.inOut' })
-          .add(swap)
-          .to(circle, { opacity: 0, duration: 0.24, ease: 'power2.out' });
+          onComplete: () => {
+            wipeLayer.style.visibility = 'hidden';
+            gsap.set(circle, { clearProps: 'transform,opacity' });
+            wipeTarget = null;
+            wipeTL = null;
+          }
+        });
+        if (prevEl && prevEl !== nextEl) {
+          wipeTL.to(prevEl, { x: -dir * 72, scale: 0.94, opacity: 0.45, duration: 0.42, ease: 'power3.inOut' }, 0);
+        }
+        wipeTL
+          .to(circle, { scale: 1.06, duration: 0.46, ease: 'power3.inOut' }, 0)
+          .add(() => { wipeTarget = null; swap(true); }, 0.44)
+          .add(revealSlide, 0.50)
+          .to(circle, { scale: 1.12, opacity: 0, duration: 0.42, ease: 'power2.out' }, 0.48);
       } else {
         circle.style.display = 'none';
         bandsWrap.style.display = 'flex';
         bands.forEach((b, i) => { b.style.background = i % 2 === 0 ? th.bg : th.accent; });
         const ordered = dir > 0 ? bands.slice().reverse() : bands;
-        gsap.set(ordered, { yPercent: dir > 0 ? 115 : -115 });
+        gsap.set(ordered, { yPercent: dir > 0 ? 112 : -112 });
+
         wipeTL = gsap.timeline({
-          onComplete: () => { wipeLayer.style.visibility = 'hidden'; wipeTL = null; }
-        })
-          .to(ordered, { yPercent: 0, duration: 0.28, stagger: 0.028, ease: 'power3.inOut' })
-          .add(swap)
-          .to(ordered, { yPercent: dir > 0 ? -115 : 115, duration: 0.3, stagger: 0.028, ease: 'power3.inOut' });
+          onComplete: () => {
+            wipeLayer.style.visibility = 'hidden';
+            gsap.set(ordered, { clearProps: 'transform' });
+            wipeTarget = null;
+            wipeTL = null;
+          }
+        });
+        if (prevEl && prevEl !== nextEl) {
+          wipeTL.to(prevEl, { x: -dir * 72, scale: 0.94, opacity: 0.45, duration: 0.44, ease: 'power3.inOut' }, 0);
+        }
+        wipeTL
+          .to(ordered, { yPercent: 0, duration: 0.36, stagger: 0.034, ease: 'power3.inOut' }, 0)
+          .add(() => { wipeTarget = null; swap(true); }, 0.49)
+          .to(ordered, { yPercent: dir > 0 ? -112 : 112, duration: 0.48, stagger: 0.036, ease: 'power3.out' }, 0.51)
+          .add(revealSlide, 0.55);
       }
     }
 
     // ── Navigation (PC: edge chevrons + keyboard arrows; Mobile: touch swipe + edge taps) ──
-    document.getElementById('edge-prev').addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
-    document.getElementById('edge-next').addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
-    document.getElementById('tap-left').addEventListener('click', () => goTo(current - 1));
-    document.getElementById('tap-right').addEventListener('click', () => goTo(current + 1));
+    const stepBy = (delta) => {
+      const base = wipeTarget !== null ? wipeTarget : current;
+      goTo(base + delta);
+    };
+    document.getElementById('edge-prev').addEventListener('click', (e) => { e.stopPropagation(); stepBy(-1); });
+    document.getElementById('edge-next').addEventListener('click', (e) => { e.stopPropagation(); stepBy(1); });
+    document.getElementById('tap-left').addEventListener('click', () => stepBy(-1));
+    document.getElementById('tap-right').addEventListener('click', () => stepBy(1));
     document.getElementById('btn-home').addEventListener('click', () => { window.location.href = 'index.html'; });
 
     let px = 0, py = 0, pOn = false, activePointerId = null;
@@ -2741,7 +2809,7 @@
       pOn = false;
       activePointerId = null;
       const dx = e.clientX - px, dy = e.clientY - py;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) goTo(dx < 0 ? current + 1 : current - 1);
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) stepBy(dx < 0 ? 1 : -1);
     }, { passive: true });
     app.addEventListener('pointercancel', (e) => {
       if (e.pointerId === activePointerId) { pOn = false; activePointerId = null; }
@@ -2751,9 +2819,9 @@
       if (e.key === 'ArrowRight' || e.key === ' ') {
         e.preventDefault();
         if (current === 0) startAudio();
-        goTo(current + 1);
+        stepBy(1);
       } else if (e.key === 'ArrowLeft') {
-        e.preventDefault(); goTo(current - 1);
+        e.preventDefault(); stepBy(-1);
       } else if (e.key.toLowerCase() === 'm') {
         toggleMute();
       } else if (e.key.toLowerCase() === 'f' && current === 3) {
