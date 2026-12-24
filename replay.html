@@ -670,46 +670,175 @@
       opacity: 0.9;
     }
 
-    /* ── Slide 05: Polar 24h Clock (NO chip boxes!) ── */
-    .polar-box {
+    /* ── Slide 05: Interactive 24h Midnight Observatory Dial ── */
+    .clk-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+      gap: clamp(22px, 5vw, 56px);
+      align-items: center;
+      width: 100%;
+      max-width: 960px;
+      text-align: left;
+    }
+    .clk-dial {
       position: relative;
-      width: min(320px, 72vw);
-      height: min(320px, 72vw);
+      width: min(370px, 84vw);
+      height: min(370px, 84vw);
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
     }
-    #polar-canvas { width: 100%; height: 100%; }
-    .polar-readout {
-      position: absolute;
-      text-align: center;
+    .clk-dial:active { cursor: grabbing; }
+    .clk-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .clk-spoke-bar {
+      transition: opacity 220ms ease, stroke 220ms ease;
       pointer-events: none;
     }
-    .polar-readout strong {
-      display: block;
-      font-size: clamp(1.5rem, 5vw, 2.2rem);
-      font-weight: 900;
-      letter-spacing: -0.045em;
-      color: #ff6ad5;
-      font-variant-numeric: tabular-nums;
+    .clk-spoke-hit {
+      cursor: pointer;
     }
-    .polar-readout span {
-      font: 700 9.5px/1 var(--font-mono);
-      letter-spacing: 0.1em;
+    .clk-readout {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 22%;
+    }
+    .clk-hour-tag {
+      font: 800 10.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      opacity: 0.72;
+      color: var(--clk-col, #ff6ad5);
+      margin-bottom: 6px;
     }
-    .phase-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .clk-val {
+      font-size: clamp(2.15rem, 5.2vw, 3.05rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 0.92;
+      color: #f4f1ea;
+      font-variant-numeric: tabular-nums;
+      will-change: transform;
+    }
+    .clk-sub {
+      margin-top: 7px;
+      font: 600 10px/1.25 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.62;
+    }
+    .clk-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .clk-note {
+      font-size: clamp(0.88rem, 1.8vw, 0.98rem);
+      line-height: 1.48;
+      color: rgba(244, 241, 234, 0.78);
+      max-width: 420px;
+      min-height: 2.8em;
+    }
+    .clk-note strong { color: #f4f1ea; font-weight: 800; }
+    .clk-phases {
+      display: flex;
+      flex-direction: column;
       width: 100%;
-      max-width: 620px;
+      max-width: 430px;
       border-top: 1px solid rgba(244, 241, 234, 0.2);
+      margin-top: 2px;
     }
-    .phase-col { padding: 12px 6px; text-align: center; }
-    .phase-col + .phase-col { border-left: 1px solid rgba(244, 241, 234, 0.12); }
-    .phase-col strong { display: block; font-size: 1.2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
-    .phase-col span { display: block; margin-top: 4px; font: 700 9px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.62; }
+    .clk-phase {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #f4f1ea;
+      padding: 11px 4px;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) 54px;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: opacity 200ms ease, background-color 180ms ease, padding-left 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .clk-phase.is-dim { opacity: 0.38; }
+    .clk-phase.is-on {
+      background-color: rgba(255, 255, 255, 0.06);
+      padding-left: 10px;
+    }
+    .clk-ph-name {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .clk-ph-name b {
+      font: 800 11px/1 var(--font-sans);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .clk-ph-name small {
+      font: 600 9px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      opacity: 0.56;
+    }
+    .clk-ph-track {
+      display: block;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(244, 241, 234, 0.12);
+      overflow: hidden;
+    }
+    .clk-ph-fill {
+      display: block;
+      height: 100%;
+      width: 100%;
+      border-radius: 99px;
+      background: var(--ph-col, #ff6ad5);
+      transform-origin: left center;
+      will-change: transform;
+    }
+    .clk-ph-pct {
+      font: 900 13px/1 var(--font-sans);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--ph-col, #f4f1ea);
+    }
+    .clk-meta-duo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      margin-top: 2px;
+      font: 600 10.5px/1.3 var(--font-mono);
+      letter-spacing: 0.05em;
+      color: rgba(244, 241, 234, 0.68);
+    }
+    .clk-meta-duo strong {
+      color: #f4f1ea;
+      font-weight: 800;
+      margin-right: 4px;
+    }
+    .clk-hint {
+      font: 600 9px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.42;
+      margin-top: -6px;
+    }
 
     /* ── Slide 06: Typographic Dictionary Poster (NO cartoon pills!) ── */
     .word-ledger {
@@ -1717,6 +1846,7 @@
       .cta-btn:hover { opacity: 0.9; }
       .brand-link:hover { opacity: 1; }
       .prog-seg:not(.is-current):hover::before { opacity: 0.85; transform: scale(1.35); }
+      .clk-phase:not(.is-on):hover { background-color: rgba(255, 255, 255, 0.045); padding-left: 8px; }
       .rc-feed-btn:hover { color: #1ed760; }
       .rc-row:not(.is-marked):hover { background-color: rgba(255, 212, 0, 0.14); }
       .rc-barcode:hover { background-color: rgba(28, 28, 30, 0.045); }
@@ -1812,9 +1942,14 @@
       .edge-nav { display: none; }
       .nav-whisper { display: block; bottom: 10px; opacity: 0.45; }
       .tap-zone { display: block; width: 12vw; }
-      .phase-strip { grid-template-columns: repeat(2, 1fr); }
-      .phase-col:nth-child(3) { border-left: none; border-top: 1px solid rgba(244, 241, 234, 0.12); }
-      .phase-col:nth-child(4) { border-top: 1px solid rgba(244, 241, 234, 0.12); }
+      .clk-spread { grid-template-columns: 1fr; gap: 14px; text-align: center; }
+      .clk-dial { width: min(272px, 76vw); height: min(272px, 76vw); }
+      .clk-panel { align-items: center; gap: 8px; }
+      .clk-note { font-size: 0.82rem; min-height: 0; max-width: 320px; }
+      .clk-phases { max-width: 330px; }
+      .clk-phase { padding: 8px 2px; grid-template-columns: 84px minmax(0, 1fr) 48px; gap: 10px; }
+      .clk-meta-duo { justify-content: center; font-size: 9.5px; gap: 6px 16px; }
+      .clk-hint { display: none; }
       .deck-viewport { width: min(290px, 82vw); height: min(390px, 53vh); }
       .tap-zone { width: 11vw; }
     }
@@ -2172,25 +2307,54 @@
           </div>
         </section>
 
-        <!-- 05: Polar 24h Clock -->
+        <!-- 05: Interactive 24h Midnight Observatory Dial -->
         <section class="slide" data-idx="5">
-          <div class="scene">
-            <div class="eyebrow anim-el"><span class="chap-no">05</span><span class="chap-name">Club nocturno</span></div>
-            <h2 class="hero-title" style="font-size:clamp(1.85rem,5.4vw,3.2rem);">
-              <span class="k-mask"><span class="k-line">Club de las <em>${esc(cl.peakHourLabel)}.</em></span></span>
-            </h2>
-            <div class="polar-box anim-el">
-              <canvas id="polar-canvas" width="320" height="320"></canvas>
-              <div class="polar-readout">
-                <strong>${fmt(cl.peakHourCount)}</strong>
-                <span>msgs a las 11 PM</span>
+          <div class="scene" style="max-width:980px;">
+            <div class="clk-spread">
+              <div class="clk-dial anim-el" id="clk-dial" role="application" aria-label="Reloj interactivo de 24 horas">
+                <svg class="clk-svg" id="clk-svg" viewBox="0 0 380 380"></svg>
+                <div class="clk-readout" id="clk-readout">
+                  <span class="clk-hour-tag" id="clk-hour-tag">${esc(cl.peakHourLabel)}</span>
+                  <strong class="clk-val" id="clk-val">${fmt(cl.peakHourCount)}</strong>
+                  <span class="clk-sub" id="clk-sub">Hora pico · 9.7% del año</span>
+                </div>
               </div>
-            </div>
-            <div class="phase-strip anim-el">
-              <div class="phase-col"><strong>${cl.eveningPct}%</strong><span>Noche 18–23</span></div>
-              <div class="phase-col"><strong>${cl.nightPct}%</strong><span>Madrug. 0–4</span></div>
-              <div class="phase-col"><strong>${cl.afternoonPct}%</strong><span>Tarde 12–17</span></div>
-              <div class="phase-col"><strong>${cl.medianReplyMin} min</strong><span>Resp. mediana</span></div>
+              <div class="clk-panel">
+                <div class="eyebrow anim-el"><span class="chap-no">05</span><span class="chap-name">Club nocturno</span></div>
+                <h2 class="hero-title" style="font-size:clamp(2rem,4.8vw,3.35rem);line-height:0.96;">
+                  <span class="k-mask"><span class="k-line">Club de las <em>${esc(cl.peakHourLabel)}.</em></span></span>
+                </h2>
+                <p class="clk-note anim-el" id="clk-note">
+                  Entre las <strong>10 PM y 12 AM</strong> cayeron <strong>${fmt(cl.hours[22] + cl.hours[23] + cl.hours[0])} mensajes</strong> — casi 1 de cada 3 del año.
+                </p>
+                <div class="clk-phases anim-el" id="clk-phases">
+                  <button type="button" class="clk-phase" data-phase="evening" style="--ph-col:#ff6ad5;">
+                    <span class="clk-ph-name"><b>Noche</b><small>18:00 – 23:59</small></span>
+                    <span class="clk-ph-track"><span class="clk-ph-fill" data-mx="${(cl.eveningPct / 50).toFixed(3)}"></span></span>
+                    <span class="clk-ph-pct">${cl.eveningPct}%</span>
+                  </button>
+                  <button type="button" class="clk-phase" data-phase="afternoon" style="--ph-col:#ffd400;">
+                    <span class="clk-ph-name"><b>Tarde</b><small>12:00 – 17:59</small></span>
+                    <span class="clk-ph-track"><span class="clk-ph-fill" data-mx="${(cl.afternoonPct / 50).toFixed(3)}"></span></span>
+                    <span class="clk-ph-pct">${cl.afternoonPct}%</span>
+                  </button>
+                  <button type="button" class="clk-phase" data-phase="night" style="--ph-col:#1ed760;">
+                    <span class="clk-ph-name"><b>Madrugada</b><small>00:00 – 04:59</small></span>
+                    <span class="clk-ph-track"><span class="clk-ph-fill" data-mx="${(cl.nightPct / 50).toFixed(3)}"></span></span>
+                    <span class="clk-ph-pct">${cl.nightPct}%</span>
+                  </button>
+                  <button type="button" class="clk-phase" data-phase="morning" style="--ph-col:#cbd5e1;">
+                    <span class="clk-ph-name"><b>Mañana</b><small>05:00 – 11:59</small></span>
+                    <span class="clk-ph-track"><span class="clk-ph-fill" data-mx="${(cl.morningPct / 50).toFixed(3)}"></span></span>
+                    <span class="clk-ph-pct">${cl.morningPct.toFixed(1)}%</span>
+                  </button>
+                </div>
+                <div class="clk-meta-duo anim-el">
+                  <span><strong>${esc(cl.peakDow)}</strong> día pico (${fmt(cl.peakDowCount)})</span>
+                  <span><strong>${cl.medianReplyMin} min</strong> respuesta mediana</span>
+                </div>
+                <span class="clk-hint anim-el">Gira el reloj o pulsa una franja</span>
+              </div>
             </div>
           </div>
         </section>
@@ -2765,53 +2929,201 @@
     function cycleCard(dir) { selectHof((cardIdx + dir + DATA.tradingCards.length) % DATA.tradingCards.length, true); }
     function flipCard() { cycleCard(1); }
 
-    // ── Polar 24h Clock Canvas (GSAP animated sweep) ──
-    function drawPolarClock(tl) {
-      const c = document.getElementById('polar-canvas');
-      if (!c || !DATA) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const size = 320;
-      c.width = size * dpr;
-      c.height = size * dpr;
-      const ctx = c.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const hrs = DATA.clock.hours, maxH = Math.max(...hrs), peakIdx = DATA.clock.peakHourIndex;
-      const cx = size / 2, cy = size / 2, rIn = 80, rMax = 138;
+    // ── Interactive 24h Midnight Observatory Dial (SVG + Scrub + Phase Filter) ──
+    let clkState = { hour: 23, phase: null, built: false };
+    const CLK_PHASES = {
+      evening:   { label: 'Noche',     hours: [18,19,20,21,22,23], peak: 23, color: '#ff6ad5', note: (c) => `<strong>Noche (18–23h):</strong> ${fmt(c.eveningCount)} mensajes (${c.eveningPct}%), el turno dueño absoluto de 2026.` },
+      afternoon: { label: 'Tarde',     hours: [12,13,14,15,16,17], peak: 13, color: '#ffd400', note: (c) => `<strong>Tarde (12–17h):</strong> ${fmt(c.afternoonCount)} mensajes (${c.afternoonPct}%), ritmo constante desde el mediodía.` },
+      night:     { label: 'Madrugada', hours: [0,1,2,3,4],         peak: 0,  color: '#1ed760', note: (c) => `<strong>Madrugada (00–04h):</strong> ${fmt(c.nightCount)} mensajes (${c.nightPct}%) — 12 AM sola sumó ${fmt(c.hours[0])}.` },
+      morning:   { label: 'Mañana',    hours: [5,6,7,8,9,10,11],   peak: 11, color: '#cbd5e1', note: (c) => `<strong>Mañana (05–11h):</strong> ${fmt(c.morningCount)} mensajes (${c.morningPct}%), con calma total a las 6 AM (${fmt(c.hours[6])}).` }
+    };
+    const fmtHour = (h) => h === 0 ? '12:00 AM' : h < 12 ? `${h}:00 AM` : h === 12 ? '12:00 PM' : `${h - 12}:00 PM`;
+    const phaseOfHour = (h) => Object.keys(CLK_PHASES).find((k) => CLK_PHASES[k].hours.includes(h));
 
-      const draw = (prog) => {
-        ctx.clearRect(0, 0, size, size);
-        ctx.strokeStyle = 'rgba(244,241,234,0.12)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(cx, cy, rIn - 8, 0, Math.PI * 2);
-        ctx.stroke();
+    function updateClockReadout(h, animate = true) {
+      if (!DATA) return;
+      const cl = DATA.clock, hrs = cl.hours, total = hrs.reduce((a, b) => a + b, 0);
+      const minH = hrs.indexOf(Math.min(...hrs));
+      clkState.hour = h;
+      const count = hrs[h], pct = ((count / total) * 100).toFixed(1);
+      const phKey = phaseOfHour(h);
+      const col = h === cl.peakHourIndex ? '#ff6ad5' : (phKey === 'evening' || phKey === 'night') ? '#1ed760' : phKey === 'afternoon' ? '#ffd400' : '#cbd5e1';
 
-        for (let h = 0; h < 24; h++) {
-          const angle = -Math.PI / 2 + (h / 24) * Math.PI * 2;
-          const lp = Math.max(0, Math.min(1, prog * 24 - h + 0.4));
-          const len = (hrs[h] / maxH) * (rMax - rIn) * lp;
-          ctx.strokeStyle = h === peakIdx ? '#ff6ad5' : (h >= 18 || h <= 1 ? '#1ed760' : 'rgba(244,241,234,0.42)');
-          ctx.lineWidth = h === peakIdx ? 10 : 6;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(angle) * rIn, cy + Math.sin(angle) * rIn);
-          ctx.lineTo(cx + Math.cos(angle) * (rIn + Math.max(3, len)), cy + Math.sin(angle) * (rIn + Math.max(3, len)));
-          ctx.stroke();
+      const tag = document.getElementById('clk-hour-tag');
+      const val = document.getElementById('clk-val');
+      const sub = document.getElementById('clk-sub');
+      const readout = document.getElementById('clk-readout');
+      const note = document.getElementById('clk-note');
+      if (readout) readout.style.setProperty('--clk-col', col);
+      if (tag) tag.textContent = fmtHour(h);
+      if (val) {
+        val.textContent = fmt(count);
+        if (animate && !reduced) gsap.fromTo(val, { scale: 0.92 }, { scale: 1, duration: 0.24, ease: 'back.out(1.8)' });
+      }
+      if (sub) {
+        const badge = h === cl.peakHourIndex ? 'Hora pico' : h === minH ? 'La más calma' : h === 0 ? 'Medianoche' : CLK_PHASES[phKey].label;
+        sub.textContent = `${badge} · ${pct}%`;
+      }
+      if (note && !clkState.phase) {
+        note.innerHTML = h === cl.peakHourIndex
+          ? `Entre las <strong>10 PM y 12 AM</strong> cayeron <strong>${fmt(hrs[22] + hrs[23] + hrs[0])} mensajes</strong> — casi 1 de cada 3 del año.`
+          : `A las <strong>${fmtHour(h)}</strong> se acumularon <strong>${fmt(count)} mensajes</strong> (${pct}% de todo el año).`;
+      }
+
+      // Highlight spokes
+      const allowed = clkState.phase ? CLK_PHASES[clkState.phase].hours : null;
+      document.querySelectorAll('#clk-svg .clk-spoke-bar').forEach((bar) => {
+        const bh = Number(bar.dataset.h);
+        const isSel = bh === h;
+        const inPh = !allowed || allowed.includes(bh);
+        bar.style.opacity = isSel ? '1' : inPh ? '0.82' : '0.16';
+        bar.style.stroke = isSel ? (bh === cl.peakHourIndex ? '#ff6ad5' : '#ffd400') : (bh === cl.peakHourIndex ? '#ff6ad5' : (bh >= 18 || bh <= 1 ? '#1ed760' : 'rgba(244,241,234,0.34)'));
+        bar.setAttribute('stroke-width', isSel ? '11.5' : (bh === cl.peakHourIndex ? '9.5' : '6.5'));
+      });
+
+      // Smooth shortest-path needle swing anchored at exact SVG center (190, 190)
+      const needle = document.getElementById('clk-needle');
+      if (needle) {
+        const target = h * 15;
+        if (!animate || reduced) {
+          gsap.set(needle, { rotation: target, svgOrigin: '190 190' });
+        } else {
+          const cur = Number(gsap.getProperty(needle, 'rotation')) || 0;
+          const diff = (((target - cur) % 360) + 540) % 360 - 180;
+          gsap.to(needle, { rotation: cur + diff, duration: 0.34, ease: 'power3.out', svgOrigin: '190 190' });
         }
-        ctx.fillStyle = 'rgba(244,241,234,0.65)';
-        ctx.font = '700 10px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        [[0, '00'], [6, '06'], [12, '12'], [18, '18']].forEach(([hr, lbl]) => {
-          const a = -Math.PI / 2 + (hr / 24) * Math.PI * 2;
-          ctx.fillText(lbl, cx + Math.cos(a) * (rMax + 16), cy + Math.sin(a) * (rMax + 16));
-        });
+      }
+    }
+
+    function selectClockPhase(key) {
+      clkState.phase = clkState.phase === key ? null : key;
+      const cl = DATA.clock;
+      document.querySelectorAll('#clk-phases .clk-phase').forEach((b) => {
+        const on = b.dataset.phase === clkState.phase;
+        b.classList.toggle('is-on', on);
+        b.classList.toggle('is-dim', !!clkState.phase && !on);
+      });
+      const note = document.getElementById('clk-note');
+      if (clkState.phase) {
+        if (note) note.innerHTML = CLK_PHASES[clkState.phase].note(cl);
+        updateClockReadout(CLK_PHASES[clkState.phase].peak, true);
+      } else {
+        updateClockReadout(cl.peakHourIndex, true);
+      }
+    }
+
+    function initClockDial() {
+      const svg = document.getElementById('clk-svg');
+      const dial = document.getElementById('clk-dial');
+      if (!svg || !dial || !DATA || clkState.built) return;
+      clkState.built = true;
+
+      const cl = DATA.clock, hrs = cl.hours, maxH = Math.max(...hrs);
+      const cx = 190, cy = 190, rIn = 96, rMax = 158;
+
+      let spokes = '';
+      for (let h = 0; h < 24; h++) {
+        const len = Math.max(8, (hrs[h] / maxH) * (rMax - rIn));
+        const col = h === cl.peakHourIndex ? '#ff6ad5' : (h >= 18 || h <= 1 ? '#1ed760' : 'rgba(244,241,234,0.34)');
+        spokes += `
+          <g transform="rotate(${h * 15} ${cx} ${cy})">
+            <line class="clk-spoke-bar" data-h="${h}" data-len="${len.toFixed(1)}"
+              x1="${cx}" y1="${cy - rIn}" x2="${cx}" y2="${(cy - rIn - len).toFixed(1)}"
+              stroke="${col}" stroke-width="${h === cl.peakHourIndex ? 9.5 : 6.5}" stroke-linecap="round" />
+            <rect class="clk-spoke-hit" data-h="${h}" x="${cx - 14}" y="12" width="28" height="106" fill="transparent" />
+          </g>`;
+      }
+
+      const labels = [[0,'00'],[3,'03'],[6,'06'],[9,'09'],[12,'12'],[15,'15'],[18,'18'],[21,'21']].map(([hr, txt]) => {
+        const a = -Math.PI / 2 + (hr / 24) * Math.PI * 2;
+        const maj = hr % 6 === 0;
+        const x = cx + Math.cos(a) * 176;
+        const y = cy + Math.sin(a) * 176;
+        return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
+          fill="${maj ? 'rgba(244,241,234,0.86)' : 'rgba(244,241,234,0.38)'}"
+          font-family="JetBrains Mono, monospace" font-size="${maj ? 11.5 : 9.5}" font-weight="${maj ? 800 : 600}">${txt}</text>`;
+      }).join('');
+
+      svg.innerHTML = `
+        <circle cx="${cx}" cy="${cy}" r="${rIn - 8}" fill="none" stroke="rgba(244,241,234,0.12)" stroke-width="1.5" />
+        <circle cx="${cx}" cy="${cy}" r="${rMax + 4}" fill="none" stroke="rgba(244,241,234,0.08)" stroke-width="1" stroke-dasharray="2 6" />
+        ${spokes}
+        <g id="clk-needle" style="pointer-events:none;">
+          <line x1="${cx}" y1="${cy - rIn + 10}" x2="${cx}" y2="${cy - rMax - 6}" stroke="rgba(255,255,255,0.48)" stroke-width="1.5" stroke-dasharray="3 3" />
+          <circle cx="${cx}" cy="${cy - rMax - 6}" r="4.5" fill="#ffd400" />
+        </g>
+        ${labels}
+      `;
+
+      // Hour direct interaction (click + scrub drag + fine-pointer hover)
+      const hourFromEvent = (e) => {
+        const r = svg.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width / 2);
+        const y = e.clientY - (r.top + r.height / 2);
+        if (Math.hypot(x, y) < r.width * 0.16) return null;
+        const deg = (Math.atan2(y, x) * 180 / Math.PI + 90 + 360) % 360;
+        return Math.round(deg / 15) % 24;
       };
 
-      if (reduced) { draw(1); return; }
-      draw(0);
-      const st = { p: 0 };
-      tl.to(st, { p: 1, duration: 1.15, ease: 'power3.out', onUpdate: () => draw(st.p) }, 0.12);
+      let scrubbing = false;
+      dial.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        const h = hourFromEvent(e);
+        if (h === null) return;
+        scrubbing = true;
+        if (dial.setPointerCapture) try { dial.setPointerCapture(e.pointerId); } catch (_) {}
+        clkState.phase = null;
+        document.querySelectorAll('#clk-phases .clk-phase').forEach((b) => b.classList.remove('is-on', 'is-dim'));
+        updateClockReadout(h, true);
+      });
+      dial.addEventListener('pointermove', (e) => {
+        const h = hourFromEvent(e);
+        if (h === null) return;
+        if (scrubbing) {
+          if (h !== clkState.hour) updateClockReadout(h, true);
+        } else if (e.pointerType === 'mouse' && h !== clkState.hour) {
+          updateClockReadout(h, true);
+        }
+      });
+      dial.addEventListener('pointerup', () => { scrubbing = false; });
+      dial.addEventListener('pointercancel', () => { scrubbing = false; });
+
+      // Phase buttons
+      document.querySelectorAll('#clk-phases .clk-phase').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectClockPhase(btn.dataset.phase);
+        });
+      });
+    }
+
+    function drawPolarClock(tl) {
+      initClockDial();
+      const bars = document.querySelectorAll('#clk-svg .clk-spoke-bar');
+      const fills = document.querySelectorAll('#clk-phases .clk-ph-fill');
+      clkState.phase = null;
+      document.querySelectorAll('#clk-phases .clk-phase').forEach((b) => b.classList.remove('is-on', 'is-dim'));
+      updateClockReadout(DATA.clock.peakHourIndex, false);
+
+      if (reduced) {
+        bars.forEach((b) => { b.style.strokeDasharray = 'none'; b.style.strokeDashoffset = '0'; });
+        fills.forEach((f) => gsap.set(f, { scaleX: Number(f.dataset.mx) || 0.4 }));
+        return;
+      }
+
+      bars.forEach((b, i) => {
+        const len = Number(b.dataset.len) || 10;
+        gsap.set(b, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(b, { strokeDashoffset: 0, duration: 0.46, ease: 'power3.out' }, 0.1 + i * 0.024);
+      });
+      const needle = document.getElementById('clk-needle');
+      if (needle) {
+        gsap.set(needle, { rotation: 0, svgOrigin: '190 190', opacity: 0 });
+        tl.to(needle, { rotation: DATA.clock.peakHourIndex * 15, opacity: 1, duration: 0.85, ease: 'power4.out', svgOrigin: '190 190' }, 0.22);
+      }
+      fills.forEach((f, i) => {
+        tl.fromTo(f, { scaleX: 0 }, { scaleX: Number(f.dataset.mx) || 0.4, duration: 0.68, ease: 'power3.out' }, 0.2 + i * 0.065);
+      });
     }
 
     // ── Emoji Aura Layout (rendered declaratively in Slide 07) ──
@@ -3162,7 +3474,7 @@
     let px = 0, py = 0, pOn = false, activePointerId = null;
     app.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch' || pOn) return;
-      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail')) return;
+      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial')) return;
       pOn = true;
       activePointerId = e.pointerId;
       px = e.clientX;
