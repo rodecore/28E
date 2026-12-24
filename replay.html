@@ -642,6 +642,8 @@
       margin-top: 6px;
     }
     .quiz-opt {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       display: flex;
       align-items: center;
@@ -655,14 +657,39 @@
       letter-spacing: -0.04em;
       cursor: pointer;
       text-align: left;
+      transition: background-color 220ms ease, color 200ms ease, border-color 200ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .quiz-opt::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #ffd400;
+      transform: scaleY(0);
+      transform-origin: center bottom;
+      transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease;
+    }
+    .quiz-opt span {
+      display: inline-block;
+      transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .quiz-opt small {
+      display: inline-block;
       font: 700 11px/1 var(--font-mono);
       letter-spacing: 0.1em;
       opacity: 0.55;
+      transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease, color 200ms ease;
     }
-    .quiz-opt.is-correct { background: #1ed760; color: #0a0a0a; padding: 20px 18px; border-bottom-color: #1ed760; }
-    .quiz-opt.is-wrong { background: rgba(255, 79, 59, 0.25); color: #ffd5cf; padding: 20px 18px; }
+    .quiz-opt:active:not(.is-correct):not(.is-wrong) { transform: scale(0.985); }
+    .quiz-opt.is-correct { background: #1ed760; color: #0a0a0a; border-bottom-color: #1ed760; }
+    .quiz-opt.is-correct::before { transform: scaleY(1); background: #0a0a0a; }
+    .quiz-opt.is-correct span { transform: translateX(12px); }
+    .quiz-opt.is-correct small { color: #0a0a0a; opacity: 0.78; transform: translateX(-6px); }
+    .quiz-opt.is-wrong { background: rgba(255, 79, 59, 0.25); color: #ffd5cf; }
+    .quiz-opt.is-wrong::before { transform: scaleY(1); background: #ff4f3b; }
+    .quiz-opt.is-wrong span { transform: translateX(10px); }
     .quiz-msg {
       min-height: 28px;
       font-size: 0.96rem;
@@ -853,22 +880,22 @@
       grid-template-columns: 32px minmax(0, 1fr) auto;
       align-items: center;
       gap: 14px;
-      padding: 9px 4px;
+      padding: 9px 6px;
       border: none;
       border-bottom: 1px solid rgba(10, 10, 10, 0.22);
       background: transparent;
       color: #0a0a0a;
       cursor: pointer;
       text-align: left;
+      transition: background-color 200ms ease, color 180ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .w-row.is-on {
       background: #0a0a0a;
       color: #f4f1ea;
-      padding-left: 12px;
-      padding-right: 12px;
     }
+    .w-row.is-on .w-term { transform: translateX(6px); }
     .w-rank { font: 700 10.5px/1 var(--font-mono); opacity: 0.58; }
-    .w-term { font-size: clamp(1.15rem, 3.4vw, 1.75rem); font-weight: 900; letter-spacing: -0.04em; text-transform: uppercase; }
+    .w-term { display: inline-block; font-size: clamp(1.15rem, 3.4vw, 1.75rem); font-weight: 900; letter-spacing: -0.04em; text-transform: uppercase; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); }
     .w-cnt { font: 700 12px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
     .word-split {
       width: 100%;
@@ -1852,8 +1879,12 @@
       .rc-barcode:hover { background-color: rgba(28, 28, 30, 0.045); }
       .cv-cta:hover { transform: translate(-2px, -2px); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 8px 8px 0 #1ed760; }
       .cv-cta:hover svg { transform: translateX(2px) scale(1.1); }
-      .quiz-opt:hover:not(.is-correct):not(.is-wrong) { background: rgba(255, 255, 255, 0.1); padding-left: 18px; }
-      .w-row:hover:not(.is-on) { background: rgba(10, 10, 10, 0.08); }
+      .quiz-opt:hover:not(.is-correct):not(.is-wrong) { background-color: rgba(255, 255, 255, 0.11); }
+      .quiz-opt:hover:not(.is-correct):not(.is-wrong)::before { transform: scaleY(1); }
+      .quiz-opt:hover:not(.is-correct):not(.is-wrong) span { transform: translateX(12px); }
+      .quiz-opt:hover:not(.is-correct):not(.is-wrong) small { opacity: 1; color: #ffd400; transform: translateX(-6px); }
+      .w-row:hover:not(.is-on) { background-color: rgba(10, 10, 10, 0.08); }
+      .w-row:hover:not(.is-on) .w-term { transform: translateX(6px); }
       .eco-tile:hover { transform: translate(-2px, -3px) rotate(0deg) scale(1.03); }
       .eco-track:hover { transform: translateX(6px); background-color: rgba(244, 241, 234, 0.045); }
       .eco-track:hover .eco-track-arrow { color: var(--tr-col, #1ed760); transform: translateX(3px); }
