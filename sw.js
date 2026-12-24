@@ -3,7 +3,7 @@
 // Version: 1.0.0
 // ══════════════════════════════════════════════════════════════════════════════
 
-const CACHE_NAME = '28e-pwa-v162';
+const CACHE_NAME = '28e-pwa-v163';
 
 // Recursos esenciales pre-cacheados para arranque instantáneo y offline básico
 const PRECACHE_ASSETS = [
@@ -71,7 +71,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Omitir scripts y datos dinámicos instantáneos para evitar stale-cache
-  if (url.pathname.includes('gamepad-controller.js') || url.pathname.includes('gamepad-lite.js') || url.pathname.includes('maintenance-countdown.js') || url.pathname.includes('replay-2026.json')) {
+  if (url.pathname.includes('gamepad-controller.js') || url.pathname.includes('gamepad-lite.js') || url.pathname.includes('maintenance-countdown.js') || url.pathname.includes('replay-2026.json') || url.pathname.includes('i18n-dictionary.js')) {
     return;
   }
 

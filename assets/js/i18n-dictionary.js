@@ -708,7 +708,7 @@ var logDebug = window.logDebug;
 
                 univ_wrapped_title: "28E Replay · 2026",
 
-                univ_wrapped_subtitle: "Tu resumen anual interactivo de 2026: 100,121 mensajes, rachas, récords y tarjeta coleccionable.",
+                univ_wrapped_subtitle: "Tu resumen anual interactivo de 2026: 100,121 mensajes, rachas, récords y momentos.",
 
                 univ_wrapped_btn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Abrir',
 
@@ -2578,7 +2578,7 @@ var logDebug = window.logDebug;
                             }
                         },
 
-                        // 12. 28E Wrapped
+                        // 12. 28E Replay
                         {
                             id: 'wrapped',
                             type: 'wrapped',
