@@ -1571,6 +1571,10 @@
 
             let nextTarget = 'index.html';
             try {
+                if (liveCfg && typeof liveCfg === 'object') {
+                    const cleanCfg = { ...liveCfg, mantenimiento: false };
+                    localStorage.setItem('yaire_config', JSON.stringify(cleanCfg));
+                }
                 localStorage.setItem('yaire_restore', '1');
                 sessionStorage.removeItem('yaire_reloaded');
                 const activeDigest = detectedAllowedDigest || readStoredAllowedDigest();
@@ -1638,6 +1642,38 @@
             if (cachedRaw) liveCfg = JSON.parse(cachedRaw);
         } catch (_) {}
 
+        let hasRealtimeSnapshot = false;
+
+        function applyRemoteConfig(val, fromRealtime) {
+            if (!val || typeof val !== 'object') return;
+            if (fromRealtime) hasRealtimeSnapshot = true;
+            liveCfg = val;
+            try { localStorage.setItem('yaire_config', JSON.stringify(val)); } catch (_) {}
+            tick();
+        }
+
+        function fetchRemoteConfigFallback(force = false) {
+            if (hasRealtimeSnapshot && !force) return;
+            fetch(FIREBASE_CFG_URL + '?nocache=' + Date.now(), { cache: 'no-store' })
+                .then((r) => (r.ok ? r.json() : null))
+                .then((val) => {
+                    if (val && typeof val === 'object') {
+                        applyRemoteConfig(val, false);
+                    }
+                })
+                .catch(() => {});
+        }
+
+        // Carga inmediata por REST para jamás depender de localStorage viejo ni del WebSocket
+        fetchRemoteConfigFallback(true);
+        const cfgFallbackInterval = setInterval(() => {
+            if (hasUnlocked) {
+                clearInterval(cfgFallbackInterval);
+                return;
+            }
+            if (!document.hidden) fetchRemoteConfigFallback(true);
+        }, 5000);
+
         // Carga asíncrona no bloqueante de Firebase (para no retrasar jamás el autoplay ni el reloj)
         (async function connectRealtimeFirebase() {
             try {
@@ -1666,23 +1702,11 @@
                 onValue(ref(db, 'config'), (snap) => {
                     const val = snap.val();
                     if (val && typeof val === 'object') {
-                        liveCfg = val;
-                        try { localStorage.setItem('yaire_config', JSON.stringify(val)); } catch (_) {}
-                        tick();
+                        applyRemoteConfig(val, true);
                     }
                 });
             } catch (_) {}
         })();
-
-        fetch(FIREBASE_CFG_URL + '?nocache=' + Date.now())
-            .then((r) => (r.ok ? r.json() : null))
-            .then((val) => {
-                if (val && typeof val === 'object' && !liveCfg) {
-                    liveCfg = val;
-                    tick();
-                }
-            })
-            .catch(() => {});
 
         /* ─────────────────────────────────────────────────────────────────
            4. PLAYLIST SECUENCIAL DE FONDO + AUTOPLAY INMEDIATO
@@ -1998,7 +2022,7 @@
                 }
             }, 30);
             if ('serviceWorker' in navigator && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-                navigator.serviceWorker.register('./sw.js?v=144', { updateViaCache: 'none' })
+                navigator.serviceWorker.register('./sw.js?v=145', { updateViaCache: 'none' })
                     .then((reg) => reg.update().catch(() => {}))
                     .catch(() => {});
             }

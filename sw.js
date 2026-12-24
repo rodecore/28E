@@ -3,7 +3,7 @@
 // Version: 1.0.0
 // ══════════════════════════════════════════════════════════════════════════════
 
-const CACHE_NAME = '28e-pwa-v160';
+const CACHE_NAME = '28e-pwa-v161';
 
 // Recursos esenciales pre-cacheados para arranque instantáneo y offline básico
 const PRECACHE_ASSETS = [
@@ -70,8 +70,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Omitir gamepad-controller.js y gamepad-lite.js para garantizar cambios instantáneos sin stale-cache
-  if (url.pathname.includes('gamepad-controller.js') || url.pathname.includes('gamepad-lite.js')) {
+  // Omitir scripts de control instantáneo para evitar stale-cache
+  if (url.pathname.includes('gamepad-controller.js') || url.pathname.includes('gamepad-lite.js') || url.pathname.includes('maintenance-countdown.js')) {
     return;
   }
 

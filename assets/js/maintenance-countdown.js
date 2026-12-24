@@ -127,13 +127,12 @@
 
     let _isInitialCheck = true;
     async function checkState() {
-        if (localStorage.getItem('yaire_restore') === '1') {
+        const justRestored = localStorage.getItem('yaire_restore') === '1';
+        if (justRestored) {
             localStorage.removeItem('yaire_restore');
-            _isInitialCheck = false;
-            return;
         }
         try {
-            const res = await fetch(_FB + '?nocache=' + Date.now());
+            const res = await fetch(_FB + '?nocache=' + Date.now(), { cache: 'no-store' });
             if (res.ok) {
                 const fbCfg = await res.json();
                 if (fbCfg) {
@@ -144,17 +143,17 @@
                     if (oldStr && oldStr !== newStr) {
                         let oldCfg = null;
                         try { oldCfg = JSON.parse(oldStr); } catch (_) {}
+                        const wasMaintBefore = isAdminMaintenanceActive(oldCfg);
                         localStorage.setItem('yaire_config', newStr);
                         window.dispatchEvent(new CustomEvent('yaire_config_updated', { detail: fbCfg }));
 
                         if (maintActiveNow && urlParams.get('dev') !== '1') {
-                            const wasMaintBefore = isAdminMaintenanceActive(oldCfg);
                             if (!_isInitialCheck && !wasMaintBefore) {
                                 startMaintenanceCountdown('mantenimiento.html');
                             } else {
                                 window.location.replace('mantenimiento.html');
                             }
-                        } else if (!_isInitialCheck && !sessionStorage.getItem('yaire_reloaded')) {
+                        } else if (!_isInitialCheck && !justRestored && !wasMaintBefore && !sessionStorage.getItem('yaire_reloaded')) {
                             sessionStorage.setItem('yaire_reloaded', '1');
                             window.location.reload();
                         }
