@@ -718,45 +718,247 @@
     .ws-ch { height: 100%; background: #0a0a0a; width: 50%; }
     .ws-ya { height: 100%; background: #f4f1ea; flex: 1; }
 
-    /* ── Slide 07: Emoji Aura ── */
-    .aura-stage {
-      position: relative;
-      width: min(320px, 78vw);
-      height: min(260px, 38vh);
+    /* ── Slide 00: High-Energy Spotify Opener ── */
+    .cover-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
     }
-    .aura-ring {
+    .cv-slab {
+      position: absolute;
+      top: -16%;
+      right: -12%;
+      width: 58vw;
+      height: 54vh;
+      background: #1ed760;
+      transform: rotate(-14deg);
+      transform-origin: top right;
+      will-change: transform;
+    }
+    .cv-arc {
+      position: absolute;
+      bottom: -24vmax;
+      left: -18vmax;
+      width: 56vmax;
+      height: 56vmax;
+      border-radius: 50%;
+      background: #ff6ad5;
+      will-change: transform;
+    }
+    .cv-disc {
       position: absolute;
       left: 50%;
       top: 50%;
+      width: min(640px, 92vw);
+      height: min(640px, 92vw);
       border-radius: 50%;
-      border: 1.5px solid rgba(10, 10, 10, 0.16);
+      border: 1.5px dashed rgba(244, 241, 234, 0.22);
       transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+    .cv-disc::after {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 2px solid rgba(30, 215, 96, 0.34);
+    }
+    .cv-sticker {
+      position: absolute;
+      padding: 9px 14px;
+      font: 900 12px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 4;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .cv-sticker.s1 {
+      top: 19%;
+      left: clamp(16px, 7vw, 96px);
+      background: #ffd400;
+      color: #0a0a0a;
+      transform: rotate(-8deg);
+      box-shadow: 5px 5px 0 #0a0a0a;
+    }
+    .cv-sticker.s2 {
+      bottom: 20%;
+      right: clamp(16px, 7vw, 96px);
+      background: #f4f1ea;
+      color: #0a0a0a;
+      transform: rotate(7deg);
+      box-shadow: -5px 5px 0 #1ed760;
+    }
+    .cv-sticker.s3 {
+      top: 23%;
+      right: clamp(20px, 9vw, 130px);
+      background: #0a0a0a;
+      color: #1ed760;
+      transform: rotate(5deg);
+      border: 2px solid #0a0a0a;
+    }
+    .cv-lockup {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.88;
+      margin: 4px 0;
+    }
+    .cv-word-28e {
+      font-size: clamp(3.6rem, 12vw, 7.2rem);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      color: #f4f1ea;
+      text-shadow: 6px 6px 0 #0a0a0a;
+    }
+    .cv-word-replay {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(3.8rem, 13vw, 7.8rem);
+      letter-spacing: -0.03em;
+      color: #0a0a0a;
+      background: #1ed760;
+      padding: 0.04em 0.28em 0.08em;
+      transform: rotate(-3deg);
+      box-shadow: 8px 8px 0 #ff6ad5;
+      margin: -0.06em 0;
+    }
+    .cv-word-year {
+      font-size: clamp(3.8rem, 13vw, 7.8rem);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      color: #f4f1ea;
+      -webkit-text-stroke: 2.5px #0a0a0a;
+    }
+    .cv-cta {
+      position: relative;
+      overflow: hidden;
+      height: 58px;
+      padding: 0 38px;
+      border: none;
+      border-radius: 999px;
+      background: #f4f1ea;
+      color: #0a0a0a;
+      font: 900 13px/1 var(--font-sans);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 5px 5px 0 #1ed760;
+    }
+    .cv-cta-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(30,215,96,0.45) 50%, transparent 75%);
+      transform: translateX(-110%);
       pointer-events: none;
     }
-    .emoji-orb {
+
+    /* ── Slide 07: Emoji Aura & Kinetic Podium (NO black circles!) ── */
+    .em-bg-mesh {
       position: absolute;
+      inset: -12%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .em-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(56px);
+      opacity: 0.72;
+      will-change: transform;
+    }
+    .em-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: clamp(20px, 4vw, 44px);
+      align-items: center;
+      width: 100%;
+      max-width: 780px;
+      text-align: left;
+    }
+    .em-hero-col {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      background: #0a0a0a;
-      color: #f4f1ea;
+      position: relative;
+      text-align: center;
+    }
+    .em-hero-glyph {
+      font-size: clamp(5.8rem, 15vw, 8.8rem);
+      line-height: 1;
+      filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.25));
       will-change: transform;
     }
-    .emoji-orb span { font: 700 8.5px/1 var(--font-mono); opacity: 0.8; margin-top: 1px; }
+    .em-hero-num {
+      font-size: clamp(2.8rem, 8vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 0.92;
+      color: #0a0a0a;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+    }
+    .em-hero-lbl {
+      font: 700 10px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0a0a0a;
+      opacity: 0.72;
+      margin-top: 6px;
+    }
+    .em-rank-list {
+      width: 100%;
+      border-top: 2px solid #0a0a0a;
+    }
+    .em-rank-row {
+      display: grid;
+      grid-template-columns: 28px 38px minmax(0, 1fr) 54px;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1.5px solid rgba(10, 10, 10, 0.2);
+    }
+    .em-rank-idx { font: 700 10.5px/1 var(--font-mono); color: #0a0a0a; opacity: 0.6; }
+    .em-rank-g { font-size: 1.65rem; line-height: 1; text-align: center; }
+    .em-meter-track {
+      height: 12px;
+      background: rgba(10, 10, 10, 0.14);
+      overflow: hidden;
+    }
+    .em-meter-fill {
+      height: 100%;
+      background: #0a0a0a;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .em-rank-val {
+      font: 800 13px/1 var(--font-mono);
+      color: #0a0a0a;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
     .sig-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
       width: 100%;
-      max-width: 520px;
-      border-top: 1.5px solid #0a0a0a;
-      border-bottom: 1.5px solid #0a0a0a;
+      max-width: 780px;
+      border-top: 2px solid #0a0a0a;
+      padding-top: 14px;
+      gap: 16px;
     }
-    .sig-side { padding: 14px 10px; text-align: center; }
-    .sig-side + .sig-side { border-left: 1.5px solid rgba(10, 10, 10, 0.22); }
-    .sig-side small { display: block; font: 700 9.5px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.65; margin-bottom: 6px; }
-    .sig-glyphs { font-size: 1.55rem; letter-spacing: 0.14em; }
+    .sig-side { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sig-side + .sig-side { border-left: 1.5px solid rgba(10, 10, 10, 0.26); padding-left: 18px; }
+    .sig-side small { font: 700 10px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.72; }
+    .sig-glyphs { font-size: 1.65rem; letter-spacing: 0.1em; }
 
     /* ── Slide 08: Book & Timeline ── */
     .book-grid {
@@ -889,13 +1091,40 @@
       letter-spacing: 0.1em;
     }
 
-    /* ── Slide 10: Single Iconic 9:16 Share Card ── */
-    .share-frame {
-      height: min(58vh, 470px);
-      aspect-ratio: 9 / 16;
-      border-radius: 20px;
+    /* ── Slide 10: Single Iconic 9:16 Share Card Finale ── */
+    .sh-bg-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
       overflow: hidden;
-      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.16);
+      z-index: 1;
+    }
+    .sh-slab-g {
+      position: absolute;
+      bottom: -18%;
+      left: -10%;
+      width: 50vw;
+      height: 46vh;
+      background: #1ed760;
+      transform: rotate(16deg);
+      opacity: 0.9;
+    }
+    .sh-slab-p {
+      position: absolute;
+      top: -16%;
+      right: -12%;
+      width: 44vw;
+      height: 42vh;
+      background: #ff6ad5;
+      transform: rotate(-14deg);
+      opacity: 0.88;
+    }
+    .share-frame {
+      height: min(63vh, 520px);
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 34px 72px rgba(0, 0, 0, 0.65), 10px 10px 0 #1ed760;
       will-change: transform;
     }
     #share-canvas { width: 100%; height: 100%; display: block; }
@@ -940,6 +1169,18 @@
     }
 
     @media (max-width: 640px) {
+      .em-layout { grid-template-columns: 1fr; gap: 14px; text-align: center; }
+      .em-hero-glyph { font-size: 4.5rem; }
+      .em-hero-num { font-size: 2.5rem; }
+      .em-rank-row { padding: 8px 0; grid-template-columns: 24px 32px minmax(0, 1fr) 46px; }
+      .sig-split { grid-template-columns: 1fr; gap: 8px; padding-top: 10px; }
+      .sig-side + .sig-side { border-left: none; padding-left: 0; border-top: 1px solid rgba(10,10,10,0.18); padding-top: 8px; }
+      .cv-sticker.s1 { top: 13%; left: 14px; font-size: 10px; padding: 7px 10px; }
+      .cv-sticker.s2 { bottom: 13%; right: 14px; font-size: 10px; padding: 7px 10px; }
+      .cv-sticker.s3 { display: none; }
+      .cv-slab { width: 82vw; height: 34vh; }
+      .sh-slab-g { width: 70vw; height: 32vh; }
+      .sh-slab-p { width: 64vw; height: 28vh; }
       .book-grid { grid-template-columns: 1fr; gap: 16px; }
       .book-cover { max-width: 170px; margin: 0 auto; aspect-ratio: 4 / 3; transform: rotate(-1deg); padding: 14px; }
       .book-cover h3 { font-size: 1.25rem; }
@@ -1194,19 +1435,26 @@
       const topWords = d.words.slice(0, 7);
 
       deck.innerHTML = `
-        <!-- 00: Opening -->
+        <!-- 00: Opening — High-Energy Spotify Motion Poster -->
         <section class="slide" data-idx="0">
+          <div class="cover-art" aria-hidden="true">
+            <div class="cv-slab" id="cv-slab"></div>
+            <div class="cv-arc" id="cv-arc"></div>
+            <div class="cv-disc" id="cv-disc"></div>
+          </div>
           ${marqueeHTML('28E REPLAY 2026', 'top')}
-          ${marqueeHTML(d.meta.spanLabel, 'bottom')}
-          <div class="scene">
-            <div class="eyebrow anim-el" style="color:#1ed760;">EDICIÓN OFICIAL · 2026</div>
-            <h1 class="hero-title">
-              <span class="k-mask"><span class="k-line">28E</span></span>
-              <span class="k-mask"><span class="k-line" style="color:#1ed760;"><em>Replay</em></span></span>
-              <span class="k-mask"><span class="k-line">2026.</span></span>
-            </h1>
-            <p class="lead anim-el">${esc(d.meta.spanLabel)} · Todo un año en números, ritmo y movimiento.</p>
-            <button type="button" class="cta-btn anim-el" id="btn-start">
+          <div class="cv-sticker s1">100,121 MSGS</div>
+          <div class="cv-sticker s2">★ 318 DÍAS</div>
+          <div class="cv-sticker s3">FEB → DIC</div>
+          <div class="scene" style="gap:16px;">
+            <div class="eyebrow anim-el" style="color:#f4f1ea;opacity:0.9;">EDICIÓN OFICIAL · ${esc(d.meta.spanLabel.toUpperCase())}</div>
+            <div class="cv-lockup">
+              <span class="k-mask"><span class="k-line cv-word-28e">28E</span></span>
+              <span class="k-line cv-word-replay" id="cv-replay-word">Replay</span>
+              <span class="k-mask"><span class="k-line cv-word-year">2026.</span></span>
+            </div>
+            <button type="button" class="cv-cta anim-el" id="btn-start">
+              <span class="cv-cta-sheen" id="cv-cta-sheen"></span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               Iniciar
             </button>
@@ -1347,21 +1595,35 @@
           </div>
         </section>
 
-        <!-- 07: Emoji Aura -->
+        <!-- 07: Emoji Audio Aura & Kinetic Ranked Podium -->
         <section class="slide" data-idx="7">
-          <div class="scene">
-            <div class="eyebrow anim-el">07 — AURA VISUAL</div>
-            <h2 class="hero-title" style="font-size:clamp(1.85rem,5.4vw,3.2rem);">
-              <span class="k-mask"><span class="k-line">${t.uniqueEmojis} emojis <em>distintos.</em></span></span>
-            </h2>
-            <div class="aura-stage anim-el" id="aura-stage">
-              <div class="aura-ring" style="width:128px;height:128px;"></div>
-              <div class="aura-ring" style="width:204px;height:204px;"></div>
-              <div class="aura-ring" style="width:280px;height:280px;"></div>
+          <div class="em-bg-mesh" aria-hidden="true">
+            <div class="em-blob" style="width:48vmax;height:48vmax;background:#ffd400;top:-14%;left:-10%;"></div>
+            <div class="em-blob" style="width:44vmax;height:44vmax;background:#ff4632;bottom:-18%;right:-12%;"></div>
+            <div class="em-blob" style="width:36vmax;height:36vmax;background:#a855f7;bottom:10%;left:26%;"></div>
+          </div>
+          <div class="scene" style="gap:18px;max-width:820px;">
+            <div class="eyebrow anim-el">07 — AURA VISUAL · ${t.uniqueEmojis} DISTINTOS</div>
+            <div class="em-layout anim-el">
+              <div class="em-hero-col">
+                <div class="em-hero-glyph" id="em-hero-glyph">${d.emojis.top[0].emoji}</div>
+                <div class="em-hero-num" id="em-hero-num">${fmt(d.emojis.top[0].count)}</div>
+                <div class="em-hero-lbl">El más usado</div>
+              </div>
+              <div class="em-rank-list" id="em-rank-list">
+                ${d.emojis.top.slice(0, 5).map((item, i) => `
+                  <div class="em-rank-row">
+                    <span class="em-rank-idx">0${i + 1}</span>
+                    <span class="em-rank-g">${item.emoji}</span>
+                    <div class="em-meter-track"><div class="em-meter-fill" data-mx="${(item.count / d.emojis.top[0].count).toFixed(3)}"></div></div>
+                    <span class="em-rank-val">${fmt(item.count)}</span>
+                  </div>
+                `).join('')}
+              </div>
             </div>
             <div class="sig-split anim-el">
-              <div class="sig-side"><small>Firma Yaire</small><div class="sig-glyphs">${pY.signatureEmojis.join(' ')}</div></div>
-              <div class="sig-side"><small>Firma Charles</small><div class="sig-glyphs">${pC.signatureEmojis.join(' ')}</div></div>
+              <div class="sig-side"><small>Yaire</small><div class="sig-glyphs">${pY.signatureEmojis.join(' ')}</div></div>
+              <div class="sig-side"><small>Charles</small><div class="sig-glyphs">${pC.signatureEmojis.join(' ')}</div></div>
             </div>
           </div>
         </section>
@@ -1424,11 +1686,14 @@
           </div>
         </section>
 
-        <!-- 10: Single Iconic 9:16 Share Card -->
+        <!-- 10: Single Iconic 9:16 Share Card Finale -->
         <section class="slide" data-idx="10">
-          ${marqueeHTML('C & Y · 2026', 'top')}
+          <div class="sh-bg-art" aria-hidden="true">
+            <div class="sh-slab-g" id="sh-slab-g"></div>
+            <div class="sh-slab-p" id="sh-slab-p"></div>
+          </div>
           <div class="scene" style="gap:16px;">
-            <div class="eyebrow anim-el">10 — TU TARJETA 2026</div>
+            <div class="eyebrow anim-el">10 — TU POSTER 2026</div>
             <div class="share-frame anim-el" id="share-frame">
               <canvas id="share-canvas" width="1080" height="1920"></canvas>
             </div>
@@ -1791,100 +2056,145 @@
       tl.to(st, { p: 1, duration: 1.05, ease: 'power3.out', onUpdate: () => draw(st.p) }, 0.14);
     }
 
-    // ── Emoji Aura Layout ──
-    function buildEmojiAura(top) {
-      const stage = document.getElementById('aura-stage');
-      if (!stage) return;
-      const pos = [
-        { x: 0, y: 0, s: 94, fs: 42 }, { x: -90, y: -52, s: 66, fs: 28 }, { x: 90, y: -44, s: 62, fs: 26 },
-        { x: -82, y: 60, s: 58, fs: 24 }, { x: 86, y: 58, s: 56, fs: 23 }, { x: 2, y: -96, s: 50, fs: 21 }, { x: -2, y: 94, s: 50, fs: 21 }
-      ];
-      top.slice(0, 7).forEach((item, i) => {
-        const p = pos[i];
-        const o = document.createElement('div');
-        o.className = 'emoji-orb';
-        o.style.width = `${p.s}px`;
-        o.style.height = `${p.s}px`;
-        o.style.left = `calc(50% + ${p.x}px - ${p.s / 2}px)`;
-        o.style.top = `calc(50% + ${p.y}px - ${p.s / 2}px)`;
-        o.innerHTML = `<div style="font-size:${p.fs}px;line-height:1;">${item.emoji}</div><span>${fmt(item.count)}</span>`;
-        stage.appendChild(o);
-      });
-    }
+    // ── Emoji Aura Layout (no-op: rendered declaratively in Slide 07) ──
+    function buildEmojiAura() {}
 
-    // ── Single Iconic 9:16 Share Card (Native Canvas 2D — 1080×1920) ──
+    // ── Single Iconic 9:16 Share Poster (Spotify Wrapped Bold Graphic Style — 1080×1920) ──
     function renderShareCard(d) {
       const c = document.getElementById('share-canvas');
       if (!c) return;
       const ctx = c.getContext('2d');
       const W = 1080, H = 1920;
 
-      const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, '#0a0a0a');
-      grad.addColorStop(0.55, '#0d1912');
-      grad.addColorStop(1, '#1f0d1c');
-      ctx.fillStyle = grad;
+      // 1. Pitch-black brutalist base
+      ctx.fillStyle = '#09090b';
       ctx.fillRect(0, 0, W, H);
 
-      const g1 = ctx.createRadialGradient(220, 320, 20, 220, 320, 560);
-      g1.addColorStop(0, 'rgba(30,215,96,0.40)');
-      g1.addColorStop(1, 'rgba(30,215,96,0)');
-      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+      // 2. Bold slanted Acid Green top band
+      ctx.save();
+      ctx.fillStyle = '#1ed760';
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(W, 0);
+      ctx.lineTo(W, 340);
+      ctx.lineTo(0, 460);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
 
-      const g2 = ctx.createRadialGradient(880, 1520, 30, 880, 1520, 620);
-      g2.addColorStop(0, 'rgba(255,106,213,0.34)');
-      g2.addColorStop(1, 'rgba(255,106,213,0)');
-      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
-
-      ctx.strokeStyle = 'rgba(30,215,96,0.2)';
-      ctx.lineWidth = 3;
-      for (let r = 1; r <= 7; r++) {
+      // Thick topographic ribbons across top green slab
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 340); ctx.lineTo(0, 460); ctx.closePath();
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(9,9,11,0.16)';
+      ctx.lineWidth = 4;
+      for (let r = 1; r <= 5; r++) {
         ctx.beginPath();
-        for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.09) {
-          const rad = r * 120 + Math.sin(a * 3 + r) * 24 + Math.cos(a * 5 - r) * 14;
-          const x = W * 0.52 + Math.cos(a) * rad, y = H * 0.44 + Math.sin(a) * rad;
-          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        for (let x = -40; x <= W + 40; x += 28) {
+          const y = 70 * r + Math.sin(x * 0.011 + r) * 32;
+          if (x === -40) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
-        ctx.closePath(); ctx.stroke();
+        ctx.stroke();
       }
+      ctx.restore();
 
-      ctx.fillStyle = '#1ed760'; ctx.font = '900 78px Inter, sans-serif'; ctx.fillText('28E', 86, 158);
-      ctx.fillStyle = '#f4f1ea'; ctx.font = '700 32px "JetBrains Mono", monospace'; ctx.fillText('REPLAY · 2026', 86, 214);
-      ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(244,241,234,0.68)'; ctx.font = '700 28px "JetBrains Mono", monospace';
-      ctx.fillText(d.meta.spanLabel.toUpperCase(), W - 86, 158); ctx.textAlign = 'left';
+      // Hot pink & yellow geometric accents tucked cleanly clear of text
+      ctx.save();
+      ctx.fillStyle = '#ff6ad5';
+      ctx.beginPath();
+      ctx.arc(W - 4, 495, 76, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffd400';
+      ctx.beginPath();
+      ctx.arc(W - 96, 404, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
 
-      ctx.fillStyle = 'rgba(244,241,234,0.72)'; ctx.font = '700 32px "JetBrains Mono", monospace'; ctx.fillText('MENSAJES EN 2026', 86, 520);
-      ctx.fillStyle = '#1ed760'; ctx.font = '900 188px Inter, sans-serif'; ctx.fillText(fmt(d.totals.messages), 82, 695, W - 164);
-      ctx.fillStyle = '#f4f1ea'; ctx.font = 'italic 500 42px Sebenta, Georgia, serif';
-      ctx.fillText(`${fmt(d.totals.words)} palabras reales · ${d.totals.activeDays} días activos`, 86, 772, W - 172);
+      // Header lockup on green slab
+      ctx.fillStyle = '#09090b';
+      ctx.font = '900 116px Inter, sans-serif';
+      ctx.fillText('28E', 76, 178);
 
-      ctx.fillStyle = 'rgba(244,241,234,0.2)'; ctx.fillRect(86, 855, W - 172, 3);
+      ctx.font = 'italic 500 84px Sebenta, Georgia, serif';
+      ctx.fillText('Replay 2026', 78, 272);
 
-      const cells = [
-        ['RACHA RÉCORD', `${d.streak.days} días`, '#ffd400'],
-        ['MES PICO', d.sprint.peakFull, '#ff4f3b'],
-        ['HORA PICO', d.clock.peakHourLabel, '#ff6ad5'],
-        ['DÍA RÉCORD', `${fmt(d.peakDay.messages)} msgs`, '#1ed760']
+      ctx.textAlign = 'right';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.fillText(d.meta.spanLabel.toUpperCase(), W - 76, 128);
+      ctx.fillText('EDICIÓN OFICIAL', W - 76, 166);
+      ctx.textAlign = 'left';
+
+      // Monumental Hero Statistic (with offset green shadow)
+      ctx.fillStyle = 'rgba(244,241,234,0.68)';
+      ctx.font = '700 28px "JetBrains Mono", monospace';
+      ctx.fillText('MENSAJES REALES · 2026', 76, 610);
+
+      const heroStr = fmt(d.totals.messages);
+      ctx.font = '900 206px Inter, sans-serif';
+      ctx.fillStyle = '#1ed760';
+      ctx.fillText(heroStr, 86, 804, W - 160);
+      ctx.fillStyle = '#f4f1ea';
+      ctx.fillText(heroStr, 74, 792, W - 160);
+
+      ctx.fillStyle = '#ff6ad5';
+      ctx.font = 'italic 500 50px Sebenta, Georgia, serif';
+      ctx.fillText(`${fmt(d.totals.words)} palabras · ${d.totals.activeDays} días activos`, 78, 874, W - 170);
+
+      // 4 Clean Brutalist Hairline Editorial Rows (NO generic rounded boxes!)
+      const rows = [
+        ['01', 'RACHA RÉCORD', `${d.streak.days} días`, '#ffd400'],
+        ['02', 'MES PICO', d.sprint.peakFull, '#ff4f3b'],
+        ['03', 'HORA PICO', d.clock.peakHourLabel, '#ff6ad5'],
+        ['04', 'DÍA RÉCORD', `${fmt(d.peakDay.messages)} msgs`, '#1ed760']
       ];
-      cells.forEach(([k, v, col], i) => {
-        const x = 86 + (i % 2) * 474, y = 925 + Math.floor(i / 2) * 255;
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
-        roundRect(ctx, x, y, 434, 212, 32); ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = 'rgba(244,241,234,0.62)'; ctx.font = '700 26px "JetBrains Mono", monospace'; ctx.fillText(k, x + 38, y + 66);
-        ctx.fillStyle = col; ctx.font = '900 72px Inter, sans-serif'; ctx.fillText(v, x + 38, y + 156);
+      const startY = 985;
+      const rowH = 148;
+      rows.forEach(([num, lbl, val, col], i) => {
+        const y = startY + i * rowH;
+        ctx.fillStyle = 'rgba(244,241,234,0.22)';
+        ctx.fillRect(76, y, W - 152, 2.5);
+
+        ctx.fillStyle = 'rgba(244,241,234,0.52)';
+        ctx.font = '700 24px "JetBrains Mono", monospace';
+        ctx.fillText(num, 76, y + 62);
+
+        ctx.fillStyle = '#f4f1ea';
+        ctx.font = '700 30px "JetBrains Mono", monospace';
+        ctx.fillText(lbl, 148, y + 64);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = col;
+        ctx.font = '900 72px Inter, sans-serif';
+        ctx.fillText(val, W - 76, y + 108);
+        ctx.textAlign = 'left';
       });
+      ctx.fillStyle = 'rgba(244,241,234,0.22)';
+      ctx.fillRect(76, startY + rows.length * rowH, W - 152, 2.5);
 
-      const topEm = d.emojis.top.slice(0, 4).map((e) => e.emoji).join(' ');
-      ctx.fillStyle = 'rgba(255,255,255,0.07)'; roundRect(ctx, 86, 1460, W - 172, 160, 32); ctx.fill();
-      ctx.fillStyle = 'rgba(244,241,234,0.64)'; ctx.font = '700 24px "JetBrains Mono", monospace'; ctx.fillText('TOP EMOJIS', 124, 1515);
-      ctx.font = '56px sans-serif'; ctx.fillText(topEm, 124, 1586);
-      ctx.textAlign = 'right'; ctx.fillStyle = '#f4f1ea'; ctx.font = '800 32px Inter, sans-serif';
-      ctx.fillText(`Y ${d.participants.yaire.pct}%  /  C ${d.participants.charles.pct}%`, W - 124, 1556); ctx.textAlign = 'left';
+      // Full-bleed Acid Green Bottom Poster Strip
+      const barTop = 1624;
+      ctx.fillStyle = '#1ed760';
+      ctx.fillRect(0, barTop, W, H - barTop);
 
-      ctx.fillStyle = '#f4f1ea'; ctx.font = '900 44px Inter, sans-serif'; ctx.fillText(d.meta.signature, 86, 1790);
-      ctx.textAlign = 'right'; ctx.fillStyle = '#1ed760'; ctx.font = '700 26px "JetBrains Mono", monospace';
-      ctx.fillText('YAIRE.SITE/REPLAY', W - 86, 1788); ctx.textAlign = 'left';
+      ctx.fillStyle = '#09090b';
+      ctx.font = '700 24px "JetBrains Mono", monospace';
+      ctx.fillText('TOP EMOJIS', 76, barTop + 68);
+      ctx.textAlign = 'right';
+      ctx.fillText(`YAIRE ${d.participants.yaire.pct}%  ·  CHARLES ${d.participants.charles.pct}%`, W - 76, barTop + 68);
+      ctx.textAlign = 'left';
+
+      ctx.font = '66px sans-serif';
+      ctx.fillText(d.emojis.top.slice(0, 4).map((e) => e.emoji).join(' '), 72, barTop + 150);
+
+      ctx.fillStyle = '#09090b';
+      ctx.font = '900 54px Inter, sans-serif';
+      ctx.fillText(d.meta.signature, 76, barTop + 240);
+
+      ctx.textAlign = 'right';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.fillText('YAIRE.SITE/REPLAY', W - 76, barTop + 236);
+      ctx.textAlign = 'left';
     }
     function roundRect(ctx, x, y, w, h, r) {
       ctx.beginPath(); ctx.moveTo(x + r, y);
@@ -1930,7 +2240,17 @@
       if (reduced) {
         gsap.set(lines, { yPercent: 0, opacity: 1, rotate: 0 });
         gsap.set(anims, { y: 0, opacity: 1, scale: 1 });
-        if (idx === 1) {
+        if (idx === 0) {
+        slideTL.fromTo('#cv-slab', { xPercent: 45, yPercent: -35, rotate: -24 }, { xPercent: 0, yPercent: 0, rotate: -14, duration: 0.72, ease: 'power4.out' }, 0);
+        slideTL.fromTo('#cv-arc', { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.78, ease: 'back.out(1.25)' }, 0.05);
+        slideTL.fromTo('#cv-replay-word', { rotate: -12, scale: 0.82, opacity: 0 }, { rotate: -3, scale: 1, opacity: 1, duration: 0.62, ease: 'back.out(1.7)' }, 0.16);
+        slideTL.fromTo(slide.querySelectorAll('.cv-sticker'), { scale: 0.6, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.52, stagger: 0.08, ease: 'back.out(1.8)' }, 0.24);
+        ambientLoops.push(gsap.to('#cv-disc', { rotation: 360, duration: 36, ease: 'none', repeat: -1 }));
+        ambientLoops.push(gsap.to('#cv-cta-sheen', { xPercent: 230, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.2 }));
+        slide.querySelectorAll('.cv-sticker').forEach((st, i) => {
+          ambientLoops.push(gsap.to(st, { y: i % 2 === 0 ? -8 : 8, rotation: (i === 0 ? -6 : i === 1 ? 9 : 3), duration: 2.4 + i * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        });
+      } else if (idx === 1) {
           document.getElementById('odo-total').textContent = fmt(DATA.totals.messages);
           document.getElementById('odo-words').textContent = fmt(DATA.totals.words);
           document.getElementById('odo-avg').textContent = fmt(DATA.totals.dailyAvgActive);
@@ -1945,7 +2265,17 @@
       slideTL.fromTo(lines, { yPercent: 108, opacity: 0, rotate: 1 }, { yPercent: 0, opacity: 1, rotate: 0, duration: 0.58, stagger: 0.055, ease: 'power4.out' }, 0);
       slideTL.fromTo(anims, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, stagger: 0.05, ease: 'power3.out' }, 0.06);
 
-      if (idx === 1) {
+      if (idx === 0) {
+        slideTL.fromTo('#cv-slab', { xPercent: 45, yPercent: -35, rotate: -24 }, { xPercent: 0, yPercent: 0, rotate: -14, duration: 0.72, ease: 'power4.out' }, 0);
+        slideTL.fromTo('#cv-arc', { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.78, ease: 'back.out(1.25)' }, 0.05);
+        slideTL.fromTo('#cv-replay-word', { rotate: -12, scale: 0.82, opacity: 0 }, { rotate: -3, scale: 1, opacity: 1, duration: 0.62, ease: 'back.out(1.7)' }, 0.16);
+        slideTL.fromTo(slide.querySelectorAll('.cv-sticker'), { scale: 0.6, opacity: 0, y: 24 }, { scale: 1, opacity: 1, y: 0, duration: 0.52, stagger: 0.08, ease: 'back.out(1.8)' }, 0.24);
+        ambientLoops.push(gsap.to('#cv-disc', { rotation: 360, duration: 36, ease: 'none', repeat: -1 }));
+        ambientLoops.push(gsap.to('#cv-cta-sheen', { xPercent: 230, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.2 }));
+        slide.querySelectorAll('.cv-sticker').forEach((st, i) => {
+          ambientLoops.push(gsap.to(st, { y: i % 2 === 0 ? -8 : 8, rotation: (i === 0 ? -6 : i === 1 ? 9 : 3), duration: 2.4 + i * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        });
+      } else if (idx === 1) {
         countUp(document.getElementById('odo-total'), DATA.totals.messages, slideTL, 0.08, 1.2);
         countUp(document.getElementById('odo-words'), DATA.totals.words, slideTL, 0.16, 1.05);
         countUp(document.getElementById('odo-avg'), DATA.totals.dailyAvgActive, slideTL, 0.2, 0.9);
@@ -1959,13 +2289,16 @@
       } else if (idx === 6) {
         slideTL.fromTo(slide.querySelectorAll('.w-row'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, stagger: 0.04, ease: 'power3.out' }, 0.12);
       } else if (idx === 7) {
-        const orbs = slide.querySelectorAll('.emoji-orb');
-        slideTL.fromTo(orbs, { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.46, stagger: 0.05, ease: 'back.out(1.6)' }, 0.12);
-        orbs.forEach((orb, i) => {
-          ambientLoops.push(gsap.to(orb, { y: (i % 2 === 0 ? -7 : 7), duration: 2.2 + i * 0.25, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        countUp(document.getElementById('em-hero-num'), DATA.emojis.top[0].count, slideTL, 0.12, 0.9);
+        slideTL.fromTo('#em-hero-glyph', { scale: 0.62, rotate: -12, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.62, ease: 'back.out(1.8)' }, 0.08);
+        slideTL.fromTo(slide.querySelectorAll('.em-rank-row'), { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, stagger: 0.055, ease: 'power3.out' }, 0.14);
+        slide.querySelectorAll('.em-meter-fill').forEach((f, i) => {
+          const mx = Number(f.dataset.mx) || 0.2;
+          slideTL.fromTo(f, { scaleX: 0 }, { scaleX: mx, duration: 0.64, ease: 'power3.out' }, 0.22 + i * 0.06);
         });
-        slide.querySelectorAll('.aura-ring').forEach((rg, i) => {
-          ambientLoops.push(gsap.to(rg, { scale: 1.08, opacity: 0.34, duration: 2.6 + i * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        ambientLoops.push(gsap.to('#em-hero-glyph', { y: -10, scale: 1.05, duration: 2.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        slide.querySelectorAll('.em-blob').forEach((b, i) => {
+          ambientLoops.push(gsap.to(b, { x: i % 2 === 0 ? 36 : -36, y: i === 1 ? -28 : 28, duration: 5.5 + i * 1.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         });
       } else if (idx === 8) {
         slideTL.fromTo('#tl-fill', { scaleY: 0 }, { scaleY: 1, duration: 0.85, ease: 'power3.out' }, 0.14);
@@ -1976,8 +2309,10 @@
         slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.032, ease: 'none' }, 0.16);
         slideTL.fromTo('#rc-stamp', { scale: 1.4, opacity: 0, rotate: -14 }, { scale: 1, opacity: 1, rotate: -3, duration: 0.32, ease: 'back.out(2)' }, 0.72);
       } else if (idx === 10) {
-        slideTL.fromTo('#share-frame', { scale: 0.9, opacity: 0, y: 20 }, { scale: 1, opacity: 1, y: 0, duration: 0.56, ease: 'back.out(1.4)' }, 0.1);
-        slideTL.add(() => spawnBurst(tW * 0.5, tH * 0.42, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 36), 0.25);
+        slideTL.fromTo('#sh-slab-g', { xPercent: -35, yPercent: 30 }, { xPercent: 0, yPercent: 0, duration: 0.68, ease: 'power4.out' }, 0);
+        slideTL.fromTo('#sh-slab-p', { xPercent: 35, yPercent: -30 }, { xPercent: 0, yPercent: 0, duration: 0.68, ease: 'power4.out' }, 0.05);
+        slideTL.fromTo('#share-frame', { scale: 0.88, opacity: 0, y: 26, rotate: -2 }, { scale: 1, opacity: 1, y: 0, rotate: 0, duration: 0.62, ease: 'back.out(1.5)' }, 0.1);
+        slideTL.add(() => spawnBurst(tW * 0.5, tH * 0.44, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 36), 0.28);
       }
     }
 
