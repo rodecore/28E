@@ -1567,13 +1567,15 @@
             if (copyEl) copyEl.textContent = 'Las puertas están abiertas. Entrando ahora mismo…';
             if (targetNoteEl) targetNoteEl.textContent = '28E · En línea';
 
-            fadeAudioTo(0, 850, true);
+            try { fadeAudioTo(0, 850, true); } catch (_) {}
 
             let nextTarget = 'index.html';
             try {
                 if (liveCfg && typeof liveCfg === 'object') {
                     const cleanCfg = { ...liveCfg, mantenimiento: false };
                     localStorage.setItem('yaire_config', JSON.stringify(cleanCfg));
+                } else {
+                    localStorage.setItem('yaire_config', JSON.stringify({ mantenimiento: false }));
                 }
                 localStorage.setItem('yaire_restore', '1');
                 sessionStorage.removeItem('yaire_reloaded');
@@ -1586,17 +1588,35 @@
             } catch (_) {}
 
             setTimeout(() => {
-                shellEl?.classList.add('is-unlocking');
+                try { shellEl?.classList.add('is-unlocking'); } catch (_) {}
                 setTimeout(() => {
                     window.location.replace(nextTarget);
-                }, 880);
-            }, 950);
+                }, 650);
+            }, 650);
         }
+
+        try {
+            const cachedRaw = localStorage.getItem('yaire_config');
+            if (cachedRaw) liveCfg = JSON.parse(cachedRaw);
+        } catch (_) {}
+
+        let hasFetchedRemoteCfg = false;
+        let allowUnlockWithoutRemote = false;
+        setTimeout(() => {
+            if (!hasFetchedRemoteCfg) {
+                allowUnlockWithoutRemote = true;
+                tick();
+            }
+        }, 2500);
 
         function tick() {
             if (hasUnlocked) return;
 
             const nowMs = Date.now() + serverTimeOffset;
+            // Si aún no cargó config remota y no tenemos caché local, esperar brevemente para no dar falso desbloqueo
+            if (!liveCfg && !hasFetchedRemoteCfg && !allowUnlockWithoutRemote && !isPreview && nowMs >= OFFICIAL_OPENING_MS) {
+                return;
+            }
             const state = resolveState(nowMs);
 
             if (!state.locked) {
@@ -1624,8 +1644,11 @@
             hasBootstrappedDigits = true;
         }
 
-        tick();
-        setInterval(tick, 200);
+        // Ejecutar tick() únicamente después de inicializar las variables del reproductor (evita TDZ)
+        const _startMaintTick = () => {
+            tick();
+            setInterval(tick, 200);
+        };
 
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) {
@@ -1637,15 +1660,11 @@
             }
         });
 
-        try {
-            const cachedRaw = localStorage.getItem('yaire_config');
-            if (cachedRaw) liveCfg = JSON.parse(cachedRaw);
-        } catch (_) {}
-
         let hasRealtimeSnapshot = false;
 
         function applyRemoteConfig(val, fromRealtime) {
             if (!val || typeof val !== 'object') return;
+            hasFetchedRemoteCfg = true;
             if (fromRealtime) hasRealtimeSnapshot = true;
             liveCfg = val;
             try { localStorage.setItem('yaire_config', JSON.stringify(val)); } catch (_) {}
@@ -2009,6 +2028,9 @@
                 tryStartImmediatePlayback(650);
             }
         });
+
+        // Iniciar el reloj de mantenimiento ahora que ambientAudio y fadeTimer ya existen
+        _startMaintTick();
 
         // Preparar metadatos sin bloquear window.load (para que el spinner de recarga termine en <100ms)
         prepareTrackMetadata(0, false);
