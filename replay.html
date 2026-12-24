@@ -3498,11 +3498,6 @@
         </button>
       `).join('');
       railEl.querySelectorAll('.hof-tab').forEach((btn) => {
-        if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          btn.addEventListener('pointerenter', () => {
-            if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.075, { minGap: 80 });
-          });
-        }
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           playSfx('tarjetas', 0.36, { minGap: 60 });
