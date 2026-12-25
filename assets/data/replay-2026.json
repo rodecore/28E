@@ -45,9 +45,17 @@
         "id": "act5",
         "title": "Replay Theme 2026 — Finale Drop",
         "src": "./sounds/ost/replay-theme-2026.mp3",
-        "slides": ["eco", "finale", "revive"],
+        "slides": ["eco", "finale"],
         "startAt": 30.0,
         "loopStart": 30.0
+      },
+      {
+        "id": "act6",
+        "title": "Right Here, Right Now — Fatboy Slim",
+        "src": "./sounds/ost/right-here-right-now.mp3",
+        "slides": ["revive"],
+        "startAt": 60.6,
+        "loopStart": 61.0
       }
     ],
     "spanLabel": "10 feb — 24 dic 2026",
