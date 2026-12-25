@@ -229,9 +229,7 @@
         body:not(.page-ready) #vc-fab,
         body:not(.page-ready) #vc-bar,
         body.menu-is-open #vc-bar,
-        body.menu-is-open #vc-fab,
-        body:has(#drawer-overlay.open) #vc-bar,
-        body:has(#menu-panel.open) #vc-bar {
+        body.menu-is-open #vc-fab {
             opacity: 0 !important;
             pointer-events: none !important;
         }

@@ -541,7 +541,7 @@
   };
 
   // The visual layer is independent from Firebase and WebRTC.
-  const VOICE_STYLESHEET = new URL('../css/voice-channel.css?v=20261117_sebenta', document.currentScript?.src || new URL('assets/js/voice-channel-widget.js', document.baseURI)).href;
+  const VOICE_STYLESHEET = new URL('../css/voice-channel.css?v=20261224_vcperf', document.currentScript?.src || new URL('assets/js/voice-channel-widget.js', document.baseURI)).href;
 
   const ICONS = {
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m6 6 12 12M18 6 6 18"/></svg>',
@@ -597,11 +597,16 @@
       this._analyser   = null;
       this._analyserData = null;
       this._speakRaf   = null;
+      this._speakInt   = null;
       this._isSpeaking = false;
       this._vizRaf     = null;
       this._bar        = null;
       this._noiseCtx   = null;
       this._gateRaf    = null;
+      this._gateInt    = null;
+      this._pendingArtKeys = new Set();
+      this._artResolveTimer = 0;
+      this._lastMenuOpen = null;
 
       // Chat state
       this._chatMsgs   = [];
@@ -1013,8 +1018,9 @@
       const checkMenuState = () => {
         const isMenuOpen = document.body.classList.contains('menu-is-open') ||
                            document.querySelector('#drawer-overlay.open') !== null ||
-                           document.querySelector('#drawer-overlay:not(.hidden)') !== null ||
                            document.querySelector('#menu-panel.open') !== null;
+        if (this._lastMenuOpen === isMenuOpen) return;
+        this._lastMenuOpen = isMenuOpen;
         if (this._bar) {
           if (isMenuOpen) {
             this._bar.classList.add('opacity-0', 'pointer-events-none');
@@ -1156,6 +1162,9 @@
       });
 
       window.addEventListener('languagechange', () => {
+        const currentLang = _getLang();
+        if (currentLang === this._lastLang) return;
+        this._lastLang = currentLang;
         if (this.fab) this.fab.title = _t('vc_title');
         
         if (this.connected) {
@@ -1357,12 +1366,12 @@
       if (!g || !start) return;
       g.killTweensOf(this.panel);
       this.panel.classList.add('vc-motion-panel');
-      if (this._motionKeyboard) { g.set(this.panel, { clearProps: 'transform,opacity' }); return; }
+      if (this._motionKeyboard) { g.set(this.panel, { clearProps: 'transform,opacity' }); this.panel.classList.remove('vc-motion-panel'); return; }
       const reduce = this._reducedMotion.matches;
       g.fromTo(this.panel, { x: reduce ? 0 : start.x, y: reduce ? 0 : start.y, opacity: start.opacity }, {
         x: reduce || open ? 0 : this.panel.offsetWidth + 24, y: 0, opacity: open ? 1 : 0,
         duration: reduce ? .12 : open ? .26 : .2, ease: 'power3.out', overwrite: true,
-        onComplete: () => { g.set(this.panel, { clearProps: 'transform,opacity' }); }
+        onComplete: () => { g.set(this.panel, { clearProps: 'transform,opacity' }); this.panel.classList.remove('vc-motion-panel'); }
       });
     }
 
@@ -1651,30 +1660,8 @@
     }
 
     _bindGsapButton(el) {
-      if (!el || el._vcPressBound || !window.gsap) return;
-      el._vcPressBound = true;
-      let hovered = false;
-      const move = pressed => {
-        if (el.disabled || this._reducedMotion.matches) return;
-        el.dataset.vcMotion = '';
-        window.gsap.to(el, {
-          y: pressed ? 1 : hovered ? -2 : 0, scale: pressed ? .92 : 1,
-          duration: pressed ? .10 : .22, ease: 'power3.out', overwrite: 'auto',
-          ...(!pressed && !hovered ? { clearProps: 'transform' } : {})
-        });
-      };
-      el.addEventListener('pointerenter', e => {
-        if (e.pointerType !== 'mouse') return;
-        hovered = true;
-        move(false);
-      });
-      el.addEventListener('pointerdown', () => move(true));
-      el.addEventListener('pointerup', () => move(false));
-      el.addEventListener('keydown', e => { if (!e.repeat && ['Enter', ' '].includes(e.key)) move(true); });
-      el.addEventListener('keyup', e => { if (['Enter', ' '].includes(e.key)) move(false); });
-      for (const event of ['pointercancel', 'pointerleave', 'blur']) {
-        el.addEventListener(event, () => { hovered = false; move(false); });
-      }
+      // Hover and press feedback are handled on the GPU via CSS transitions in voice-channel.css.
+      if (el) el._vcPressBound = true;
     }
 
     _bindPanelEvents() {
@@ -1870,33 +1857,90 @@
       if (this._activeTab === tab || !order.includes(tab)) return;
       const oldTab = this._activeTab;
       const direction = Math.sign(order.indexOf(tab) - order.indexOf(oldTab));
-      const chatScroll = this.panel.querySelector('#vc-msgs')?.scrollTop || 0;
       const previous = (this.panel.querySelector('.vc-tab-indicator') || this.panel.querySelector('.vc-tab[aria-selected="true"]'))?.getBoundingClientRect();
       this._activeTab = tab;
       if (tab === 'chat') { this._chatUnread = 0; document.title = '28E'; }
-      this._updateTabs();
-      this._positionTabIndicator(previous);
+
+      // Fast path: switch already-mounted tab sections in place (zero full-panel DOM rebuild).
       const incoming = this.panel.querySelector('#vc-content-' + tab);
       const outgoing = this.panel.querySelector('#vc-content-' + oldTab);
-      const travel = direction * Math.min(88, this.panel.clientWidth * .19);
-      if (outgoing && window.gsap && !this._reducedMotion.matches) {
-        outgoing.classList.add('vc-tab-departing');
-        outgoing.dataset.vcMotion = '';
-        if (oldTab === 'chat') outgoing.querySelector('#vc-msgs').scrollTop = chatScroll;
-        window.gsap.fromTo(outgoing, { x: 0, opacity: 1 }, {
-          x: -travel, opacity: 0, duration: .24, ease: 'power2.in', clearProps: 'transform,opacity',
-          onComplete: () => outgoing.classList.remove('vc-tab-departing')
+      if (incoming && outgoing && this.panel.querySelector('#vc-tab-' + tab)) {
+        this.panel.querySelectorAll('.vc-tab-departing').forEach(node => {
+          if (window.gsap) window.gsap.killTweensOf(node);
+          node.classList.remove('vc-tab-departing');
+          if (node !== incoming) { node.hidden = true; node.inert = true; }
         });
+        if (window.gsap) window.gsap.killTweensOf([incoming, outgoing]);
+        const travel = direction * Math.min(88, (this.panel.clientWidth || 440) * .19);
+        this._syncTabButtonsInPlace();
+        incoming.hidden = false;
+        incoming.inert = false;
+        incoming.classList.remove('vc-tab-departing');
+        outgoing.hidden = true;
+        outgoing.inert = true;
+        if (tab === 'chat') {
+          const msgs = this.panel.querySelector('#vc-msgs');
+          if (msgs) msgs.scrollTop = msgs.scrollHeight;
+        }
+        if (tab === 'music') {
+          this._scheduleArtworkResolve(0);
+          if (this._musicPlaying && !this._musicProgressInt) this._startMusicProgress();
+        }
+        this._updateBarChatState();
+        this._updateDockState();
+        this._positionTabIndicator(previous);
+        if (window.gsap && !this._reducedMotion.matches) {
+          outgoing.classList.add('vc-tab-departing');
+          outgoing.dataset.vcMotion = '';
+          window.gsap.fromTo(outgoing, { x: 0, opacity: 1 }, {
+            x: -travel, opacity: 0, duration: .2, ease: 'power2.in', clearProps: 'transform,opacity',
+            onComplete: () => outgoing.classList.remove('vc-tab-departing')
+          });
+        }
+        this._animateIn(incoming, { horizontal: travel, distance: 0, duration: .3 });
+        this._playSfx('toggleOn', 0.2);
+        return;
       }
-      this._animateIn(incoming, { horizontal: travel, distance: 0, duration: .42 });
+
+      this._updateTabs();
+      this._positionTabIndicator(previous);
+      this._animateIn(this.panel.querySelector('#vc-content-' + tab), { horizontal: direction * 64, distance: 0, duration: .3 });
       this._playSfx('toggleOn', 0.2);
+    }
+
+    _syncTabButtonsInPlace() {
+      for (const id of ['room', 'chat', 'music']) {
+        const btn = this.panel.querySelector('#vc-tab-' + id);
+        if (!btn) continue;
+        const selected = this._activeTab === id;
+        btn.setAttribute('aria-selected', String(selected));
+        btn.tabIndex = selected ? 0 : -1;
+        if (id === 'chat') {
+          let badge = btn.querySelector('.vc-unread');
+          if (this._chatUnread > 0) {
+            if (!badge) {
+              badge = document.createElement('span');
+              badge.className = 'vc-unread';
+              btn.appendChild(badge);
+            }
+            badge.textContent = this._chatUnread > 9 ? '9+' : String(this._chatUnread);
+          } else if (badge) {
+            badge.remove();
+          }
+        }
+        if (id === 'music') {
+          const ind = btn.querySelector('.vc-music-ind');
+          if (this._musicPlaying && !ind) btn.insertAdjacentHTML('beforeend', '<span class="vc-music-ind vc-status-dot"></span>');
+          else if (!this._musicPlaying && ind) ind.remove();
+        }
+      }
     }
 
     updateTranslations() {
       if (this.fab) this.fab.title = _t('vc_title');
       
       if (this.connected) {
-         this._updateTabs();
+         this._render(this._tplConnected(), { animate: false });
       } else if (this.panel && this.panel.classList.contains('scale-100')) {
          this._render(this._tplLogin());
       }
@@ -1905,15 +1949,19 @@
     }
 
     _updateTabs(direction = 1) {
-      if (this.connected) {
-         this._render(this._tplConnected(), { animate: false });
-         this._updateBarChatState();
-         
-         this._updateDockState();
-         this._bindAvatarFallbacks();
-         const messages = document.getElementById('vc-msgs');
-         if (messages) messages.scrollTop = messages.scrollHeight;
+      if (!this.connected) return;
+      if (this.panel.querySelector('#vc-tab-room')) {
+        this._syncTabButtonsInPlace();
+        this._updateBarChatState();
+        this._updateDockState();
+        return;
       }
+      this._render(this._tplConnected(), { animate: false });
+      this._updateBarChatState();
+      this._updateDockState();
+      this._bindAvatarFallbacks();
+      const messages = document.getElementById('vc-msgs');
+      if (messages) messages.scrollTop = messages.scrollHeight;
     }
 
     async _doJoin(name) {
@@ -2703,7 +2751,6 @@
 
           // Adaptive noise floor tracking
           if (db < noiseFloor + 5) {
-            // Probably noise — adapt quickly upward, slowly downward
             const rate = db > noiseFloor ? NOISE_ADAPT_FAST : NOISE_ADAPT_SLOW;
             noiseFloor = noiseFloor * (1 - rate) + db * rate;
           }
@@ -2713,23 +2760,21 @@
           const t = ctx.currentTime;
 
           if (!gateOpen && db > openThreshold) {
-            // Open gate — speech detected
             gateOpen = true;
             gateGain.gain.cancelScheduledValues(t);
             gateGain.gain.setValueAtTime(gateGain.gain.value, t);
             gateGain.gain.linearRampToValueAtTime(1, t + ATTACK_TIME);
           } else if (gateOpen && db < closeThreshold) {
-            // Close gate — back to noise
             gateOpen = false;
             gateGain.gain.cancelScheduledValues(t);
             gateGain.gain.setValueAtTime(gateGain.gain.value, t);
             gateGain.gain.linearRampToValueAtTime(0, t + RELEASE_TIME);
           }
-
-          this._gateRaf = requestAnimationFrame(controlGate);
         };
 
         controlGate();
+        clearInterval(this._gateInt);
+        this._gateInt = setInterval(controlGate, 65);
 
         console.log('[VC] 🎙️ Noise pipeline: HighPass(80+150Hz) → LowPass(8kHz) → NoiseGate(adaptive) → Compressor');
         return dest.stream;
@@ -2743,6 +2788,8 @@
     _destroyNoiseProcessing() {
       cancelAnimationFrame(this._gateRaf);
       this._gateRaf = null;
+      clearInterval(this._gateInt);
+      this._gateInt = null;
       if (this._noiseCtx) {
         try { this._noiseCtx.close(); } catch(e) {}
         this._noiseCtx = null;
@@ -2794,43 +2841,60 @@
       return null;
     }
 
+    _scheduleArtworkResolve(delay = 0) {
+      clearTimeout(this._artResolveTimer);
+      if (!delay) {
+        this._resolvePendingArtwork();
+        return;
+      }
+      this._artResolveTimer = setTimeout(() => this._resolvePendingArtwork(), delay);
+    }
+
     _resolvePendingArtwork() {
-      const nodes = document.querySelectorAll('[data-spot-art-key]');
-      if (!nodes || nodes.length === 0) return;
+      if (!this.panel) return;
+      const nodes = this.panel.querySelectorAll('[data-spot-art-key]');
+      if (!nodes.length) return;
       nodes.forEach(el => {
         const key = el.dataset.spotArtKey;
         if (!key) return;
-        const parts = key.split('|');
-        const title = parts[0] || '';
-        const artist = parts[1] || '';
-
-        if (window.spotArtworkCache && window.spotArtworkCache[key]) {
-          const img = document.createElement('img');
-          img.src = window.spotArtworkCache[key];
-          img.className = 'w-full h-full object-cover';
-          img.loading = 'lazy';
-          el.replaceWith(img);
+        const cache = window.spotArtworkCache;
+        if (cache && key in cache) {
+          const cached = cache[key];
+          if (cached) {
+            const img = document.createElement('img');
+            img.src = cached;
+            img.className = 'w-full h-full object-cover';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            el.replaceWith(img);
+          }
           return;
         }
-
-        if (typeof window.fetchSpotlightArtwork === 'function') {
-          window.fetchSpotlightArtwork({ title, artist }).then(artUrl => {
-            if (artUrl && el.isConnected) {
-              const img = document.createElement('img');
-              img.src = artUrl;
-              img.className = 'w-full h-full object-cover';
-              img.loading = 'lazy';
-              el.replaceWith(img);
-            }
-          }).catch(() => {});
-        }
+        if (this._pendingArtKeys.has(key) || typeof window.fetchSpotlightArtwork !== 'function') return;
+        this._pendingArtKeys.add(key);
+        const sep = key.indexOf('|');
+        const title = sep >= 0 ? key.slice(0, sep) : key;
+        const artist = sep >= 0 ? key.slice(sep + 1) : '';
+        window.fetchSpotlightArtwork({ title, artist }).then(artUrl => {
+          this._pendingArtKeys.delete(key);
+          if (!artUrl || !this.panel) return;
+          this.panel.querySelectorAll('[data-spot-art-key]').forEach(node => {
+            if (node.dataset.spotArtKey !== key) return;
+            const img = document.createElement('img');
+            img.src = artUrl;
+            img.className = 'w-full h-full object-cover';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            node.replaceWith(img);
+          });
+        }).catch(() => { this._pendingArtKeys.delete(key); });
       });
     }
 
     _trackArtMarkup(track, className = '') {
       const art = this._getTrackArtwork(track);
       const key = (track.title || '') + '|' + (track.artist || '');
-      return `<span class="vc-track-art ${className}">${art ? `<img src="${this._escHtml(art)}" alt="" loading="lazy" />` : `<span data-spot-art-key="${this._escHtml(key)}">${ICONS.music}</span>`}</span>`;
+      return `<span class="vc-track-art ${className}">${art ? `<img src="${this._escHtml(art)}" alt="" loading="lazy" decoding="async" />` : `<span data-spot-art-key="${this._escHtml(key)}">${ICONS.music}</span>`}</span>`;
     }
 
     _pager(kind, total) {
@@ -2843,20 +2907,65 @@
       return `<nav class="vc-pager" aria-label="${_t(kind === 'queue' ? 'page_queue' : 'page_catalog')}"><button id="vc-${kind}-prev" class="vc-page-button" data-vc-page="${kind}" data-direction="-1" ${page === 0 ? 'disabled' : ''} aria-label="${_t('page_previous')}">${ICONS.back}</button><span class="vc-page-count" aria-live="polite">${page + 1}/${pages}</span><button id="vc-${kind}-next" class="vc-page-button" data-vc-page="${kind}" data-direction="1" ${page + 1 >= pages ? 'disabled' : ''} aria-label="${_t('page_next')}">${ICONS.arrow}</button></nav>`;
     }
 
-    _renderSpotlightCatalog() {
+    _getFilteredSpotlight() {
       const tracks = this._getSpotlightTracks();
       const query = (this._spotlightSearchQuery || '').toLocaleLowerCase().trim();
-      const filtered = query ? tracks.filter(t => `${t.title || ''} ${t.artist || ''}`.toLocaleLowerCase().includes(query)) : tracks;
+      return {
+        query,
+        filtered: query ? tracks.filter(t => `${t.title || ''} ${t.artist || ''}`.toLocaleLowerCase().includes(query)) : tracks
+      };
+    }
+
+    _renderSpotlightRows(filtered, start) {
+      if (!filtered.length) return `<div class="vc-empty-state">${ICONS.search}<h2>${_t('room_no_results')}</h2><p>${_t('room_no_results_desc')}</p></div>`;
+      return filtered.slice(start, start + this._catalogPageSize).map((t, i) => {
+        const attrs = `data-src="${this._escHtml(t.src)}" data-title="${this._escHtml(t.title)}" data-artist="${this._escHtml(t.artist || '')}"`;
+        return `<div class="vc-track-row"><button class="vc-spot-track-row vc-track-play" data-idx="${start + i}" ${attrs} aria-label="${_t('room_play')}: ${this._escHtml(t.title)}">${this._trackArtMarkup(t)}<span class="vc-track-info"><strong>${this._escHtml(t.title)}</strong><small>${this._escHtml(t.artist || 'Spotlight')}</small></span></button><button class="vc-spot-add-queue vc-icon-button" ${attrs} aria-label="${_t('vc_spotlight_add_queue')}: ${this._escHtml(t.title)}" title="${_t('vc_spotlight_add_queue')}">${ICONS.plus}</button></div>`;
+      }).join('');
+    }
+
+    _renderSpotlightCatalog() {
+      const { query, filtered } = this._getFilteredSpotlight();
       const pager = this._pager('catalog', filtered.length);
       const start = this._catalogPage * this._catalogPageSize;
       return `<div class="vc-music-panel vc-catalog-panel">
         <div class="vc-catalog-heading"><button id="vc-spotlight-back-btn" class="vc-back-button">${ICONS.back}<span>Spotlight · ${filtered.length}</span></button>${pager}</div>
         <div class="vc-search-field">${ICONS.search}<input id="vc-spotlight-search-input" type="search" aria-label="${_t('room_search_label')}" placeholder="${_t('room_search_label')}" value="${this._escHtml(this._spotlightSearchQuery || '')}" autocomplete="off" enterkeyhint="search" />${query ? `<button id="vc-spotlight-search-clear" class="vc-icon-button" aria-label="${_t('room_cancel')}">${ICONS.close}</button>` : ''}</div>
-        <div class="vc-list-window" data-list-window="catalog"><div class="vc-track-list" id="vc-spotlight-track-list">${filtered.length ? filtered.slice(start, start + this._catalogPageSize).map((t, i) => {
-          const attrs = `data-src="${this._escHtml(t.src)}" data-title="${this._escHtml(t.title)}" data-artist="${this._escHtml(t.artist || '')}"`;
-          return `<div class="vc-track-row"><button class="vc-spot-track-row vc-track-play" data-idx="${start + i}" ${attrs} aria-label="${_t('room_play')}: ${this._escHtml(t.title)}">${this._trackArtMarkup(t)}<span class="vc-track-info"><strong>${this._escHtml(t.title)}</strong><small>${this._escHtml(t.artist || 'Spotlight')}</small></span></button><button class="vc-spot-add-queue vc-icon-button" ${attrs} aria-label="${_t('vc_spotlight_add_queue')}: ${this._escHtml(t.title)}" title="${_t('vc_spotlight_add_queue')}">${ICONS.plus}</button></div>`;
-        }).join('') : `<div class="vc-empty-state">${ICONS.search}<h2>${_t('room_no_results')}</h2><p>${_t('room_no_results_desc')}</p></div>`}</div></div>
+        <div class="vc-list-window" data-list-window="catalog"><div class="vc-track-list" id="vc-spotlight-track-list">${this._renderSpotlightRows(filtered, start)}</div></div>
       </div>`;
+    }
+
+    _updateCatalogListOnly(direction = 0, artDelay = 140) {
+      const list = this.panel?.querySelector('#vc-spotlight-track-list');
+      const heading = this.panel?.querySelector('.vc-catalog-heading');
+      const backLabel = heading?.querySelector('#vc-spotlight-back-btn span');
+      const searchField = this.panel?.querySelector('.vc-search-field');
+      if (!list || !heading) return false;
+      const { query, filtered } = this._getFilteredSpotlight();
+      const pagerHtml = this._pager('catalog', filtered.length);
+      const start = this._catalogPage * this._catalogPageSize;
+      if (backLabel) backLabel.textContent = `Spotlight · ${filtered.length}`;
+      const existingPager = heading.querySelector('.vc-pager');
+      if (pagerHtml) {
+        if (existingPager) existingPager.outerHTML = pagerHtml;
+        else heading.insertAdjacentHTML('beforeend', pagerHtml);
+      } else if (existingPager) {
+        existingPager.remove();
+      }
+      if (searchField) {
+        const clearBtn = searchField.querySelector('#vc-spotlight-search-clear');
+        if (query && !clearBtn) {
+          searchField.insertAdjacentHTML('beforeend', `<button id="vc-spotlight-search-clear" class="vc-icon-button" aria-label="${_t('room_cancel')}">${ICONS.close}</button>`);
+        } else if (!query && clearBtn) {
+          clearBtn.remove();
+        }
+      }
+      list.innerHTML = this._renderSpotlightRows(filtered, start);
+      if (direction && window.gsap && !this._reducedMotion.matches) {
+        this._animateIn(list, { distance: 0, horizontal: direction * 36, duration: .24 });
+      }
+      this._scheduleArtworkResolve(artDelay);
+      return true;
     }
 
     _renderMusicPanel() {
@@ -2905,7 +3014,15 @@
           const kind = entry.target.dataset.listWindow;
           const key = kind === 'queue' ? '_queuePageSize' : '_catalogPageSize';
           const rows = Math.max(1, Math.floor(entry.contentRect.height / 48));
-          if (rows !== this[key]) { this[key] = rows; cancelAnimationFrame(this._listFitRaf); this._listFitRaf = requestAnimationFrame(() => this._updateMusicUI()); break; }
+          if (rows !== this[key]) {
+            this[key] = rows;
+            cancelAnimationFrame(this._listFitRaf);
+            this._listFitRaf = requestAnimationFrame(() => {
+              if (this._musicSpotlightView && this._updateCatalogListOnly(0, 80)) return;
+              this._updateMusicUI();
+            });
+            break;
+          }
         }
       });
       this.panel.querySelectorAll('[data-list-window]').forEach(node => this._listObserver.observe(node));
@@ -2967,9 +3084,25 @@
     }
 
     _bindMusicEvents() {
-      this.panel.querySelectorAll('#vc-music-inner button').forEach(button => this._bindGsapButton(button));
-      this.panel.querySelectorAll('[data-vc-page]').forEach(button => button.addEventListener('click', () => { const key = button.dataset.vcPage === 'queue' ? '_queuePage' : '_catalogPage'; const direction = Number(button.dataset.direction); this[key] += direction; this._updateMusicUI(direction, true); }));
       this._bindListSizing();
+      const catalogHeading = this.panel.querySelector('.vc-catalog-heading');
+      if (catalogHeading && !catalogHeading._vcDelegated) {
+        catalogHeading._vcDelegated = true;
+        catalogHeading.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-vc-page]');
+          if (!btn || btn.disabled) return;
+          const direction = Number(btn.dataset.direction);
+          this._catalogPage += direction;
+          if (!this._updateCatalogListOnly(direction, 100)) this._updateMusicUI(direction, true);
+        });
+      }
+      this.panel.querySelectorAll('.vc-queue-region [data-vc-page]').forEach(button => {
+        button.addEventListener('click', () => {
+          const direction = Number(button.dataset.direction);
+          this._queuePage += direction;
+          this._updateMusicUI(direction, true);
+        });
+      });
       const playPause = document.getElementById('vc-music-playpause');
       if (playPause) playPause.addEventListener('click', () => this._musicTogglePlayPause());
       const skip = document.getElementById('vc-music-skip');
@@ -2978,7 +3111,7 @@
       const urlInput = document.getElementById('vc-music-url');
       if (addBtn) addBtn.addEventListener('click', () => this._addMusicFromInput());
       if (urlInput) urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') this._addMusicFromInput(); });
-      document.querySelectorAll('.vc-music-track-rm').forEach(btn => {
+      this.panel.querySelectorAll('.vc-music-track-rm').forEach(btn => {
         btn.addEventListener('click', () => {
           const trackId = btn.dataset.trackId;
           if (trackId && this.socket) this.socket.emit('music_remove', { trackId });
@@ -3031,59 +3164,49 @@
         });
       }
 
+      const spotSearchField = this.panel.querySelector('.vc-search-field');
+      if (spotSearchField && !spotSearchField._vcDelegated) {
+        spotSearchField._vcDelegated = true;
+        spotSearchField.addEventListener('click', (e) => {
+          if (!e.target.closest('#vc-spotlight-search-clear')) return;
+          this._spotlightSearchQuery = '';
+          this._catalogPage = 0;
+          const inp = spotSearchField.querySelector('#vc-spotlight-search-input');
+          if (inp) { inp.value = ''; inp.focus({ preventScroll: true }); }
+          this._updateCatalogListOnly(0, 60);
+        });
+      }
+
       const spotSearchInput = document.getElementById('vc-spotlight-search-input');
-      if (spotSearchInput) {
+      if (spotSearchInput && !spotSearchInput._vcBound) {
+        spotSearchInput._vcBound = true;
         spotSearchInput.addEventListener('input', (e) => {
           this._spotlightSearchQuery = e.target.value;
           this._catalogPage = 0;
-          const body = document.getElementById('vc-music-inner');
-          if (body) {
-            this._clearMotion(body);
-            body.innerHTML = this._renderMusicPanel();
-            this._bindMusicEvents();
-            this._animateIn(body.querySelector('.vc-track-list'), { distance: 5, duration: .18 });
-            const inputAgain = document.getElementById('vc-spotlight-search-input');
-            if (inputAgain) {
-              inputAgain.focus();
-              inputAgain.selectionStart = inputAgain.selectionEnd = inputAgain.value.length;
-            }
+          this._updateCatalogListOnly(0, 180);
+        });
+      }
+
+      // Single delegated listener on the Spotlight track list (zero per-row listener churn).
+      const spotList = document.getElementById('vc-spotlight-track-list');
+      if (spotList && !spotList._vcDelegated) {
+        spotList._vcDelegated = true;
+        spotList.addEventListener('click', (e) => {
+          const addBtn = e.target.closest('.vc-spot-add-queue');
+          if (addBtn) {
+            e.stopPropagation();
+            this._addSpotlightTrack({ src: addBtn.dataset.src, title: addBtn.dataset.title, artist: addBtn.dataset.artist }, false);
+            return;
+          }
+          const row = e.target.closest('.vc-spot-track-row');
+          if (row) {
+            this._addSpotlightTrack({ src: row.dataset.src, title: row.dataset.title, artist: row.dataset.artist }, true);
           }
         });
       }
 
-      const spotSearchClear = document.getElementById('vc-spotlight-search-clear');
-      if (spotSearchClear) {
-        spotSearchClear.addEventListener('click', () => {
-          this._spotlightSearchQuery = '';
-          this._catalogPage = 0;
-          this._updateMusicUI();
-        });
-      }
-
-      // Clic en la fila: Reproducir de inmediato
-      document.querySelectorAll('.vc-spot-track-row').forEach(row => {
-        row.addEventListener('click', (e) => {
-          if (e.target.closest('.vc-spot-add-queue')) return;
-          const src = row.dataset.src;
-          const title = row.dataset.title;
-          const artist = row.dataset.artist;
-          this._addSpotlightTrack({ src, title, artist }, true);
-        });
-      });
-
-      // Clic en botón +: Añadir a la cola
-      document.querySelectorAll('.vc-spot-add-queue').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const src = btn.dataset.src;
-          const title = btn.dataset.title;
-          const artist = btn.dataset.artist;
-          this._addSpotlightTrack({ src, title, artist }, false);
-        });
-      });
-
-      // Resolver portadas de canciones asíncronamente
-      this._resolvePendingArtwork();
+      // Resolve only visible missing artwork inside #vc-panel.
+      this._scheduleArtworkResolve(0);
     }
 
     tuneIntoSpotlightLive() {
@@ -3171,7 +3294,9 @@
         });
       }
 
-      this._updateMusicUI();
+      if (playNow) {
+        this._updateMusicUI();
+      }
     }
 
     _showMusicSuccess(msg) {
@@ -3539,7 +3664,7 @@
     _startMusicProgress() {
       this._stopMusicProgress();
       this._musicProgressInt = setInterval(() => {
-        if (!this._musicPlaying) return;
+        if (!this._musicPlaying || document.hidden || !this.panel?.classList.contains('open') || this._activeTab !== 'music' || this._musicSpotlightView) return;
         let current = 0;
         let duration = 0;
 
@@ -3783,6 +3908,8 @@
         this._analyser = an;
         this._analyserData = new Uint8Array(an.frequencyBinCount);
         this._checkSpeaking();
+        clearInterval(this._speakInt);
+        this._speakInt = setInterval(() => this._checkSpeaking(), 65);
 
         if (ctx.state === 'suspended') {
           const resumeCtx = () => {
@@ -3797,20 +3924,28 @@
     _checkSpeaking() {
       if (!this._analyser) return;
       this._analyser.getByteFrequencyData(this._analyserData);
-      const vol = this._analyserData.reduce((a,b) => a+b, 0) / this._analyserData.length;
+      let sum = 0;
+      const data = this._analyserData;
+      for (let i = 0; i < data.length; i++) sum += data[i];
+      const vol = data.length ? sum / data.length : 0;
       const speaking = vol > 12;
       if (speaking !== this._isSpeaking) {
         this._isSpeaking = speaking;
         this.socket && this.socket.emit('speaking_state', { speaking });
         this._updateAvatar(this.myId, speaking);
       }
-      this._speakRaf = requestAnimationFrame(() => this._checkSpeaking());
     }
 
     _stopSpeaking() {
       cancelAnimationFrame(this._speakRaf);
       this._speakRaf = null;
+      clearInterval(this._speakInt);
+      this._speakInt = null;
       this._analyser = null;
+      if (this._speakingCtx) {
+        try { this._speakingCtx.close(); } catch(e) {}
+        this._speakingCtx = null;
+      }
     }
 
     _updateAvatar(userId, speaking) {
@@ -3915,12 +4050,12 @@
         const barEl = document.getElementById('vc-bar-timer');
         if (el) el.textContent = str;
         if (barEl) barEl.textContent = str;
-        if (!this.panel.classList.contains('scale-100') && this.connected) {
-          const isMenuOpen = document.body.classList.contains('menu-is-open') || 
+        if (this._bar && !this.panel.classList.contains('scale-100') && this.connected) {
+          const isMenuOpen = document.body.classList.contains('menu-is-open') ||
                              document.querySelector('#drawer-overlay.open') !== null ||
-                             document.querySelector('#drawer-overlay:not(.hidden)') !== null ||
                              document.querySelector('#menu-panel.open') !== null;
-          if (!isMenuOpen) {
+          const isVisible = this._bar.classList.contains('opacity-100');
+          if (!isMenuOpen && !isVisible) {
             this._updateBarLayout();
             this._bar.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
             this._bar.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');

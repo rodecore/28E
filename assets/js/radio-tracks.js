@@ -239,19 +239,29 @@
                 let isSpotPlaying = false;
                 let isSpotlightExpanded = false;
                 let spotArtworkCache = {};
+                const spotArtworkInFlight = new Map();
+                let spotArtworkSaveTimer = 0;
                 try {
                     spotArtworkCache = JSON.parse(sessionStorage.getItem('yaire_spot_art_v1') || '{}') || {};
                 } catch (_) { spotArtworkCache = {}; }
 
                 function saveArtworkCache(key, val) {
                     spotArtworkCache[key] = val;
-                    try { sessionStorage.setItem('yaire_spot_art_v1', JSON.stringify(spotArtworkCache)); } catch (_) {}
+                    if (!spotArtworkSaveTimer) {
+                        spotArtworkSaveTimer = setTimeout(() => {
+                            spotArtworkSaveTimer = 0;
+                            try { sessionStorage.setItem('yaire_spot_art_v1', JSON.stringify(spotArtworkCache)); } catch (_) {}
+                        }, 250);
+                    }
                     return val;
                 }
 
                 async function fetchSpotlightArtwork(track) {
                     const key = track.title + '|' + track.artist;
                     if (key in spotArtworkCache) return spotArtworkCache[key];
+                    if (spotArtworkInFlight.has(key)) return spotArtworkInFlight.get(key);
+
+                    const lookup = (async () => {
 
                     const clean = (str) => {
                         if (!str) return '';
@@ -346,6 +356,13 @@
                     if (url) return saveArtworkCache(key, url);
 
                     return saveArtworkCache(key, null);
+                    })();
+                    spotArtworkInFlight.set(key, lookup);
+                    try {
+                        return await lookup;
+                    } finally {
+                        spotArtworkInFlight.delete(key);
+                    }
                 }
                 window.spotArtworkCache = spotArtworkCache;
                 window.fetchSpotlightArtwork = fetchSpotlightArtwork;
