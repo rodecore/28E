@@ -5,8 +5,9 @@
     "year": "2026",
     "launchIso": "2026-12-28T00:00:00-04:00",
     "timezoneLabel": "Hora de Venezuela",
-    "audioSrc": "./sounds/ost/right-here-right-now.mp3",
-    "audioTitle": "Right Here, Right Now — Fatboy Slim",
+    "audioSrc": "./sounds/ost/replay-theme-2026.mp3",
+    "audioTitle": "2026 Spotify Wrapped Theme — Coloroo",
+    "audioLoopStart": 30.0,
     "spanLabel": "10 feb — 24 dic 2026",
     "isSampleData": false,
     "signature": "C & Y"

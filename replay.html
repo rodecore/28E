@@ -2862,7 +2862,7 @@
     </div>
   </div>
 
-  <audio id="bg-audio" loop preload="auto" crossorigin="anonymous"></audio>
+  <audio id="bg-audio" preload="none" crossorigin="anonymous"></audio>
   <audio id="gate-audio" loop preload="none"></audio>
   <script src="assets/js/gamepad-lite.js"></script>
   <script>
@@ -2949,7 +2949,7 @@
     }
 
     function setMusicFocus(freq = 20000, gainVal = 0.44, dur = 0.55) {
-      if (!audioCtx || !musicFilter || !musicGain) return;
+      if (!audioCtx || !musicFilter || !musicGain || muted) return;
       try {
         const now = audioCtx.currentTime;
         musicFilter.frequency.cancelScheduledValues(now);
@@ -3040,12 +3040,12 @@
       else loadSfxBuffer(name).then((buf) => { if (buf) playBuf(buf); });
     }
 
-    function startAudio() {
-      if (!audioEl || muted || gateOpen) return;
-      const ctx = ensureAudioCtx();
-      if (!analyser && ctx) {
+    let bgmBuf = null, bgmSrc = null, bgmLoading = false, bgmPlaying = false, bgmFallback = false;
+
+    function ensureMusicChain(ctx) {
+      if (!ctx) return false;
+      if (!musicFilter || !musicGain || !analyser) {
         try {
-          const src = ctx.createMediaElementSource(audioEl);
           musicFilter = ctx.createBiquadFilter();
           musicFilter.type = 'lowpass';
           musicFilter.frequency.value = 20000;
@@ -3056,19 +3056,99 @@
           analyser.fftSize = 64;
           analyser.smoothingTimeConstant = 0.8;
           freqData = new Uint8Array(analyser.frequencyBinCount);
-          src.connect(musicFilter);
           musicFilter.connect(musicGain);
           musicGain.connect(analyser);
           analyser.connect(ctx.destination);
+        } catch (_) { return false; }
+      }
+      return true;
+    }
+
+    function playBgmBuffer(ctx) {
+      if (!ctx || !bgmBuf || bgmPlaying || muted || gateOpen) return;
+      ensureMusicChain(ctx);
+      if (bgmSrc) { try { bgmSrc.stop(); } catch (_) {} bgmSrc = null; }
+      const src = ctx.createBufferSource();
+      src.buffer = bgmBuf;
+      const loopAt = Number(DATA?.meta?.audioLoopStart) || 0;
+      src.loop = true;
+      src.loopStart = loopAt > 0 && loopAt < bgmBuf.duration - 1 ? loopAt : 0;
+      src.loopEnd = bgmBuf.duration;
+      src.connect(musicFilter);
+      src.start(0);
+      bgmSrc = src;
+      bgmPlaying = true;
+      updateMusicFocusForSlide(current);
+    }
+
+    function startAudioFallback() {
+      if (!audioEl || muted || gateOpen) return;
+      const ctx = ensureAudioCtx();
+      if (ctx && !bgmFallback && ensureMusicChain(ctx)) {
+        try {
+          const src = ctx.createMediaElementSource(audioEl);
+          src.connect(musicFilter);
         } catch (_) {}
       }
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-      preloadSfx();
+      bgmFallback = true;
+      if (!audioEl._dropLoopBound) {
+        audioEl._dropLoopBound = true;
+        audioEl.addEventListener('ended', () => {
+          if (muted || gateOpen) return;
+          const loopAt = Number(DATA?.meta?.audioLoopStart) || 0;
+          audioEl.currentTime = loopAt > 0 && loopAt < (audioEl.duration || 0) - 1 ? loopAt : 0;
+          audioEl.play().catch(() => {});
+        });
+      }
       updateMusicFocusForSlide(current);
       audioEl.muted = false;
       audioEl.volume = 1;
       audioEl.play().catch(() => {});
     }
+
+    function startAudio() {
+      if (muted || gateOpen) return;
+      const ctx = ensureAudioCtx();
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      preloadSfx();
+
+      // Already playing buffer cleanly — just restore gain/focus
+      if (bgmPlaying && ctx && musicGain) {
+        updateMusicFocusForSlide(current);
+        return;
+      }
+
+      // Preferred path: sample-accurate Web Audio loop (0:00 -> end -> 0:30 -> end)
+      const audioSrc = DATA?.meta?.audioSrc;
+      if (ctx && audioSrc) {
+        ensureMusicChain(ctx);
+        if (bgmBuf) {
+          playBgmBuffer(ctx);
+          return;
+        }
+        if (bgmLoading) return;
+        bgmLoading = true;
+        fetch(audioSrc)
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.arrayBuffer();
+          })
+          .then((ab) => ctx.decodeAudioData(ab))
+          .then((buf) => {
+            bgmBuf = buf;
+            bgmLoading = false;
+            playBgmBuffer(ctx);
+          })
+          .catch(() => {
+            bgmLoading = false;
+            startAudioFallback();
+          });
+        return;
+      }
+
+      startAudioFallback();
+    }
+
     function toggleMute() {
       if (gateOpen) {
         gateMuted = !gateMuted;
@@ -3077,8 +3157,19 @@
         return;
       }
       muted = !muted;
-      if (muted) audioEl.pause();
-      else startAudio();
+      if (muted) {
+        if (bgmPlaying && audioCtx && musicGain) {
+          try {
+            const now = audioCtx.currentTime;
+            musicGain.gain.cancelScheduledValues(now);
+            musicGain.gain.setValueAtTime(musicGain.gain.value, now);
+            musicGain.gain.linearRampToValueAtTime(0, now + 0.12);
+          } catch (_) {}
+        }
+        if (audioEl) audioEl.pause();
+      } else {
+        startAudio();
+      }
     }
 
     // ── Topographic Audio-Reactive Canvas + Burst Particles (GSAP ticker!) ──
@@ -3117,7 +3208,7 @@
 
     gsap.ticker.add((_, deltaMs) => {
       const dt = Math.min(2.2, (deltaMs || 16.6) / 16.6);
-      if (analyser && freqData && audioEl && !audioEl.paused) {
+      if (analyser && freqData && ((bgmPlaying && !muted) || (audioEl && !audioEl.paused))) {
         analyser.getByteFrequencyData(freqData);
         let sum = 0;
         for (let i = 0; i < 8; i++) sum += freqData[i];
@@ -5421,7 +5512,7 @@
     // ── Boot ──
     async function boot() {
       try {
-        const r = await fetch('./assets/data/replay-2026.json?v=20261224v2', { cache: 'no-store' });
+        const r = await fetch('./assets/data/replay-2026.json?v=20261225v3', { cache: 'no-store' });
         DATA = await r.json();
       } catch (e) { console.error(e); return; }
 
