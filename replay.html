@@ -2791,7 +2791,8 @@
     #app.is-prelude .topbar { color: #f4f1ea; }
     #app.is-prelude .prog-seg::before { background: #f4f1ea; }
     #app.is-prelude .prog-seg.is-current::before { background: var(--pre-accent, #a7f3be); }
-    #app.is-prelude .edge-nav,
+    #app.is-prelude .edge-nav.prev { z-index: 48; color: #f4f1ea; }
+    #app.is-prelude .edge-nav.next,
     #app.is-prelude .nav-whisper { opacity: 0 !important; pointer-events: none !important; }
 
     #prelude-layer {
@@ -6302,6 +6303,24 @@
         .to(preludeLayer, { opacity: 0, duration: 0.34, ease: 'power2.out' }, 0.12);
     }
 
+    function reopenPrelude(idx) {
+      const id = THEMES[idx]?.id;
+      if (!PRELUDES[id] || preludeActive || preludeDismissing) return false;
+      playSfx('sliderbajo', 0.26, { minGap: 80 });
+      enterSlide(idx, true);
+      preparePrelude(idx);
+      updateMusicFocusForSlide(idx);
+      const activeSlide = document.querySelector(`.slide[data-idx="${idx}"]`);
+      if (activeSlide && !reduced) gsap.set(activeSlide, { x: 0, scale: 0.96, opacity: 1 });
+      if (!reduced) {
+        gsap.fromTo(preludeLayer, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+      } else {
+        gsap.set(preludeLayer, { opacity: 1 });
+      }
+      playPreludeEntrance(idx);
+      return true;
+    }
+
     if (preNextBtn) {
       const fineHovPre = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (fineHovPre) preNextBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'pre_hov' }));
@@ -6372,7 +6391,7 @@
       if (!nextEl) return;
 
       const nextId = THEMES[nextIdx]?.id;
-      const usePrelude = !instant && dir > 0 && Boolean(PRELUDES[nextId]) && !seenPreludes.has(nextId);
+      const usePrelude = !instant && dir > 0 && Boolean(PRELUDES[nextId]);
 
       const swap = (startPaused) => {
         if (prevEl && prevEl !== nextEl) {
@@ -6480,6 +6499,10 @@
           cancelPreludeInstant();
           goTo(current - 1);
         }
+        return;
+      }
+      if (delta < 0 && wipeTarget === null && PRELUDES[THEMES[current]?.id]) {
+        reopenPrelude(current);
         return;
       }
       const base = wipeTarget !== null ? wipeTarget : current;
