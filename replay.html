@@ -3147,7 +3147,7 @@
       height: clamp(390px, 56vh, 476px);
       overflow-x: auto;
       overflow-y: hidden;
-      scroll-snap-type: x proximity;
+      scroll-snap-type: none;
       scroll-padding-left: 4px;
       padding: 4px 4px 6px;
       margin: -4px -4px -6px;
@@ -3326,6 +3326,7 @@
         gap: 12px;
         padding: 4px 18px 6px;
         margin: 0;
+        scroll-snap-type: x proximity;
         scroll-padding-left: 18px;
       }
       .rev-mini-val { font-size: 1.3rem; }
@@ -4667,31 +4668,76 @@
         playSprintSVG();
       });
 
-      // Slide 15: Revive tu Replay bento hub events
+      // Slide 15: Revive tu Replay bento hub events + smooth damped wheel momentum
+      const revSlide = document.querySelector('.slide-revive');
       const revRail = document.getElementById('rev-rail');
       const revReplayBtn = document.getElementById('btn-rev-replay');
       const revHomeBtn = document.getElementById('btn-rev-home');
       const revScrollL = document.getElementById('rev-scroll-l');
       const revScrollR = document.getElementById('rev-scroll-r');
+      let revScrollTarget = 0, revScrollPos = 0, revScrollRaf = 0, revScrollLastTs = 0;
+      const stopRevGlide = () => {
+        if (revScrollRaf) { cancelAnimationFrame(revScrollRaf); revScrollRaf = 0; }
+        revScrollLastTs = 0;
+      };
+      const glideRevTo = (delta) => {
+        if (!revRail) return;
+        const maxScroll = Math.max(0, revRail.scrollWidth - revRail.clientWidth);
+        if (maxScroll <= 0) return;
+        if (reduced) {
+          stopRevGlide();
+          revRail.scrollLeft = Math.max(0, Math.min(maxScroll, revRail.scrollLeft + delta));
+          return;
+        }
+        if (!revScrollRaf) {
+          revScrollPos = revRail.scrollLeft;
+          revScrollTarget = revRail.scrollLeft;
+        }
+        revScrollTarget = Math.max(0, Math.min(maxScroll, revScrollTarget + delta));
+        if (!revScrollRaf) {
+          revScrollLastTs = performance.now();
+          const tick = (now) => {
+            const dt = Math.min(48, Math.max(4, now - revScrollLastTs));
+            revScrollLastTs = now;
+            const diff = revScrollTarget - revScrollPos;
+            if (Math.abs(diff) < 0.45) {
+              revScrollPos = revScrollTarget;
+              revRail.scrollLeft = revScrollPos;
+              revScrollRaf = 0;
+              return;
+            }
+            revScrollPos += diff * (1 - Math.exp(-dt * 0.011));
+            revRail.scrollLeft = revScrollPos;
+            revScrollRaf = requestAnimationFrame(tick);
+          };
+          revScrollRaf = requestAnimationFrame(tick);
+        }
+      };
+      if (revRail) {
+        revRail.addEventListener('pointerdown', stopRevGlide, { passive: true });
+      }
+      if (revSlide && revRail) {
+        revSlide.addEventListener('wheel', (e) => {
+          if (THEMES[current]?.id !== 'revive') return;
+          const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+          if (!raw) return;
+          e.preventDefault();
+          const scale = e.deltaMode === 1 ? 28 : (e.deltaMode === 2 ? 320 : 1);
+          glideRevTo(raw * scale * 1.45);
+        }, { passive: false });
+      }
       document.querySelectorAll('.rev-jump').forEach((card) => {
         if (fineHover) card.addEventListener('pointerenter', () => playSfx('toggle_on', 0.06, { minGap: 65, key: 'rev_hov' }));
         card.addEventListener('click', (e) => {
           e.stopPropagation();
+          stopRevGlide();
           const target = Number(card.dataset.jump);
           playSfx('tarjetas', 0.34, { minGap: 80 });
           goTo(target);
         });
       });
-      if (revRail) {
-        revRail.addEventListener('wheel', (e) => {
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-            e.preventDefault();
-            revRail.scrollLeft += e.deltaY * 1.15;
-          }
-        }, { passive: false });
-      }
-      if (revScrollL && revRail) revScrollL.addEventListener('click', (e) => { e.stopPropagation(); playSfx('scroll', 0.16, { minGap: 70 }); revRail.scrollBy({ left: -340, behavior: 'smooth' }); });
-      if (revScrollR && revRail) revScrollR.addEventListener('click', (e) => { e.stopPropagation(); playSfx('scroll', 0.16, { minGap: 70 }); revRail.scrollBy({ left: 340, behavior: 'smooth' }); });
+      if (revScrollL && revRail) revScrollL.addEventListener('click', (e) => { e.stopPropagation(); playSfx('scroll', 0.16, { minGap: 70 }); glideRevTo(-360); });
+      if (revScrollR && revRail) revScrollR.addEventListener('click', (e) => { e.stopPropagation(); playSfx('scroll', 0.16, { minGap: 70 }); glideRevTo(360); });
       if (fineHover && revReplayBtn) revReplayBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'rev_cta' }));
       if (fineHover && revHomeBtn) revHomeBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'rev_cta' }));
       if (revReplayBtn) revReplayBtn.addEventListener('click', () => {
