@@ -8,6 +8,48 @@
     "audioSrc": "./sounds/ost/replay-theme-2026.mp3",
     "audioTitle": "2026 Spotify Wrapped Theme — Coloroo",
     "audioLoopStart": 30.0,
+    "soundtrackActs": [
+      {
+        "id": "act1",
+        "title": "Replay Theme 2026 — Apertura",
+        "src": "./sounds/ost/replay-theme-2026.mp3",
+        "slides": ["intro", "scale", "sprint", "versus"],
+        "startAt": 0,
+        "loopStart": 30.0
+      },
+      {
+        "id": "act2",
+        "title": "Peachy — half.cool",
+        "src": "./sounds/ost/replay-act2-peachy.mp3",
+        "slides": ["cards", "pulse", "quiz"],
+        "startAt": 0,
+        "loopStart": 0
+      },
+      {
+        "id": "act3",
+        "title": "Midnight Theme",
+        "src": "./sounds/ost/replay-act3-midnight.mp3",
+        "slides": ["clock", "words", "emojis"],
+        "startAt": 0,
+        "loopStart": 0
+      },
+      {
+        "id": "act4",
+        "title": "Twenty Eight Experience Official Theme — Rodezel",
+        "src": "./sounds/ost/replay-act4-28e-theme.mp3",
+        "slides": ["rituals", "book", "receipt"],
+        "startAt": 0,
+        "loopStart": 0
+      },
+      {
+        "id": "act5",
+        "title": "Replay Theme 2026 — Finale Drop",
+        "src": "./sounds/ost/replay-theme-2026.mp3",
+        "slides": ["eco", "finale"],
+        "startAt": 30.0,
+        "loopStart": 30.0
+      }
+    ],
     "spanLabel": "10 feb — 24 dic 2026",
     "isSampleData": false,
     "signature": "C & Y"
