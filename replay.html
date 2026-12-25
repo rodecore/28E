@@ -2,9 +2,12 @@
 <html lang="es" class="notranslate">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a0a0a" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="google" content="notranslate" />
   <title>28E Replay 2026</title>
   <link rel="icon" type="image/x-icon" href="./icons/dclf_game.ico?v=2" />
@@ -43,21 +46,44 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+    }
+
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: #0a0a0a;
       color: var(--ink);
       font-family: var(--font-sans);
-      user-select: none;
-      -webkit-user-select: none;
       overscroll-behavior: none;
     }
+
+    button, a, [role="button"], [role="tab"],
+    .prog-seg, .quiz-opt, .w-row, .rc-row, .rc-barcode,
+    .clk-phase, .hof-tab, .vs-rnd, .pls-tab, .pls-btn,
+    .rit-plaque, .rit-tile, .rev-item, .c-card, .sp-leg-btn {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .brand-link:active, .sp-leg-btn:active, .prog-seg:active { opacity: 0.72; transform: scale(0.95); }
+    .quiz-opt:active:not(.is-correct):not(.is-wrong),
+    .w-row:active, .clk-phase:active, .hof-tab:active,
+    .vs-rnd:active, .pls-tab:active, .rit-tile:active { transform: scale(0.97); transition-duration: 110ms; }
+    .rc-row:active, .rc-barcode:active { opacity: 0.76; }
 
     #app {
       position: fixed;
       inset: 0;
+      height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: var(--bg);
       color: var(--ink);
@@ -120,7 +146,7 @@
       left: 0;
       right: 0;
       z-index: 70;
-      padding: max(18px, env(safe-area-inset-top, 14px)) clamp(20px, 4vw, 44px) 0;
+      padding: max(16px, env(safe-area-inset-top, 14px)) max(clamp(18px, 4vw, 44px), env(safe-area-inset-right, 0px)) 0 max(clamp(18px, 4vw, 44px), env(safe-area-inset-left, 0px));
       pointer-events: none;
       color: var(--ink);
       transition: color 320ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -210,7 +236,7 @@
     }
 
     /* ── Slide Deck ── */
-    #deck { position: fixed; inset: 0; z-index: 10; }
+    #deck { position: fixed; inset: 0; height: 100%; height: 100dvh; z-index: 10; }
 
     .slide {
       position: absolute;
@@ -219,7 +245,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: clamp(78px, 11vh, 108px) clamp(20px, 5vw, 48px) clamp(34px, 5vh, 52px);
+      padding: max(clamp(76px, 10.5dvh, 108px), calc(env(safe-area-inset-top, 0px) + 64px)) max(clamp(20px, 5vw, 48px), env(safe-area-inset-right, 0px)) max(clamp(26px, 4.5dvh, 52px), calc(env(safe-area-inset-bottom, 0px) + 18px)) max(clamp(20px, 5vw, 48px), env(safe-area-inset-left, 0px));
       overflow: hidden;
       opacity: 0;
       visibility: hidden;
@@ -1351,8 +1377,11 @@
     .rc-feed-btn:active { transform: translateY(-2px) scale(0.92); }
     .receipt-view {
       width: min(716px, 88vw);
-      max-height: 78vh;
+      max-height: 76dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       margin-top: -3px;
       padding-bottom: 14px;
       scrollbar-width: none;
@@ -1810,31 +1839,18 @@
     .tap-left { left: 0; }
     .tap-right { right: 0; }
 
-    /* ── Launch Countdown Gate (until 28 Dec 2026) ── */
-    #gate {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 20px;
-      text-align: center;
-      background: #0a0a0a;
-      color: #f4f1ea;
-      gap: 20px;
-    }
     /* ── Launch Countdown Gate (until 28 Dec 2026) — Replay Poster DNA ── */
     #gate {
       position: fixed;
       inset: 0;
+      height: 100%;
+      height: 100dvh;
       z-index: 120;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 22px;
+      padding: max(28px, calc(env(safe-area-inset-top, 0px) + 18px)) max(22px, env(safe-area-inset-right, 22px)) max(28px, calc(env(safe-area-inset-bottom, 0px) + 18px)) max(22px, env(safe-area-inset-left, 22px));
       text-align: center;
       background: #0a0a0a;
       color: #f4f1ea;
@@ -2598,7 +2614,7 @@
 
     @media (max-width: 720px) {
       .slot-bar { width: min(358px, 92vw); }
-      .receipt-view { width: min(334px, 86vw); max-height: 70vh; }
+      .receipt-view { width: min(334px, 86vw); max-height: 66dvh; }
       .receipt-sheet { padding: 18px 16px 26px; font-size: 10px; }
       .rc-cols { grid-template-columns: 1fr; gap: 0; }
       .rc-col + .rc-col { border-left: none; padding-left: 0; border-top: 1px dashed rgba(20, 20, 20, 0.28); margin-top: 9px; padding-top: 9px; }
@@ -2610,15 +2626,15 @@
     @media (max-width: 640px) {
       .sprint-head { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 9px; }
       .sprint-peak-readout { font-size: 10px; letter-spacing: 0.06em; }
-      .sprint-svg-wrap { height: clamp(190px, 31vh, 236px); }
+      .sprint-svg-wrap { height: clamp(180px, 29dvh, 232px); }
       .topbar-inner { grid-template-columns: 1fr auto; gap: 4px 12px; }
-      .gate-slab { width: 82vw; height: 32vh; }
+      .gate-slab { width: 82vw; height: 32dvh; }
       .gate-grid { grid-template-columns: repeat(2, minmax(112px, 136px)); gap: 12px; }
       .gate-cell { padding: 14px 8px 12px; }
       .gate-cell strong { font-size: 2.3rem; }
       .gate-date-slab { box-shadow: 6px 6px 0 #ff6ad5; }
       .progress-rail { grid-column: 1 / -1; order: 3; gap: 0; margin-top: 2px; }
-      .prog-seg { padding: 8px 4px; }
+      .prog-seg { padding: 11px 3.5px; }
       .prog-seg.is-current::before { width: 20px; }
       .brand-link b { font-size: 14px; }
       .brand-link em { font-size: 15.5px; }
@@ -2651,9 +2667,9 @@
       .fin-spark.sp3, .fin-spark.sp4 { display: none; }
       .fin-note { max-width: 28ch; margin-top: 8px; }
       .hof-wrap { grid-template-columns: 1fr; gap: 14px; }
-      .hof-rail { flex-direction: row; overflow-x: auto; border-top: none; border-bottom: 1.5px solid #0a0a0a; scrollbar-width: none; }
+      .hof-rail { flex-direction: row; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; border-top: none; border-bottom: 1.5px solid #0a0a0a; scrollbar-width: none; }
       .hof-rail::-webkit-scrollbar { display: none; }
-      .hof-tab { flex: 0 0 auto; width: auto; padding: 10px 12px; border-bottom: none; font-size: 0.88rem; gap: 6px; white-space: nowrap; }
+      .hof-tab { flex: 0 0 auto; width: auto; padding: 11px 13px; border-bottom: none; font-size: 0.88rem; gap: 6px; white-space: nowrap; scroll-snap-align: start; }
       .hof-tab::before { top: auto; left: 0; right: 0; bottom: 0; height: 4px; width: auto; transform: scaleX(0); }
       .hof-tab.is-on { padding-left: 12px; }
       .hof-tab.is-on::before { transform: scaleX(1); }
@@ -2680,16 +2696,15 @@
       .book-obi { margin: 0 -14px; padding: 8px 14px; font-size: 8.5px; }
       .tl-row { padding: 7px 4px; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; }
       .edge-nav { display: none; }
-      .nav-whisper { display: block; bottom: 10px; opacity: 0.45; }
-      .tap-zone { display: block; width: 12vw; }
+      .nav-whisper { display: block; bottom: max(10px, env(safe-area-inset-bottom, 8px)); opacity: 0.45; }
+      .tap-zone { display: none; }
       .clk-spread { grid-template-columns: 1fr; gap: 14px; text-align: center; }
       .clk-dial { width: min(272px, 76vw); height: min(272px, 76vw); }
       .clk-panel { align-items: center; gap: 8px; }
       .clk-note { font-size: 0.82rem; min-height: 0; max-width: 320px; }
       .clk-phases { max-width: 330px; }
       .clk-phase { padding: 11px 4px; grid-template-columns: 88px minmax(0, 1fr) 48px; gap: 10px; }
-      .deck-viewport { width: min(290px, 82vw); height: min(390px, 53vh); }
-      .tap-zone { width: 11vw; }
+      .deck-viewport { width: min(290px, 82vw); height: min(390px, 52dvh); }
       .vs-half-ya {
         left: -20vw;
         right: -20vw;
@@ -2760,9 +2775,12 @@
     #prelude-layer {
       position: fixed;
       inset: 0;
+      height: 100%;
+      height: 100dvh;
       z-index: 46;
       background: #131316;
       color: #f4f1ea;
+      touch-action: pan-y;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3003,8 +3021,8 @@
     /* Bottom-Left Manual "Siguiente" Button (Spotify Wrapped signature) */
     .pre-next-wrap {
       position: fixed;
-      left: clamp(22px, 4.2vw, 48px);
-      bottom: max(24px, env(safe-area-inset-bottom, 20px));
+      left: max(clamp(22px, 4.2vw, 48px), env(safe-area-inset-left, 18px));
+      bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 18px));
       z-index: 6;
       display: flex;
       flex-direction: column;
@@ -3122,9 +3140,11 @@
       grid-template-rows: repeat(2, minmax(0, 1fr));
       grid-auto-columns: 224px;
       gap: 14px;
-      height: clamp(390px, 56vh, 476px);
+      height: clamp(390px, 56dvh, 476px);
       overflow-x: auto;
       overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
       scroll-snap-type: none;
       scroll-padding-left: 4px;
       padding: 4px 4px 6px;
@@ -3292,19 +3312,19 @@
     .rev-cta:active, .rev-cta-ghost:active { transform: scale(0.95); }
 
     @media (max-width: 720px) {
-      .slide-revive { padding: max(70px, env(safe-area-inset-top, 16px) + 52px) 0 max(20px, env(safe-area-inset-bottom, 16px)) !important; }
+      .slide-revive { padding: max(70px, calc(env(safe-area-inset-top, 0px) + 56px)) 0 max(20px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important; }
       .rev-shell { padding: 0; gap: 14px; max-height: none; }
-      .rev-head { padding: 0 18px; }
+      .rev-head { padding: 0 max(18px, env(safe-area-inset-right, 18px)) 0 max(18px, env(safe-area-inset-left, 18px)); }
       .rev-title { font-size: 1.65rem; }
       .rev-rail {
-        height: min(56vh, 480px);
-        min-height: 390px;
+        height: min(55dvh, 460px);
+        min-height: 360px;
         grid-auto-columns: 44vw;
         gap: 12px;
-        padding: 4px 18px 6px;
+        padding: 4px max(18px, env(safe-area-inset-right, 18px)) 6px max(18px, env(safe-area-inset-left, 18px));
         margin: 0;
         scroll-snap-type: x proximity;
-        scroll-padding-left: 18px;
+        scroll-padding-left: max(18px, env(safe-area-inset-left, 18px));
       }
       .rev-mini-val { font-size: 1.3rem; }
       .rev-actions { padding: 0 18px; gap: 8px; }
@@ -6409,6 +6429,11 @@
       preludeLoops = [];
     }
 
+    function syncStatusBarColor(idx = current) {
+      const col = preludeActive ? '#131316' : (THEMES[idx] || THEMES[0]).bg;
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', col));
+    }
+
     function cancelPreludeInstant() {
       if (preludeTL) { preludeTL.kill(); preludeTL = null; }
       killPreludeLoops();
@@ -6422,6 +6447,7 @@
       }
       if (app) app.classList.remove('is-prelude');
       if (preArt) preArt.innerHTML = '';
+      syncStatusBarColor(current);
     }
 
     function preparePrelude(idx) {
@@ -6577,6 +6603,7 @@
       if (preludeTL) { preludeTL.kill(); preludeTL = null; }
       killPreludeLoops();
       app.classList.remove('is-prelude');
+      syncStatusBarColor(current);
       updateMusicFocusForSlide(current);
       playSfx('revelacion', 0.34, { minGap: 90, key: 'pre_rev' });
 
@@ -6613,6 +6640,7 @@
       playSfx('sliderbajo', 0.26, { minGap: 80 });
       enterSlide(idx, true);
       preparePrelude(idx);
+      syncStatusBarColor(idx);
       updateMusicFocusForSlide(idx);
       const activeSlide = document.querySelector(`.slide[data-idx="${idx}"]`);
       if (activeSlide && !reduced) gsap.set(activeSlide, { x: 0, scale: 0.96, opacity: 1 });
@@ -6645,7 +6673,7 @@
       app.style.setProperty('--ink', th.ink);
       app.style.setProperty('--accent', th.accent);
       app.style.setProperty('--accent2', th.accent2);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', th.bg);
+      syncStatusBarColor(idx);
       chNum.innerHTML = `<b>${String(idx + 1).padStart(2, '0')}</b><span class="ch-sep">/</span><span class="ch-tot">${String(THEMES.length).padStart(2, '0')}</span>`;
       rail.querySelectorAll('.prog-seg').forEach((s, i) => {
         s.classList.toggle('is-done', i < idx);
@@ -6828,7 +6856,7 @@
     let px = 0, py = 0, pOn = false, activePointerId = null;
     app.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch' || pOn) return;
-      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap, .rev-rail')) return;
+      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap, .rev-rail, .vs-dock, .pls-tabs, .pls-btn, .rit-plaque, .rit-grid, .topbar')) return;
       pOn = true;
       activePointerId = e.pointerId;
       px = e.clientX;
@@ -6839,7 +6867,13 @@
       pOn = false;
       activePointerId = null;
       const dx = e.clientX - px, dy = e.clientY - py;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) stepBy(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        stepBy(dx < 0 ? 1 : -1);
+      } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && !preludeActive && current > 0) {
+        const w = window.innerWidth || 390;
+        if (e.clientX < w * 0.22) stepBy(-1);
+        else if (e.clientX > w * 0.78) stepBy(1);
+      }
     }, { passive: true });
     app.addEventListener('pointercancel', (e) => {
       if (e.pointerId === activePointerId) { pOn = false; activePointerId = null; }
