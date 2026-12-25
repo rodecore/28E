@@ -45,7 +45,7 @@
         "id": "act5",
         "title": "Replay Theme 2026 — Finale Drop",
         "src": "./sounds/ost/replay-theme-2026.mp3",
-        "slides": ["eco", "finale"],
+        "slides": ["eco", "finale", "revive"],
         "startAt": 30.0,
         "loopStart": 30.0
       }

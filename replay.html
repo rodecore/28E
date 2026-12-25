@@ -3121,6 +3121,432 @@
       .marquee-wrap { opacity: 0.05; }
       .pre-next-btn::after { animation: none; display: none; }
     }
+
+    /* ── Slide 15: Revive tu Replay (Spotify Wrapped Bento Hub) ── */
+    .slide-revive {
+      padding: clamp(68px, 9.5vh, 92px) 0 clamp(22px, 3.6vh, 36px) !important;
+      justify-content: center;
+    }
+    .rev-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1220px;
+      height: 100%;
+      max-height: 700px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(14px, 2.2vh, 22px);
+      padding: 0 clamp(18px, 4vw, 44px);
+    }
+    .rev-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .rev-title {
+      font: 900 clamp(1.6rem, 3.4vw, 2.35rem)/1.05 var(--font-sans);
+      letter-spacing: -0.045em;
+      color: #f4f1ea;
+      text-align: left;
+    }
+    .rev-scroll-ctrls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rev-scroll-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f4f1ea;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .rev-scroll-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.32); transform: scale(1.06); }
+    }
+    .rev-scroll-btn:active { transform: scale(0.92); }
+
+    .rev-rail {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-columns: 300px;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-auto-columns: 206px;
+      gap: 14px;
+      height: clamp(390px, 56vh, 476px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: 4px;
+      padding: 4px 4px 6px;
+      margin: -4px -4px -6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rev-rail::-webkit-scrollbar { display: none; }
+
+    .rev-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+      scroll-snap-align: start;
+      min-height: 0;
+      width: 100%;
+      will-change: transform, opacity;
+    }
+    .rev-hero-card {
+      grid-row: 1 / span 2;
+    }
+    .rev-frame {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      background: #1c1c21;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      overflow: hidden;
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms ease, background-color 200ms ease;
+    }
+    .rev-card .rev-frame {
+      border-radius: 16px;
+      padding: 7px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .rev-item:hover .rev-frame {
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.24);
+        background: #232329;
+      }
+    }
+    .rev-item:active .rev-frame { transform: scale(0.97); }
+    .rev-item:focus-visible .rev-frame { outline: 2px solid #1ed760; outline-offset: 2px; }
+
+    .rev-cap {
+      font: 700 12.5px/1.15 var(--font-sans);
+      color: rgba(244, 241, 234, 0.72);
+      letter-spacing: -0.015em;
+      padding-left: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tall Hero Summary Poster ("Tu resumen") */
+    .rev-poster {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      background: #141417;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .rev-poster::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .rev-poster-art {
+      position: relative;
+      flex: 0 0 47%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 90% 80% at 15% 15%, #ff4d4d 0%, transparent 55%),
+        radial-gradient(ellipse 85% 80% at 88% 22%, #1ed760 0%, transparent 56%),
+        radial-gradient(ellipse 80% 85% at 22% 88%, #38bdf8 0%, transparent 58%),
+        radial-gradient(ellipse 85% 75% at 80% 85%, #ffd400 0%, transparent 55%),
+        conic-gradient(from 130deg at 50% 50%, #ff5e3a, #38bdf8, #1ed760, #ff6ad5, #ffd400, #ff5e3a);
+    }
+    .rev-poster-art::before {
+      content: '';
+      position: absolute;
+      inset: -12%;
+      background: repeating-radial-gradient(circle at 28% 36%, rgba(18, 18, 22, 0.56) 0 14px, transparent 18px 34px);
+      filter: blur(8px);
+      opacity: 0.85;
+    }
+    .rev-cover-box {
+      position: relative;
+      z-index: 2;
+      width: 64%;
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: linear-gradient(155deg, #17171d 0%, #0d0d11 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .rev-cover-box::before {
+      content: '';
+      position: absolute;
+      inset: -30%;
+      background: radial-gradient(circle at 75% 22%, rgba(30, 215, 96, 0.28), transparent 52%),
+                  radial-gradient(circle at 22% 82%, rgba(255, 106, 213, 0.26), transparent 52%);
+    }
+    .rev-cover-kicker {
+      position: relative;
+      font: 700 8.5px/1 var(--font-mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.62);
+    }
+    .rev-cover-year {
+      position: relative;
+      font: 900 clamp(1.95rem, 3.2vw, 2.35rem)/0.92 var(--font-sans);
+      letter-spacing: -0.06em;
+      color: #f4f1ea;
+    }
+    .rev-cover-sig {
+      position: relative;
+      margin-top: 2px;
+      font: 600 13px/1 var(--font-serif);
+      font-style: italic;
+      color: #1ed760;
+    }
+    .rev-poster-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      color: #f39c8c;
+    }
+    .rev-p-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .rev-p-col h4 {
+      font: 700 8.5px/1 var(--font-sans);
+      color: rgba(243, 156, 140, 0.72);
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
+    }
+    .rev-p-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+      font: 800 10.5px/1.22 var(--font-sans);
+      letter-spacing: -0.02em;
+      color: #f6a99a;
+    }
+    .rev-p-list li {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rev-p-list b { opacity: 0.62; margin-right: 3px; font-weight: 800; }
+    .rev-p-stat small {
+      display: block;
+      font: 700 8.5px/1 var(--font-sans);
+      color: rgba(243, 156, 140, 0.72);
+      margin-bottom: 3px;
+    }
+    .rev-p-stat strong {
+      display: block;
+      font: 900 1.08rem/1.02 var(--font-sans);
+      letter-spacing: -0.04em;
+      color: #f6a99a;
+      font-variant-numeric: tabular-nums;
+    }
+    .rev-p-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+    .rev-p-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #f39c8c;
+      color: #141417;
+      font: 900 8.5px/1 var(--font-sans);
+      letter-spacing: -0.05em;
+    }
+    .rev-p-url {
+      font: 800 8.5px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      color: #f39c8c;
+      opacity: 0.88;
+    }
+
+    /* Mini Chapter Story Cards (2-row bento beside hero) */
+    .rev-mini {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: #141417;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 12px;
+      text-align: center;
+      gap: 4px;
+    }
+    .rev-mini::before {
+      content: '';
+      position: absolute;
+      width: 130%;
+      height: 62%;
+      top: -28%;
+      left: -15%;
+      background: radial-gradient(ellipse at 50% 45%, var(--rc1) 0%, var(--rc2) 45%, transparent 72%);
+      filter: blur(22px);
+      opacity: 0.62;
+      pointer-events: none;
+    }
+    .rev-mini::after {
+      content: '';
+      position: absolute;
+      width: 110%;
+      height: 46%;
+      bottom: -24%;
+      right: -18%;
+      background: radial-gradient(ellipse at 50% 60%, var(--rc2) 0%, transparent 70%);
+      filter: blur(20px);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .rev-mini-no {
+      position: absolute;
+      top: 9px;
+      left: 10px;
+      z-index: 2;
+      font: 700 9px/1 var(--font-mono);
+      letter-spacing: 0.06em;
+      color: rgba(244, 241, 234, 0.48);
+    }
+    .rev-mini-val {
+      position: relative;
+      z-index: 2;
+      font: 900 clamp(1.3rem, 2.2vw, 1.65rem)/1.02 var(--font-sans);
+      letter-spacing: -0.045em;
+      color: var(--rtint);
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    .rev-mini-sub {
+      position: relative;
+      z-index: 2;
+      font: 600 10.5px/1.2 var(--font-sans);
+      color: rgba(244, 241, 234, 0.72);
+      max-width: 18ch;
+    }
+
+    /* Bottom Pill CTA Row */
+    .rev-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rev-cta {
+      border: none;
+      border-radius: 999px;
+      padding: 15px 28px;
+      background: #f4f1ea;
+      color: #0a0a0a;
+      font: 800 14.5px/1 var(--font-sans);
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease;
+    }
+    .rev-cta-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(244, 241, 234, 0.88);
+      font: 700 13.5px/1 var(--font-sans);
+      letter-spacing: -0.015em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .rev-cta:hover { background: #ffffff; transform: scale(1.03); }
+      .rev-cta-ghost:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.32); transform: scale(1.03); }
+    }
+    .rev-cta:active, .rev-cta-ghost:active { transform: scale(0.95); }
+
+    @media (max-width: 720px) {
+      .slide-revive { padding: max(70px, env(safe-area-inset-top, 16px) + 52px) 0 max(20px, env(safe-area-inset-bottom, 16px)) !important; }
+      .rev-shell { padding: 0; gap: 14px; max-height: none; }
+      .rev-head { padding: 0 18px; }
+      .rev-title { font-size: 1.65rem; }
+      .rev-scroll-ctrls { display: none; }
+      .rev-rail {
+        height: min(58vh, 500px);
+        min-height: 410px;
+        grid-template-columns: min(76vw, 310px);
+        grid-auto-columns: 52vw;
+        gap: 12px;
+        padding: 4px 18px 6px;
+        margin: 0;
+        scroll-padding-left: 18px;
+      }
+      .rev-hero-card { width: 100%; }
+      .rev-frame { padding: 9px; border-radius: 17px; }
+      .rev-poster-art { flex: 0 0 46%; }
+      .rev-poster-body { padding: 11px 12px 9px; }
+      .rev-p-list { font-size: 10px; }
+      .rev-p-stat strong { font-size: 1rem; }
+      .rev-mini-val { font-size: 1.38rem; }
+      .rev-actions { padding: 0 18px; gap: 8px; }
+      .rev-cta { padding: 14px 24px; font-size: 14px; }
+      .rev-cta-ghost { padding: 13px 16px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -3237,7 +3663,8 @@
       { id: 'book',    bg: '#ffd400', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff4632', light: true,  wipe: 'bands'  },
       { id: 'receipt', bg: '#ece8df', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'circle' },
       { id: 'eco',     bg: '#0c1630', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ffd400', light: false, wipe: 'bands'  },
-      { id: 'finale',  bg: '#09090b', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' }
+      { id: 'finale',  bg: '#09090b', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' },
+      { id: 'revive',  bg: '#0f0f12', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' }
     ];
 
     let DATA = null;
@@ -4368,6 +4795,108 @@
             </div>
           </div>
         </section>
+
+        <!-- 15: Revive tu Replay (Spotify Wrapped Bento Hub) -->
+        <section class="slide slide-revive" data-idx="15">
+          <div class="rev-shell">
+            <div class="rev-head">
+              <h2 class="rev-title" id="rev-title">Revive tu Replay</h2>
+              <div class="rev-scroll-ctrls" aria-label="Desplazar capítulos">
+                <button type="button" class="rev-scroll-btn" id="rev-scroll-l" aria-label="Desplazar a la izquierda">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button type="button" class="rev-scroll-btn" id="rev-scroll-r" aria-label="Desplazar a la derecha">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="rev-rail" id="rev-rail">
+              <button type="button" class="rev-item rev-hero-card rev-jump" data-jump="1">
+                <div class="rev-frame">
+                  <div class="rev-poster">
+                    <div class="rev-poster-art">
+                      <div class="rev-cover-box">
+                        <span class="rev-cover-kicker">28E REPLAY</span>
+                        <span class="rev-cover-year">2026</span>
+                        <span class="rev-cover-sig">${esc(d.meta.signature || 'C & Y')}</span>
+                      </div>
+                    </div>
+                    <div class="rev-poster-body">
+                      <div class="rev-p-grid">
+                        <div class="rev-p-col">
+                          <h4>Top palabras</h4>
+                          <ol class="rev-p-list">
+                            ${d.words.slice(0, 5).map((w, i) => `<li><b>${i + 1}</b>${esc(w.word.charAt(0).toUpperCase() + w.word.slice(1))}</li>`).join('')}
+                          </ol>
+                        </div>
+                        <div class="rev-p-col">
+                          <h4>Top emojis</h4>
+                          <ol class="rev-p-list">
+                            ${d.emojis.top.slice(0, 5).map((e, i) => `<li><b>${i + 1}</b>${esc(e.emoji)} ${fmt(e.count)}</li>`).join('')}
+                          </ol>
+                        </div>
+                      </div>
+                      <div class="rev-p-grid">
+                        <div class="rev-p-stat">
+                          <small>Mensajes totales</small>
+                          <strong>${fmt(d.totals.messages)}</strong>
+                        </div>
+                        <div class="rev-p-stat">
+                          <small>Mes pico</small>
+                          <strong>${esc(d.sprint.peakFull)}</strong>
+                        </div>
+                      </div>
+                      <div class="rev-p-foot">
+                        <span class="rev-p-badge">28E</span>
+                        <span class="rev-p-url">YAIRE.SITE/REPLAY</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="rev-cap">Tu resumen</span>
+              </button>
+
+              ${[
+                { idx: 1,  no: '01', cap: 'Escala total',    val: fmt(d.totals.messages), sub: 'mensajes en 2026',      tint: '#a7f3be', c1: '#1ed760', c2: '#7b61ff' },
+                { idx: 2,  no: '02', cap: 'Top Sprint',      val: d.sprint.peakFull,      sub: fmt(d.sprint.peakValue) + ' msgs', tint: '#f4a393', c1: '#38bdf8', c2: '#ff5e3a' },
+                { idx: 3,  no: '03', cap: 'Cara a cara',     val: '3 — 3',                sub: 'Charles vs Yaire',      tint: '#f4f1ea', c1: '#1ed760', c2: '#ff6ad5' },
+                { idx: 4,  no: '04', cap: 'Hall of Fame',    val: 'Récords',              sub: '4 trofeos del año',     tint: '#ffe082', c1: '#ffd400', c2: '#ff6ad5' },
+                { idx: 5,  no: '05', cap: 'El día más loco', val: fmt(d.peakDay.messages),sub: d.peakDay.shortDate,     tint: '#ffb38a', c1: '#ff5e1a', c2: '#ffd400' },
+                { idx: 6,  no: '06', cap: 'Quiz',            val: '¿A qué hora?',         sub: 'Adivina el pico',       tint: '#a5c0ff', c1: '#2048ff', c2: '#ffd400' },
+                { idx: 7,  no: '07', cap: 'El Reloj',        val: d.clock.peakHourLabel,  sub: 'su hora favorita',      tint: '#c7b6ff', c1: '#8b5cf6', c2: '#ff6ad5' },
+                { idx: 8,  no: '08', cap: 'Palabras',        val: d.words[0].label,       sub: fmt(d.words[0].total) + ' veces', tint: '#ff9e8f', c1: '#ff4632', c2: '#ffd400' },
+                { idx: 9,  no: '09', cap: 'Aura visual',     val: d.emojis.top.slice(0, 3).map((x) => x.emoji).join(' '), sub: fmt(d.totals.uniqueEmojis) + ' emojis', tint: '#f4a9e6', c1: '#ff6ad5', c2: '#7b61ff' },
+                { idx: 10, no: '10', cap: 'Rituales',        val: '#100,000',             sub: 'hitos y saludos',       tint: '#9df0c6', c1: '#1ed760', c2: '#ffd400' },
+                { idx: 11, no: '11', cap: 'El Libro',        val: fmt(d.totals.bookPages),sub: 'páginas escritas',      tint: '#ffe27a', c1: '#ffd400', c2: '#ff5e1a' },
+                { idx: 12, no: '12', cap: 'El Recibo',       val: 'Ticket 2026',          sub: 'impreso al detalle',    tint: '#e8e4da', c1: '#1ed760', c2: '#38bdf8' },
+                { idx: 13, no: '13', cap: 'Ecosistema 28E',  val: fmt(d.ecosystem.commits), sub: 'commits · universo',  tint: '#9ad4ff', c1: '#38bdf8', c2: '#1ed760' },
+                { idx: 14, no: '14', cap: 'Cierre 2026',     val: 'Gracias',              sub: '310 días activos',      tint: '#c4b8ff', c1: '#7b61ff', c2: '#ff6ad5' }
+              ].map((card) => `
+              <button type="button" class="rev-item rev-card rev-jump" data-jump="${card.idx}">
+                <div class="rev-frame">
+                  <div class="rev-mini" style="--rtint:${card.tint};--rc1:${card.c1};--rc2:${card.c2};">
+                    <span class="rev-mini-no">${card.no}</span>
+                    <span class="rev-mini-val">${esc(card.val)}</span>
+                    <span class="rev-mini-sub">${esc(card.sub)}</span>
+                  </div>
+                </div>
+                <span class="rev-cap">${esc(card.cap)}</span>
+              </button>`).join('')}
+            </div>
+
+            <div class="rev-actions" id="rev-actions">
+              <button type="button" class="rev-cta" id="btn-rev-replay">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                Volver a reproducir
+              </button>
+              <button type="button" class="rev-cta-ghost" id="btn-rev-home">
+                Ir a 28E
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
       `;
 
       // Progress Rail
@@ -4413,6 +4942,43 @@
         goTo(0, false, true);
       });
       exitBtn.addEventListener('click', () => {
+        playSfx('sliderbajo', 0.4);
+        setTimeout(() => { window.location.href = 'index.html'; }, 120);
+      });
+
+      // Slide 15: Revive tu Replay bento hub events
+      const revRail = document.getElementById('rev-rail');
+      const revReplayBtn = document.getElementById('btn-rev-replay');
+      const revHomeBtn = document.getElementById('btn-rev-home');
+      const revScrollL = document.getElementById('rev-scroll-l');
+      const revScrollR = document.getElementById('rev-scroll-r');
+      document.querySelectorAll('.rev-jump').forEach((card) => {
+        if (fineHover) card.addEventListener('pointerenter', () => playSfx('toggle_on', 0.06, { minGap: 65, key: 'rev_hov' }));
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const target = Number(card.dataset.jump);
+          playSfx('tarjetas', 0.34, { minGap: 80 });
+          goTo(target);
+        });
+      });
+      if (revRail) {
+        revRail.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            revRail.scrollLeft += e.deltaY * 1.15;
+          }
+        }, { passive: false });
+      }
+      if (revScrollL && revRail) revScrollL.addEventListener('click', (e) => { e.stopPropagation(); playSfx('scroll', 0.16, { minGap: 70 }); revRail.scrollBy({ left: -340, behavior: 'smooth' }); });
+      if (revScrollR && revRail) revScrollR.addEventListener('click', (e) => { e.stopPropagation(); playSfx('scroll', 0.16, { minGap: 70 }); revRail.scrollBy({ left: 340, behavior: 'smooth' }); });
+      if (fineHover && revReplayBtn) revReplayBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'rev_cta' }));
+      if (fineHover && revHomeBtn) revHomeBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'rev_cta' }));
+      if (revReplayBtn) revReplayBtn.addEventListener('click', () => {
+        seenPreludes.clear();
+        playSfx('entry', 0.48);
+        goTo(0, false, true);
+      });
+      if (revHomeBtn) revHomeBtn.addEventListener('click', () => {
         playSfx('sliderbajo', 0.4);
         setTimeout(() => { window.location.href = 'index.html'; }, 120);
       });
@@ -5778,6 +6344,14 @@
         slideTL.add(() => { playSfx('celebration', 0.54, { minGap: 250 }); spawnBurst(tW * 0.34, tH * 0.38, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 36); }, 0.22);
         slideTL.add(() => { playSfx('revelacion', 0.28, { minGap: 200 }); spawnBurst(tW * 0.66, tH * 0.38, ['#ff6ad5', '#ffd400', '#1ed760', '#f4f1ea'], 36); }, 0.42);
         slideTL.add(() => queueBurst(4.4), 0.48);
+      } else if (id === 'revive') {
+        const revRailEl = document.getElementById('rev-rail');
+        if (revRailEl) revRailEl.scrollLeft = 0;
+        slideTL.fromTo('#rev-title', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0);
+        slideTL.fromTo(slide.querySelectorAll('.rev-hero-card'), { y: 24, scale: 0.95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.62, ease: 'power3.out', clearProps: 'transform' }, 0.06);
+        slideTL.fromTo(slide.querySelectorAll('.rev-card'), { y: 20, scale: 0.95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.48, stagger: 0.032, ease: 'power3.out', clearProps: 'transform' }, 0.12);
+        slideTL.fromTo('#rev-actions', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: 'power3.out' }, 0.28);
+        slideTL.add(() => playSfx('revelacion', 0.3, { minGap: 180 }), 0.08);
       }
     }
 
@@ -6524,7 +7098,7 @@
     let px = 0, py = 0, pOn = false, activePointerId = null;
     app.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch' || pOn) return;
-      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap')) return;
+      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap, .rev-rail')) return;
       pOn = true;
       activePointerId = e.pointerId;
       px = e.clientX;
@@ -6641,7 +7215,7 @@
     // ── Boot ──
     async function boot() {
       try {
-        const r = await fetch('./assets/data/replay-2026.json?v=20261225v4', { cache: 'no-store' });
+        const r = await fetch('./assets/data/replay-2026.json?v=20261225v5', { cache: 'no-store' });
         DATA = await r.json();
       } catch (e) { console.error(e); return; }
 
@@ -6662,7 +7236,8 @@
             if (id === 'versus') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ronda' }, { key: g.back, label: 'Salir' }];
             if (id === 'pulse') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Pulsar' }, { key: g.back, label: 'Salir' }];
             if (id === 'rituals') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ritual' }, { key: g.confirm, label: 'Celebrar' }, { key: g.back, label: 'Salir' }];
-            if (id === 'finale') return [{ key: g.confirm, label: 'Repetir' }, { key: g.back, label: 'Ir a 28E' }];
+            if (id === 'finale') return [{ key: g.confirm, label: 'Repetir' }, { key: g.dpadLR, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
+            if (id === 'revive') return [{ key: g.dpadLR, label: 'Explorar' }, { key: g.confirm, label: 'Repetir' }, { key: g.l1r1, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
             return [{ key: g.dpadLR, label: 'Capítulo' }, { key: g.alt1, label: 'Audio' }, { key: g.back, label: 'Salir' }];
           },
           onAction: (action, api) => {
@@ -6676,7 +7251,7 @@
               else if (id === 'cards') flipCard();
               else if (id === 'pulse') triggerPulseWave(true);
               else if (id === 'rituals') document.getElementById('rit-plaque')?.click();
-              else if (id === 'finale') { seenPreludes.clear(); goTo(0); }
+              else if (id === 'finale' || id === 'revive') { seenPreludes.clear(); goTo(0); }
               api.pulse(28, 0.24, 0.12);
             } else if (action === 'back') { window.location.href = 'index.html'; }
           },
@@ -6688,6 +7263,7 @@
             else if (id === 'versus') { selectVersusRound(vsIdx + dx, true); api.pulse(18, 0.14, 0.08); }
             else if (id === 'pulse') { selectPulseMode(plsIdx + dx, true); api.pulse(18, 0.14, 0.08); }
             else if (id === 'rituals') { selectRitual(ritIdx + dx, true); api.pulse(18, 0.14, 0.08); }
+            else if (id === 'revive') { document.getElementById('rev-rail')?.scrollBy({ left: dx * 260, behavior: 'smooth' }); api.pulse(16, 0.12, 0.06); }
             else { stepBy(dx); api.pulse(20, 0.16, 0.08); }
           },
           onScroll: (vy) => {
