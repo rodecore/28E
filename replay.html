@@ -2645,20 +2645,22 @@
       .sig-split { grid-template-columns: 1fr; gap: 8px; padding-top: 10px; }
       .sig-side + .sig-side { border-left: none; padding-left: 0; border-top: 1px solid rgba(10,10,10,0.18); padding-top: 8px; }
       .cv-slab { width: 82vw; height: 34vh; }
-      .eco-spread { grid-template-columns: 1fr; gap: 22px; }
-      .eco-left { gap: 10px; }
-      .eco-blocks { max-width: 100%; gap: 10px 12px; margin-top: 2px; }
-      .eco-tile { min-height: 76px; padding: 12px 12px 10px; }
+      .eco-spread { grid-template-columns: 1fr; gap: 14px; }
+      .eco-left { gap: 8px; }
+      .eco-left .hero-title { font-size: 1.7rem !important; line-height: 0.96 !important; }
+      .eco-blocks { max-width: 100%; gap: 8px 10px; margin-top: 2px; }
+      .eco-tile { min-height: 58px; padding: 9px 10px 8px; }
       .eco-tile.t1 { box-shadow: 4px 4px 0 #f4f1ea; }
-      .eco-tile.t2 { box-shadow: 4px 4px 0 #1ed760; transform: rotate(2deg) translateY(4px); }
+      .eco-tile.t2 { box-shadow: 4px 4px 0 #1ed760; transform: rotate(2deg) translateY(3px); }
       .eco-tile.t3 { box-shadow: 4px 4px 0 #ff6ad5; }
-      .eco-tile.t4 { box-shadow: 4px 4px 0 #ffd400; transform: rotate(-1.5deg) translateY(4px); }
-      .eco-tile strong { font-size: 2rem; }
-      .eco-tile span { font-size: 8.5px; margin-top: 5px; }
-      .eco-cat-head { padding-bottom: 8px; font-size: 9px; }
-      .eco-track { padding: 10px 2px 10px 0; gap: 10px; grid-template-columns: 4px 26px minmax(0, 1fr) auto; }
-      .eco-track-bar { height: 22px; width: 4px; }
-      .eco-track-name { font-size: 1.04rem; }
+      .eco-tile.t4 { box-shadow: 4px 4px 0 #ffd400; transform: rotate(-1.5deg) translateY(3px); }
+      .eco-tile strong { font-size: 1.56rem; }
+      .eco-tile span { font-size: 8px; margin-top: 3px; }
+      .eco-cat-head { padding-bottom: 6px; font-size: 8.5px; }
+      .eco-track { padding: 6.5px 2px 6.5px 0; gap: 8px; grid-template-columns: 3.5px 24px minmax(0, 1fr) auto; }
+      .eco-track-bar { height: 16px; width: 3.5px; }
+      .eco-track-idx { font-size: 10px; }
+      .eco-track-name { font-size: 0.92rem; }
       .eco-slash { width: 78vw; }
       .fin-slab { width: 84vw; height: 30vh; }
       .fin-wedge { width: 34vw; bottom: 16%; }
@@ -2677,33 +2679,41 @@
       .hof-hero { font-size: 3.1rem; }
       .hof-stats { margin-top: 12px; }
       .book-wedge { width: 78vw; height: 28vh; }
-      .book-grid { grid-template-columns: 1fr; gap: 38px; }
+      .book-grid { grid-template-columns: 1fr; gap: 18px; }
       .book-cover {
-        max-width: 184px;
-        margin: 0 auto 6px;
-        aspect-ratio: 4 / 3.45;
-        padding: 14px 14px 0;
+        max-width: 148px;
+        margin: 0 auto 2px;
+        aspect-ratio: 4 / 3.05;
+        padding: 10px 12px 0;
         box-shadow:
-          inset 10px 0 14px rgba(0, 0, 0, 0.52),
+          inset 8px 0 12px rgba(0, 0, 0, 0.52),
           3px 3px 0 #f4f1ea,
           5px 5px 0 #d8d1c2,
-          8px 8px 0 #f4f1ea,
-          10px 10px 0 #c9c1b0,
-          -10px 18px 30px rgba(0, 0, 0, 0.34);
+          7px 7px 0 #f4f1ea,
+          9px 9px 0 #c9c1b0,
+          -8px 14px 24px rgba(0, 0, 0, 0.32);
       }
-      .book-cover h3 { font-size: 1.38rem; }
-      .book-cover p { margin-top: 5px !important; font-size: 10px !important; line-height: 1.22; }
-      .book-obi { margin: 0 -14px; padding: 8px 14px; font-size: 8.5px; }
-      .tl-row { padding: 7px 4px; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 6px; }
+      .book-cover-top { font-size: 7.5px; }
+      .book-cover h3 { font-size: 1.18rem; }
+      .book-cover p { margin-top: 4px !important; font-size: 9px !important; line-height: 1.18; }
+      .book-obi { margin: 0 -12px; padding: 6px 12px; font-size: 8px; }
+      .tl-row { padding: 5.5px 4px; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 6px; }
+      .tl-main strong { font-size: 0.88rem; }
+      .tl-main em { font-size: 0.72rem; }
+      .tl-date { font-size: 9px; line-height: 1.2; }
       .edge-nav { display: none; }
       .nav-whisper { display: block; bottom: max(10px, env(safe-area-inset-bottom, 8px)); opacity: 0.45; }
       .tap-zone { display: none; }
-      .clk-spread { grid-template-columns: 1fr; gap: 14px; text-align: center; }
-      .clk-dial { width: min(272px, 76vw); height: min(272px, 76vw); }
-      .clk-panel { align-items: center; gap: 8px; }
-      .clk-note { font-size: 0.82rem; min-height: 0; max-width: 320px; }
-      .clk-phases { max-width: 330px; }
-      .clk-phase { padding: 11px 4px; grid-template-columns: 88px minmax(0, 1fr) 48px; gap: 10px; }
+      .clk-spread { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+      .clk-dial { width: min(210px, 56vw); height: min(210px, 56vw); }
+      .clk-hour-tag { font-size: 9px; margin-bottom: 4px; }
+      .clk-val { font-size: 1.85rem; }
+      .clk-sub { font-size: 8.5px; margin-top: 5px; }
+      .clk-panel { align-items: center; gap: 6px; }
+      .clk-panel .hero-title { font-size: 1.55rem !important; }
+      .clk-note { font-size: 0.76rem; line-height: 1.32; min-height: 0; max-width: 300px; }
+      .clk-phases { max-width: 316px; }
+      .clk-phase { padding: 7.5px 4px; grid-template-columns: 82px minmax(0, 1fr) 44px; gap: 8px; font-size: 10px; }
       .deck-viewport { width: min(290px, 82vw); height: min(390px, 52dvh); }
       .vs-half-ya {
         left: -20vw;
@@ -3371,7 +3381,7 @@
     <button type="button" class="edge-nav next" id="edge-next" aria-label="Siguiente capítulo">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
-    <div class="nav-whisper" id="nav-whisper">desliza · barra superior</div>
+    <div class="nav-whisper" id="nav-whisper">toca izq / der · desliza</div>
 
     <main id="deck" aria-live="polite"></main>
 
@@ -6658,8 +6668,10 @@
       if (fineHovPre) preNextBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'pre_hov' }));
       preNextBtn.addEventListener('click', (e) => { e.stopPropagation(); dismissPrelude(); });
     }
+    let lastTouchNavAt = 0;
     if (preludeLayer) {
       preludeLayer.addEventListener('click', (e) => {
+        if (performance.now() - lastTouchNavAt < 450) return;
         if (!preludeActive || e.target.closest('button, a')) return;
         dismissPrelude();
       });
@@ -6867,12 +6879,27 @@
       pOn = false;
       activePointerId = null;
       const dx = e.clientX - px, dy = e.clientY - py;
+      const w = window.innerWidth || 390;
       if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        lastTouchNavAt = performance.now();
         stepBy(dx < 0 ? 1 : -1);
-      } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && !preludeActive && current > 0) {
-        const w = window.innerWidth || 390;
-        if (e.clientX < w * 0.22) stepBy(-1);
-        else if (e.clientX > w * 0.78) stepBy(1);
+      } else if (Math.abs(dx) < 14 && Math.abs(dy) < 14) {
+        if (preludeActive) {
+          lastTouchNavAt = performance.now();
+          if (e.clientX < w * 0.36) stepBy(-1);
+          else stepBy(1);
+        } else if (current > 0) {
+          if (THEMES[current]?.id === 'revive') {
+            if (e.clientX < w * 0.38) {
+              lastTouchNavAt = performance.now();
+              stepBy(-1);
+            }
+          } else {
+            lastTouchNavAt = performance.now();
+            if (e.clientX < w * 0.42) stepBy(-1);
+            else stepBy(1);
+          }
+        }
       }
     }, { passive: true });
     app.addEventListener('pointercancel', (e) => {
