@@ -2045,223 +2045,217 @@
       box-shadow: 2px 2px 0 #1ed760;
     }
 
-    /* ── Slide 03: Cara a cara (Versus Arena) ── */
-    .vs-art {
+    /* ── Slide 03: Cara a cara (Full-Bleed Diagonal Split Versus Arena) ── */
+    .vs-split-bg {
       position: absolute;
       inset: 0;
+      background: #1ed760;
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
     }
-    .vs-wedge-ch, .vs-wedge-ya {
+    .vs-blade-mover {
       position: absolute;
-      width: 44vw;
-      height: 54vh;
-      opacity: 0.16;
+      inset: 0;
       will-change: transform;
     }
-    .vs-wedge-ch {
-      left: -14vw;
-      bottom: -18vh;
-      background: #1ed760;
-      transform: rotate(-14deg);
-    }
-    .vs-wedge-ya {
-      right: -14vw;
-      top: -18vh;
+    .vs-half-ya {
+      position: absolute;
+      left: 50%;
+      top: -24vh;
+      bottom: -24vh;
+      width: 130vw;
       background: #ff6ad5;
-      transform: rotate(-14deg);
+      border-left: 8px solid #0a0a0a;
+      box-shadow: -10px 0 0 rgba(10, 10, 10, 0.14);
+      transform: skewX(-10deg);
+      transform-origin: center left;
     }
     .vs-stage {
       width: 100%;
-      max-width: 820px;
+      max-width: 1020px;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 4px;
+      gap: 14px;
       position: relative;
       z-index: 2;
+    }
+    .vs-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: #f4f1ea;
+      color: #0a0a0a;
+      padding: 6px 15px 6px 11px;
+      border: 2px solid #0a0a0a;
+      box-shadow: 4px 4px 0 #0a0a0a;
+      border-radius: 4px;
+    }
+    .vs-head .chap-no {
+      background: #0a0a0a;
+      color: #ffd400;
     }
     .vs-arena {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      gap: 18px;
+      gap: clamp(18px, 4vw, 48px);
       width: 100%;
+      flex: 1;
+      min-height: 0;
     }
     .vs-fighter {
       display: flex;
       flex-direction: column;
-      padding: 16px 20px;
-      background: rgba(10, 10, 10, 0.28);
-      border: 2px solid rgba(244, 241, 234, 0.22);
-      border-radius: 6px;
       position: relative;
-      transition: border-color 220ms ease, background-color 220ms ease, transform 240ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
+      color: #0a0a0a;
+      transition: opacity 280ms ease, transform 320ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .vs-fighter.ch { align-items: flex-start; text-align: left; }
     .vs-fighter.ya { align-items: flex-end; text-align: right; }
-    .vs-fighter.ch.is-win {
-      border-color: #1ed760;
-      background: rgba(30, 215, 96, 0.16);
-      box-shadow: 5px 5px 0 #0a0a0a;
-    }
-    .vs-fighter.ya.is-win {
-      border-color: #ff6ad5;
-      background: rgba(255, 106, 213, 0.18);
-      box-shadow: -5px 5px 0 #0a0a0a;
-    }
-    .vs-tag {
+    .vs-fighter.is-lose { opacity: 0.52; transform: scale(0.92); }
+    .vs-fighter.is-win { opacity: 1; transform: scale(1.03); }
+    .vs-crown {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font: 700 11px/1 var(--font-mono);
+      gap: 5px;
+      padding: 5px 10px;
+      background: #0a0a0a;
+      color: #ffd400;
+      font: 800 10px/1 var(--font-mono);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      opacity: 0.88;
+      border-radius: 3px;
+      box-shadow: 3px 3px 0 rgba(244, 241, 234, 0.55);
+      margin-bottom: 10px;
+      opacity: 0;
+      transform: translateY(6px) scale(0.92);
+      transition: opacity 220ms ease, transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
     }
-    .vs-tag i {
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      display: inline-block;
+    .vs-fighter.is-win .vs-crown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
-    .vs-val {
-      font: 900 clamp(1.7rem, 4.4vw, 3.05rem)/0.98 var(--font-sans);
-      letter-spacing: -0.045em;
-      font-variant-numeric: tabular-nums;
-      margin-top: 8px;
-      color: #f4f1ea;
-    }
-    .vs-val.is-text {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(1.25rem, 2.8vw, 1.9rem);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .vs-sub {
-      font: 600 11px/1.2 var(--font-mono);
+    .vs-name {
+      font: 900 clamp(1.1rem, 2.3vw, 1.65rem)/1 var(--font-sans);
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      opacity: 0.72;
-      margin-top: 7px;
+      color: #0a0a0a;
+    }
+    .vs-val {
+      font: 900 clamp(3rem, 7.6vw, 5.8rem)/0.98 var(--font-sans);
+      letter-spacing: -0.055em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+      color: #0a0a0a;
+    }
+    .vs-sub {
+      font: 700 11.5px/1.2 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(10, 10, 10, 0.78);
+      margin-top: 10px;
     }
     .vs-badge {
       display: grid;
       place-items: center;
-      width: 56px;
-      height: 56px;
+      width: 84px;
+      height: 84px;
       background: #ffd400;
       color: #0a0a0a;
-      border: 2.5px solid #0a0a0a;
-      box-shadow: 5px 5px 0 #0a0a0a;
-      font: 900 1.2rem/1 var(--font-sans);
-      letter-spacing: -0.04em;
-      transform: rotate(-6deg);
+      border: 3.5px solid #0a0a0a;
+      box-shadow: 7px 7px 0 #0a0a0a;
+      font: 900 1.95rem/1 var(--font-sans);
+      letter-spacing: -0.05em;
+      transform: rotate(-8deg);
       flex-shrink: 0;
+      will-change: transform;
     }
-    .vs-tug-wrap {
+    .vs-dock {
+      width: 100%;
+      max-width: 840px;
+      background: #0a0a0a;
+      color: #f4f1ea;
+      border: 2.5px solid #0a0a0a;
+      box-shadow: 7px 7px 0 rgba(10, 10, 10, 0.28);
+      border-radius: 6px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      width: 100%;
+      gap: 10px;
     }
-    .vs-tug-meta {
+    .vs-dock-head {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
       gap: 12px;
       font: 700 11px/1 var(--font-mono);
       letter-spacing: 0.1em;
       text-transform: uppercase;
+      padding: 0 2px;
     }
+    .vs-round-title { color: rgba(244, 241, 234, 0.72); }
     .vs-verdict {
       color: #ffd400;
       font-variant-numeric: tabular-nums;
+      font-weight: 800;
     }
-    .vs-tug {
-      position: relative;
-      width: 100%;
-      height: 18px;
-      background: #0a0a0a;
-      border: 2px solid #0a0a0a;
-      box-shadow: 5px 5px 0 #0a0a0a;
-      overflow: hidden;
-      border-radius: 3px;
+    .vs-score-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      color: #f4f1ea;
     }
-    .vs-bar-ch, .vs-bar-ya {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 100%;
-      will-change: transform;
-    }
-    .vs-bar-ch { left: 0; background: #1ed760; transform-origin: left center; transform: scaleX(0.474); }
-    .vs-bar-ya { right: 0; background: #ff6ad5; transform-origin: right center; transform: scaleX(0.526); }
-    .vs-tug-mid {
-      position: absolute;
-      top: -2px;
-      bottom: -2px;
-      left: 50%;
-      width: 2px;
-      background: rgba(10, 10, 10, 0.72);
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
+    .vs-score-chip .sc-ch { color: #1ed760; }
+    .vs-score-chip .sc-ya { color: #ff6ad5; }
     .vs-rounds {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
       width: 100%;
     }
     .vs-rnd {
       position: relative;
-      border: 1.5px solid rgba(244, 241, 234, 0.22);
-      background: rgba(10, 10, 10, 0.22);
-      color: #f4f1ea;
+      border: 1.5px solid rgba(244, 241, 234, 0.18);
+      background: rgba(244, 241, 234, 0.06);
+      color: rgba(244, 241, 234, 0.84);
       border-radius: 4px;
-      padding: 11px 12px 11px 14px;
+      padding: 9px 8px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
       cursor: pointer;
       text-align: left;
-      overflow: hidden;
-      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .vs-rnd::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: #ffd400;
-      transform: scaleY(0);
-      transform-origin: center;
-      transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .vs-rnd.is-on {
-      background: #f4f1ea;
+      background: var(--rw, #ffd400);
       color: #0a0a0a;
-      border-color: #0a0a0a;
-      box-shadow: 4px 4px 0 #0a0a0a;
+      border-color: var(--rw, #ffd400);
+      transform: translateY(-2px);
     }
-    .vs-rnd.is-on::before { transform: scaleY(1); }
-    .vs-rnd:active { transform: scale(0.97); }
-    .vs-rnd b {
-      font: 800 12.5px/1.15 var(--font-sans);
-      letter-spacing: -0.015em;
-    }
+    .vs-rnd:active { transform: scale(0.96); }
     .vs-rnd small {
-      font: 700 10px/1 var(--font-mono);
+      font: 700 9px/1 var(--font-mono);
       opacity: 0.56;
       letter-spacing: 0.08em;
-      flex-shrink: 0;
     }
-    .vs-rnd.is-on small { opacity: 0.72; }
+    .vs-rnd.is-on small { opacity: 0.78; }
+    .vs-rnd b {
+      font: 800 11.5px/1.1 var(--font-sans);
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
 
     /* ── Slide 05: El día más loco (Pulse Observatory) ── */
     .pls-art {
@@ -2607,7 +2601,7 @@
     .rit-note strong { color: #ffd400; font-weight: 800; }
 
     @media (hover: hover) and (pointer: fine) {
-      .vs-rnd:not(.is-on):hover { background: rgba(244, 241, 234, 0.12); border-color: rgba(244, 241, 234, 0.5); }
+      .vs-rnd:not(.is-on):hover { background: rgba(244, 241, 234, 0.16); border-color: rgba(244, 241, 234, 0.45); color: #f4f1ea; }
       .pls-tab:not(.is-on):hover { background: rgba(10, 10, 10, 0.14); }
       .pls-btn:hover { transform: translate(-2px, -2px) scale(1.03); box-shadow: 10px 10px 0 #ffd400; }
       .rit-plaque:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 #1ed760; }
@@ -2734,19 +2728,36 @@
       .clk-phase { padding: 11px 4px; grid-template-columns: 88px minmax(0, 1fr) 48px; gap: 10px; }
       .deck-viewport { width: min(290px, 82vw); height: min(390px, 53vh); }
       .tap-zone { width: 11vw; }
-      .vs-stage { gap: 12px; }
-      .vs-arena { gap: 8px; }
-      .vs-fighter { padding: 11px 10px; }
-      .vs-tag { font-size: 9.5px; letter-spacing: 0.1em; }
-      .vs-val { font-size: 1.48rem; margin-top: 5px; }
-      .vs-val.is-text { font-size: 1.02rem; }
-      .vs-sub { font-size: 9px; margin-top: 4px; }
-      .vs-badge { width: 40px; height: 40px; font-size: 0.92rem; box-shadow: 3px 3px 0 #0a0a0a; }
-      .vs-tug { height: 14px; box-shadow: 3px 3px 0 #0a0a0a; }
-      .vs-tug-meta { font-size: 9.5px; }
-      .vs-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-      .vs-rnd { padding: 9px 9px 9px 11px; }
-      .vs-rnd b { font-size: 11px; }
+      .vs-half-ya {
+        left: -20vw;
+        right: -20vw;
+        top: 46%;
+        bottom: auto;
+        width: auto;
+        height: 120vh;
+        border-left: 0;
+        border-top: 6px solid #0a0a0a;
+        box-shadow: 0 -8px 0 rgba(10, 10, 10, 0.14);
+        transform: skewY(-5deg);
+        transform-origin: top center;
+      }
+      .vs-stage { gap: 10px; padding: 0; justify-content: space-between; }
+      .vs-arena {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        justify-items: center;
+      }
+      .vs-fighter.ch, .vs-fighter.ya { align-items: center; text-align: center; }
+      .vs-crown { padding: 4px 8px; font-size: 9px; margin-bottom: 5px; }
+      .vs-name { font-size: 0.98rem; }
+      .vs-val { font-size: 2.7rem; margin-top: 3px; line-height: 1; }
+      .vs-sub { font-size: 9.5px; margin-top: 8px; }
+      .vs-badge { width: 58px; height: 58px; font-size: 1.4rem; border-width: 3px; box-shadow: 4px 4px 0 #0a0a0a; margin: 2px 0; }
+      .vs-dock { padding: 9px 10px; gap: 8px; box-shadow: 5px 5px 0 rgba(10, 10, 10, 0.28); }
+      .vs-dock-head { font-size: 9.5px; gap: 6px; white-space: nowrap; }
+      .vs-rounds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .vs-rnd { padding: 7px 7px; gap: 2px; }
+      .vs-rnd b { font-size: 10.5px; }
       .pls-tabs { gap: 6px; }
       .pls-tab { padding: 7px 10px; font-size: 10px; }
       .pls-spread { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
@@ -2868,7 +2879,7 @@
       { id: 'intro',   bg: '#0a0a0a', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' },
       { id: 'scale',   bg: '#1ed760', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ffd400', light: true,  wipe: 'bands'  },
       { id: 'sprint',  bg: '#0c0c10', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' },
-      { id: 'versus',  bg: '#6b21ff', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'bands'  },
+      { id: 'versus',  bg: '#1ed760', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff6ad5', light: true,  wipe: 'bands'  },
       { id: 'cards',   bg: '#f4f1ea', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff6ad5', light: true,  wipe: 'circle' },
       { id: 'pulse',   bg: '#ff5e1a', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ffd400', light: true,  wipe: 'bands'  },
       { id: 'quiz',    bg: '#2048ff', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'circle' },
@@ -3272,43 +3283,41 @@
           </div>
         </section>
 
-        <!-- 03: Cara a cara — Charles vs Yaire -->
+        <!-- 03: Cara a cara — Full-Bleed Diagonal Split Versus Arena -->
         <section class="slide" data-idx="3">
-          <div class="vs-art" aria-hidden="true">
-            <div class="vs-wedge-ch" id="vs-wedge-ch"></div>
-            <div class="vs-wedge-ya" id="vs-wedge-ya"></div>
+          <div class="vs-split-bg" aria-hidden="true">
+            <div class="vs-blade-mover" id="vs-blade-mover">
+              <div class="vs-half-ya"></div>
+            </div>
           </div>
-          <div class="scene" style="gap:16px;max-width:860px;">
-            <div class="eyebrow anim-el"><span class="chap-no">03</span><span class="chap-name">Cara a cara</span></div>
-            <h2 class="hero-title" style="font-size:clamp(1.85rem,5.2vw,3.15rem);">
-              <span class="k-mask"><span class="k-line">Charles vs <em>Yaire.</em></span></span>
-            </h2>
-            <div class="vs-stage anim-el">
+          <div class="scene" style="max-width:1040px;height:100%;max-height:660px;">
+            <div class="vs-stage" id="vs-stage">
+              <div class="vs-head">
+                <div class="eyebrow anim-el"><span class="chap-no">03</span><span class="chap-name">Cara a cara</span></div>
+              </div>
               <div class="vs-arena">
                 <div class="vs-fighter ch" id="vs-ch">
-                  <span class="vs-tag"><i style="background:#1ed760;"></i>Charles</span>
+                  <span class="vs-crown" id="vs-crown-ch">★ GANADOR</span>
+                  <span class="vs-name">Charles</span>
                   <div class="vs-val" id="vs-val-ch">${fmt(pC.count)}</div>
-                  <div class="vs-sub" id="vs-sub-ch">${pC.pct}% del total</div>
+                  <div class="vs-sub" id="vs-sub-ch">${pC.pct}% del duelo</div>
                 </div>
                 <div class="vs-badge" id="vs-badge" aria-hidden="true">VS</div>
                 <div class="vs-fighter ya is-win" id="vs-ya">
-                  <span class="vs-tag">Yaire<i style="background:#ff6ad5;"></i></span>
+                  <span class="vs-crown" id="vs-crown-ya">★ GANADORA</span>
+                  <span class="vs-name">Yaire</span>
                   <div class="vs-val" id="vs-val-ya">${fmt(pY.count)}</div>
-                  <div class="vs-sub" id="vs-sub-ya">${pY.pct}% del total</div>
+                  <div class="vs-sub" id="vs-sub-ya">${pY.pct}% del duelo</div>
                 </div>
               </div>
-              <div class="vs-tug-wrap">
-                <div class="vs-tug-meta">
-                  <span id="vs-round-title">VOLUMEN TOTAL</span>
+              <div class="vs-dock anim-el">
+                <div class="vs-dock-head">
+                  <span class="vs-round-title" id="vs-round-title">ROUND 01 · VOLUMEN TOTAL</span>
                   <span class="vs-verdict" id="vs-verdict">YAIRE +${fmt(pY.count - pC.count)}</span>
+                  <span class="vs-score-chip"><b class="sc-ch">3</b>–<b class="sc-ya">3</b></span>
                 </div>
-                <div class="vs-tug">
-                  <div class="vs-bar-ch" id="vs-bar-ch"></div>
-                  <div class="vs-bar-ya" id="vs-bar-ya"></div>
-                  <div class="vs-tug-mid"></div>
-                </div>
+                <div class="vs-rounds" id="vs-rounds" role="tablist" aria-label="Rondas del duelo"></div>
               </div>
-              <div class="vs-rounds" id="vs-rounds" role="tablist" aria-label="Rondas del duelo"></div>
             </div>
           </div>
         </section>
@@ -3933,65 +3942,75 @@
       initRituals(d);
     }
 
-    // ── Slide 03: Cara a cara (Interactive Versus Scoreboard) ──
+    // ── Slide 03: Cara a cara (Full-Bleed Diagonal Split Versus Arena — 3 vs 3) ──
     let vsRounds = [];
     let vsIdx = 0;
 
     function initVersus(d) {
       const pC = d.participants.charles, pY = d.participants.yaire;
+      const findW = (needle) => (d.words || []).find((w) => w.label.toUpperCase() === needle) || { charles: 0, yaire: 0, total: 1 };
+      const wTeAmo = findW('TE AMO');
+      const wMiAmor = findW('MI AMOR');
+      const wUsted = findW('USTED');
       const totStart = pC.starters + pY.starters;
-      const totWords = pC.avgWords + pY.avgWords;
       const totLong = pC.longMsgs + pY.longMsgs;
+
       vsRounds = [
         {
-          id: 'vol', short: 'Volumen', title: 'VOLUMEN TOTAL',
+          id: 'vol', short: 'Volumen', title: 'ROUND 01 · VOLUMEN TOTAL',
           chVal: fmt(pC.count), yaVal: fmt(pY.count),
-          chSub: `${pC.pct}% del total`, yaSub: `${pY.pct}% del total`,
-          ratioCh: pC.pct / 100, win: pY.count >= pC.count ? 'ya' : 'ch',
+          chSub: `${pC.pct}% del duelo`, yaSub: `${pY.pct}% del duelo`,
+          ratioCh: pC.pct / 100, win: 'ya',
           verdict: `YAIRE +${fmt(pY.count - pC.count)}`
         },
         {
-          id: 'start', short: 'Rompe hielo', title: 'INICIOS DE CONVERSACIÓN',
+          id: 'teamo', short: '“Te amo”', title: 'ROUND 02 · “TE AMO”',
+          chVal: fmt(wTeAmo.charles), yaVal: fmt(wTeAmo.yaire),
+          chSub: `${((wTeAmo.charles / Math.max(1, wTeAmo.total)) * 100).toFixed(1)}% del duelo`,
+          yaSub: `${((wTeAmo.yaire / Math.max(1, wTeAmo.total)) * 100).toFixed(1)}% del duelo`,
+          ratioCh: wTeAmo.charles / Math.max(1, wTeAmo.total), win: 'ch',
+          verdict: `CHARLES ×${(wTeAmo.charles / Math.max(1, wTeAmo.yaire)).toFixed(1)}`
+        },
+        {
+          id: 'start', short: 'Rompe hielo', title: 'ROUND 03 · ROMPE HIELO',
           chVal: fmt(pC.starters), yaVal: fmt(pY.starters),
-          chSub: `${((pC.starters / totStart) * 100).toFixed(1)}% de inicios`, yaSub: `${((pY.starters / totStart) * 100).toFixed(1)}% de inicios`,
-          ratioCh: pC.starters / totStart, win: pY.starters >= pC.starters ? 'ya' : 'ch',
-          verdict: `YAIRE +${fmt(pY.starters - pC.starters)} INICIOS`
+          chSub: `${((pC.starters / totStart) * 100).toFixed(1)}% del duelo`,
+          yaSub: `${((pY.starters / totStart) * 100).toFixed(1)}% del duelo`,
+          ratioCh: pC.starters / totStart, win: 'ya',
+          verdict: `YAIRE +${fmt(pY.starters - pC.starters)}`
         },
         {
-          id: 'words', short: 'Palabras / msg', title: 'PALABRAS POR MENSAJE',
-          chVal: String(pC.avgWords), yaVal: String(pY.avgWords),
-          chSub: 'conciso al grano', yaSub: 'más detalle',
-          ratioCh: pC.avgWords / totWords, win: pY.avgWords >= pC.avgWords ? 'ya' : 'ch',
-          verdict: `YAIRE +${(pY.avgWords - pC.avgWords).toFixed(1)} PALABRAS`
+          id: 'miamor', short: '“Mi amor”', title: 'ROUND 04 · “MI AMOR”',
+          chVal: fmt(wMiAmor.charles), yaVal: fmt(wMiAmor.yaire),
+          chSub: `${((wMiAmor.charles / Math.max(1, wMiAmor.total)) * 100).toFixed(1)}% del duelo`,
+          yaSub: `${((wMiAmor.yaire / Math.max(1, wMiAmor.total)) * 100).toFixed(1)}% del duelo`,
+          ratioCh: wMiAmor.charles / Math.max(1, wMiAmor.total), win: 'ch',
+          verdict: `CHARLES +${fmt(wMiAmor.charles - wMiAmor.yaire)}`
         },
         {
-          id: 'long', short: 'Testamentos', title: 'MENSAJES LARGOS (+30 PALABRAS)',
+          id: 'long', short: 'Testamentos', title: 'ROUND 05 · TESTAMENTOS',
           chVal: fmt(pC.longMsgs), yaVal: fmt(pY.longMsgs),
-          chSub: `${((pC.longMsgs / totLong) * 100).toFixed(1)}% del total`, yaSub: `${((pY.longMsgs / totLong) * 100).toFixed(1)}% del total`,
-          ratioCh: pC.longMsgs / totLong, win: pY.longMsgs >= pC.longMsgs ? 'ya' : 'ch',
+          chSub: `${((pC.longMsgs / totLong) * 100).toFixed(1)}% del duelo`,
+          yaSub: `${((pY.longMsgs / totLong) * 100).toFixed(1)}% del duelo`,
+          ratioCh: pC.longMsgs / totLong, win: 'ya',
           verdict: `YAIRE ×${(pY.longMsgs / Math.max(1, pC.longMsgs)).toFixed(1)}`
         },
         {
-          id: 'word', short: 'Palabra firma', title: 'SELLO PERSONAL EN EL CHAT',
-          chVal: pC.signatureWord, yaVal: pY.signatureWord, isText: true,
-          chSub: 'firma de Charles', yaSub: 'firma de Yaire',
-          ratioCh: 0.5, win: 'both',
-          verdict: 'EMPATE DE FIRMA'
-        },
-        {
-          id: 'emoji', short: 'Top emoji', title: 'EMOJI INSIGNIA DEL AÑO',
-          chVal: pC.topEmoji, yaVal: pY.topEmoji,
-          chSub: pC.signatureEmojis.join(' '), yaSub: pY.signatureEmojis.join(' '),
-          ratioCh: 0.5, win: 'both',
-          verdict: 'SELLO PROPIO'
+          id: 'usted', short: '“Usted”', title: 'ROUND 06 · “USTED”',
+          chVal: fmt(wUsted.charles), yaVal: fmt(wUsted.yaire),
+          chSub: `${((wUsted.charles / Math.max(1, wUsted.total)) * 100).toFixed(1)}% del duelo`,
+          yaSub: `${((wUsted.yaire / Math.max(1, wUsted.total)) * 100).toFixed(1)}% del duelo`,
+          ratioCh: wUsted.charles / Math.max(1, wUsted.total), win: 'ch',
+          verdict: `CHARLES +${fmt(wUsted.charles - wUsted.yaire)}`
         }
       ];
+
       const railEl = document.getElementById('vs-rounds');
       if (!railEl) return;
       railEl.innerHTML = vsRounds.map((r, i) => `
-        <button type="button" class="vs-rnd ${i === 0 ? 'is-on' : ''}" data-vi="${i}" role="tab">
-          <b>${esc(r.short)}</b>
+        <button type="button" class="vs-rnd ${i === 0 ? 'is-on' : ''}" data-vi="${i}" style="--rw:${r.win === 'ch' ? '#1ed760' : '#ff6ad5'};" role="tab">
           <small>0${i + 1}</small>
+          <b>${esc(r.short)}</b>
         </button>
       `).join('');
       railEl.querySelectorAll('.vs-rnd').forEach((btn) => {
@@ -3999,6 +4018,9 @@
           e.stopPropagation();
           selectVersusRound(Number(btn.dataset.vi), true);
         });
+      });
+      window.addEventListener('resize', () => {
+        if (THEMES[current]?.id === 'versus') selectVersusRound(vsIdx, false);
       });
       selectVersusRound(0, false);
     }
@@ -4008,41 +4030,80 @@
       vsIdx = ((i % vsRounds.length) + vsRounds.length) % vsRounds.length;
       const r = vsRounds[vsIdx];
       document.querySelectorAll('#vs-rounds .vs-rnd').forEach((b, k) => b.classList.toggle('is-on', k === vsIdx));
+
       const vCh = document.getElementById('vs-val-ch');
       const vYa = document.getElementById('vs-val-ya');
       const sCh = document.getElementById('vs-sub-ch');
       const sYa = document.getElementById('vs-sub-ya');
       const fCh = document.getElementById('vs-ch');
       const fYa = document.getElementById('vs-ya');
-      const bCh = document.getElementById('vs-bar-ch');
-      const bYa = document.getElementById('vs-bar-ya');
       const ttl = document.getElementById('vs-round-title');
       const vrd = document.getElementById('vs-verdict');
       const badge = document.getElementById('vs-badge');
+      const blade = document.getElementById('vs-blade-mover');
+      const stage = document.getElementById('vs-stage');
 
-      if (vCh) { vCh.textContent = r.chVal; vCh.classList.toggle('is-text', !!r.isText); }
-      if (vYa) { vYa.textContent = r.yaVal; vYa.classList.toggle('is-text', !!r.isText); }
+      if (vCh) vCh.textContent = r.chVal;
+      if (vYa) vYa.textContent = r.yaVal;
       if (sCh) sCh.textContent = r.chSub;
       if (sYa) sYa.textContent = r.yaSub;
       if (ttl) ttl.textContent = r.title;
-      if (vrd) vrd.textContent = r.verdict;
-      if (fCh) fCh.classList.toggle('is-win', r.win === 'ch' || r.win === 'both');
-      if (fYa) fYa.classList.toggle('is-win', r.win === 'ya' || r.win === 'both');
+      if (vrd) {
+        vrd.textContent = r.verdict;
+        vrd.style.color = r.win === 'ch' ? '#1ed760' : '#ff6ad5';
+      }
+      if (fCh) {
+        fCh.classList.toggle('is-win', r.win === 'ch');
+        fCh.classList.toggle('is-lose', r.win !== 'ch');
+      }
+      if (fYa) {
+        fYa.classList.toggle('is-win', r.win === 'ya');
+        fYa.classList.toggle('is-lose', r.win !== 'ya');
+      }
 
-      const rCh = Math.max(0.08, Math.min(0.92, r.ratioCh));
-      const rYa = 1 - rCh;
-      if (reduced) {
-        if (bCh) gsap.set(bCh, { scaleX: rCh });
-        if (bYa) gsap.set(bYa, { scaleX: rYa });
-      } else {
-        if (bCh) gsap.to(bCh, { scaleX: rCh, duration: 0.56, ease: 'power3.out', overwrite: true });
-        if (bYa) gsap.to(bYa, { scaleX: rYa, duration: 0.56, ease: 'power3.out', overwrite: true });
-        if (withSfx) {
-          gsap.fromTo([vCh, vYa], { y: 10, opacity: 0.4, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, stagger: 0.04, ease: 'power3.out', overwrite: true });
-          if (badge) gsap.fromTo(badge, { scale: 0.88, rotate: -14 }, { scale: 1, rotate: -6, duration: 0.36, ease: 'back.out(1.9)', overwrite: true });
+      const isMob = window.innerWidth <= 640;
+      // Map true ratio into a dramatic yet always-legible territory shift
+      const delta = (r.ratioCh - 0.5) * 2; // -1 .. +1
+      const shiftX = Math.max(-13, Math.min(13, delta * 18)); // % of viewport width on desktop
+      const shiftY = Math.max(-7, Math.min(7, delta * 11));   // % of viewport height on mobile
+      const dir = r.win === 'ch' ? 1 : -1;
+
+      if (blade) {
+        if (reduced) {
+          gsap.set(blade, isMob ? { xPercent: 0, yPercent: shiftY } : { xPercent: shiftX, yPercent: 0 });
+        } else {
+          gsap.to(blade, {
+            xPercent: isMob ? 0 : shiftX,
+            yPercent: isMob ? shiftY : 0,
+            duration: 0.62,
+            ease: 'power3.out',
+            overwrite: true
+          });
         }
       }
-      if (withSfx) playSfx('tarjetas', 0.34, { minGap: 60, rate: 0.94 + vsIdx * 0.05, key: 'vs_rnd' });
+
+      if (badge) {
+        const bx = isMob ? 0 : (shiftX / 100) * window.innerWidth * 0.85;
+        const by = isMob ? (shiftY / 100) * window.innerHeight * 0.55 : 0;
+        if (reduced) {
+          gsap.set(badge, { x: bx, y: by, rotate: -8, scale: 1, opacity: 1 });
+        } else if (withSfx) {
+          gsap.fromTo(badge,
+            { scale: 1.24, rotate: dir > 0 ? -18 : 6, opacity: 1 },
+            { x: bx, y: by, scale: 1, rotate: -8, opacity: 1, duration: 0.46, ease: 'back.out(2)', overwrite: true }
+          );
+        } else {
+          gsap.to(badge, { x: bx, y: by, rotate: -8, scale: 1, opacity: 1, duration: 0.56, ease: 'power3.out', overwrite: true });
+        }
+      }
+
+      if (withSfx && !reduced) {
+        gsap.fromTo([vCh, vYa], { y: 12, opacity: 0.35, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.32, stagger: 0.04, ease: 'power3.out', overwrite: true });
+        if (stage) gsap.fromTo(stage, { x: dir * 6 }, { x: 0, duration: 0.32, ease: 'power3.out', overwrite: true });
+      }
+      if (withSfx) {
+        playSfx('tarjetas', 0.36, { minGap: 60, rate: r.win === 'ch' ? 1.06 : 0.92, key: 'vs_rnd' });
+      }
     }
 
     // ── Slide 05: El día más loco (Kinetic Pulse Observatory) ──
@@ -4823,7 +4884,8 @@
         gsap.set('#sp-area-ch, #sp-area-ya, #sp-peak-guide, #sp-peak-pin, #sp-dots-ch circle, #sp-dots-ya circle', { opacity: 0 });
       }
       if (id === 'versus') {
-        gsap.set('#vs-bar-ch, #vs-bar-ya', { scaleX: 0 });
+        const isMob = window.innerWidth <= 640;
+        gsap.set('#vs-blade-mover', isMob ? { xPercent: 0, yPercent: 45 } : { xPercent: 52, yPercent: 0 });
       }
       if (id === 'receipt') {
         gsap.set('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' });
@@ -4915,20 +4977,26 @@
       } else if (id === 'sprint') {
         slideTL.add(() => playSprintSVG(), 0.12);
       } else if (id === 'versus') {
-        slideTL.add(() => selectVersusRound(0, false), 0);
-        slideTL.fromTo('#vs-wedge-ch', { xPercent: -35, opacity: 0 }, { xPercent: 0, opacity: 0.16, duration: 0.78, ease: 'power3.out' }, 0);
-        slideTL.fromTo('#vs-wedge-ya', { xPercent: 35, opacity: 0 }, { xPercent: 0, opacity: 0.16, duration: 0.78, ease: 'power3.out' }, 0);
-        slideTL.fromTo('#vs-ch', { x: -34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform' }, 0.08);
-        slideTL.fromTo('#vs-ya', { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform' }, 0.08);
-        slideTL.fromTo('#vs-badge', { scale: 0.84, rotate: -22, opacity: 0 }, { scale: 1, rotate: -6, opacity: 1, duration: 0.58, ease: 'back.out(1.85)' }, 0.14);
-        slideTL.add(() => playSfx('launch', 0.34, { minGap: 180 }), 0.14);
+        const isMob = window.innerWidth <= 640;
         const r0 = vsRounds[0] || { ratioCh: 0.474 };
-        slideTL.fromTo('#vs-bar-ch', { scaleX: 0 }, { scaleX: r0.ratioCh, duration: 0.82, ease: 'power3.out' }, 0.2);
-        slideTL.fromTo('#vs-bar-ya', { scaleX: 0 }, { scaleX: 1 - r0.ratioCh, duration: 0.82, ease: 'power3.out' }, 0.2);
-        slideTL.add(() => playSfx('scroll', 0.22, { minGap: 140 }), 0.2);
-        slideTL.fromTo(slide.querySelectorAll('#vs-rounds .vs-rnd'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.045, ease: 'power3.out', clearProps: 'transform' }, 0.24);
+        const d0 = (r0.ratioCh - 0.5) * 2;
+        const sx0 = Math.max(-13, Math.min(13, d0 * 18));
+        const sy0 = Math.max(-7, Math.min(7, d0 * 11));
+        const bx0 = isMob ? 0 : (sx0 / 100) * window.innerWidth * 0.85;
+        const by0 = isMob ? (sy0 / 100) * window.innerHeight * 0.55 : 0;
+        slideTL.add(() => selectVersusRound(0, false), 0);
+        slideTL.fromTo('#vs-blade-mover',
+          isMob ? { yPercent: 45, xPercent: 0 } : { xPercent: 52, yPercent: 0 },
+          { xPercent: isMob ? 0 : sx0, yPercent: isMob ? sy0 : 0, duration: 0.72, ease: 'power4.out' },
+          0.02
+        );
+        slideTL.fromTo('#vs-ch', isMob ? { y: -36, opacity: 0 } : { x: -64, opacity: 0 }, { x: 0, y: 0, opacity: 0.52, duration: 0.58, ease: 'power4.out', clearProps: 'transform,opacity' }, 0.08);
+        slideTL.fromTo('#vs-ya', isMob ? { y: 36, opacity: 0 } : { x: 64, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.58, ease: 'power4.out', clearProps: 'transform,opacity' }, 0.08);
+        slideTL.fromTo('#vs-badge', { x: bx0, y: by0, scale: 1.55, rotate: -26, opacity: 0 }, { x: bx0, y: by0, scale: 1, rotate: -8, opacity: 1, duration: 0.56, ease: 'back.out(1.8)' }, 0.14);
+        slideTL.add(() => playSfx('launch', 0.42, { minGap: 180 }), 0.14);
+        slideTL.fromTo(slide.querySelectorAll('#vs-rounds .vs-rnd'), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, stagger: 0.04, ease: 'power3.out', clearProps: 'transform' }, 0.24);
         slide.querySelectorAll('#vs-rounds .vs-rnd').forEach((_, i) => {
-          slideTL.add(() => playSfx('toggle_on', 0.08, { minGap: 40, rate: 0.92 + i * 0.06, key: 'vs_i' + i }), 0.26 + i * 0.045);
+          slideTL.add(() => playSfx('toggle_on', 0.08, { minGap: 40, rate: 0.92 + i * 0.06, key: 'vs_i' + i }), 0.26 + i * 0.04);
         });
       } else if (id === 'cards') {
         slideTL.fromTo(slide.querySelectorAll('#hof-rail .hof-tab'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, stagger: 0.06, ease: 'power3.out' }, 0.08);
