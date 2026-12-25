@@ -7,7 +7,7 @@
     "timezoneLabel": "Hora de Venezuela",
     "audioSrc": "./sounds/ost/replay-theme-2026.mp3",
     "audioTitle": "2026 Spotify Wrapped Theme — Coloroo",
-    "audioLoopStart": 30.0,
+    "audioLoopStart": 0,
     "soundtrackActs": [
       {
         "id": "act1",
@@ -15,7 +15,7 @@
         "src": "./sounds/ost/replay-theme-2026.mp3",
         "slides": ["intro", "scale", "sprint", "versus"],
         "startAt": 0,
-        "loopStart": 30.0
+        "loopStart": 0
       },
       {
         "id": "act2",
@@ -43,11 +43,11 @@
       },
       {
         "id": "act5",
-        "title": "Replay Theme 2026 — Finale Drop",
+        "title": "Replay Theme 2026 — Finale",
         "src": "./sounds/ost/replay-theme-2026.mp3",
         "slides": ["eco", "finale"],
-        "startAt": 30.0,
-        "loopStart": 30.0
+        "startAt": 0,
+        "loopStart": 0
       },
       {
         "id": "act6",
