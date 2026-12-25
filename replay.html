@@ -2045,7 +2045,573 @@
       box-shadow: 2px 2px 0 #1ed760;
     }
 
+    /* ── Slide 03: Cara a cara (Versus Arena) ── */
+    .vs-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .vs-wedge-ch, .vs-wedge-ya {
+      position: absolute;
+      width: 44vw;
+      height: 54vh;
+      opacity: 0.16;
+      will-change: transform;
+    }
+    .vs-wedge-ch {
+      left: -14vw;
+      bottom: -18vh;
+      background: #1ed760;
+      transform: rotate(-14deg);
+    }
+    .vs-wedge-ya {
+      right: -14vw;
+      top: -18vh;
+      background: #ff6ad5;
+      transform: rotate(-14deg);
+    }
+    .vs-stage {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .vs-arena {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+    }
+    .vs-fighter {
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px;
+      background: rgba(10, 10, 10, 0.28);
+      border: 2px solid rgba(244, 241, 234, 0.22);
+      border-radius: 6px;
+      position: relative;
+      transition: border-color 220ms ease, background-color 220ms ease, transform 240ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .vs-fighter.ch { align-items: flex-start; text-align: left; }
+    .vs-fighter.ya { align-items: flex-end; text-align: right; }
+    .vs-fighter.ch.is-win {
+      border-color: #1ed760;
+      background: rgba(30, 215, 96, 0.16);
+      box-shadow: 5px 5px 0 #0a0a0a;
+    }
+    .vs-fighter.ya.is-win {
+      border-color: #ff6ad5;
+      background: rgba(255, 106, 213, 0.18);
+      box-shadow: -5px 5px 0 #0a0a0a;
+    }
+    .vs-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 700 11px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+    .vs-tag i {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .vs-val {
+      font: 900 clamp(1.7rem, 4.4vw, 3.05rem)/0.98 var(--font-sans);
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 8px;
+      color: #f4f1ea;
+    }
+    .vs-val.is-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.25rem, 2.8vw, 1.9rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .vs-sub {
+      font: 600 11px/1.2 var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-top: 7px;
+    }
+    .vs-badge {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      background: #ffd400;
+      color: #0a0a0a;
+      border: 2.5px solid #0a0a0a;
+      box-shadow: 5px 5px 0 #0a0a0a;
+      font: 900 1.2rem/1 var(--font-sans);
+      letter-spacing: -0.04em;
+      transform: rotate(-6deg);
+      flex-shrink: 0;
+    }
+    .vs-tug-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+    .vs-tug-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font: 700 11px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .vs-verdict {
+      color: #ffd400;
+      font-variant-numeric: tabular-nums;
+    }
+    .vs-tug {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      background: #0a0a0a;
+      border: 2px solid #0a0a0a;
+      box-shadow: 5px 5px 0 #0a0a0a;
+      overflow: hidden;
+      border-radius: 3px;
+    }
+    .vs-bar-ch, .vs-bar-ya {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      will-change: transform;
+    }
+    .vs-bar-ch { left: 0; background: #1ed760; transform-origin: left center; transform: scaleX(0.474); }
+    .vs-bar-ya { right: 0; background: #ff6ad5; transform-origin: right center; transform: scaleX(0.526); }
+    .vs-tug-mid {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: 50%;
+      width: 2px;
+      background: rgba(10, 10, 10, 0.72);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .vs-rounds {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+    .vs-rnd {
+      position: relative;
+      border: 1.5px solid rgba(244, 241, 234, 0.22);
+      background: rgba(10, 10, 10, 0.22);
+      color: #f4f1ea;
+      border-radius: 4px;
+      padding: 11px 12px 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .vs-rnd::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #ffd400;
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .vs-rnd.is-on {
+      background: #f4f1ea;
+      color: #0a0a0a;
+      border-color: #0a0a0a;
+      box-shadow: 4px 4px 0 #0a0a0a;
+    }
+    .vs-rnd.is-on::before { transform: scaleY(1); }
+    .vs-rnd:active { transform: scale(0.97); }
+    .vs-rnd b {
+      font: 800 12.5px/1.15 var(--font-sans);
+      letter-spacing: -0.015em;
+    }
+    .vs-rnd small {
+      font: 700 10px/1 var(--font-mono);
+      opacity: 0.56;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+    .vs-rnd.is-on small { opacity: 0.72; }
+
+    /* ── Slide 05: El día más loco (Pulse Observatory) ── */
+    .pls-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .pls-ghost {
+      position: absolute;
+      right: -2vw;
+      bottom: -8vh;
+      font: 900 clamp(8rem, 26vw, 22rem)/0.82 var(--font-sans);
+      letter-spacing: -0.07em;
+      color: #0a0a0a;
+      opacity: 0.075;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+    .pls-tabs {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .pls-tab {
+      border: 2px solid #0a0a0a;
+      background: rgba(244, 241, 234, 0.2);
+      color: #0a0a0a;
+      border-radius: 4px;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 7px;
+      font: 800 11.5px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .pls-tab.is-on {
+      background: #0a0a0a;
+      color: #ffd400;
+      box-shadow: 4px 4px 0 #f4f1ea;
+      transform: translate(-1px, -1px);
+    }
+    .pls-tab:active { transform: scale(0.96); }
+    .pls-spread {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 56px);
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+      z-index: 2;
+    }
+    .pls-reactor {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pls-ring, .pls-shock {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2px solid #0a0a0a;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .pls-shock {
+      border-width: 3px;
+      border-color: #ffd400;
+    }
+    .pls-btn {
+      position: relative;
+      width: 186px;
+      height: 186px;
+      border-radius: 50%;
+      border: 3px solid #0a0a0a;
+      background: #0a0a0a;
+      color: #f4f1ea;
+      box-shadow: 8px 8px 0 #ffd400;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px;
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .pls-btn:active {
+      transform: scale(0.95);
+      box-shadow: 3px 3px 0 #ffd400;
+    }
+    .pls-wave-svg {
+      width: 132px;
+      height: 44px;
+      overflow: visible;
+    }
+    .pls-tempo {
+      font: 900 1.45rem/1 var(--font-sans);
+      letter-spacing: -0.04em;
+      color: #ffd400;
+      font-variant-numeric: tabular-nums;
+    }
+    .pls-tap-lbl {
+      font: 700 9.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.62);
+    }
+    .pls-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 10px;
+      min-width: 0;
+    }
+    .pls-hero {
+      font: 900 clamp(3.4rem, 9.5vw, 6.2rem)/0.96 var(--font-sans);
+      letter-spacing: -0.06em;
+      font-variant-numeric: tabular-nums;
+      color: #0a0a0a;
+    }
+    .pls-headline {
+      font: 500 clamp(1.35rem, 3vw, 2.05rem)/1.08 var(--font-serif);
+      font-style: italic;
+      color: #0a0a0a;
+    }
+    .pls-desc {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: rgba(10, 10, 10, 0.8);
+      max-width: 440px;
+    }
+    .pls-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+      margin-top: 6px;
+      border-top: 2px solid #0a0a0a;
+      border-bottom: 2px solid #0a0a0a;
+    }
+    .pls-stat {
+      padding: 10px 10px 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pls-stat + .pls-stat {
+      border-left: 1.5px solid rgba(10, 10, 10, 0.35);
+      padding-left: 12px;
+    }
+    .pls-stat small {
+      font: 700 9.5px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.68;
+    }
+    .pls-stat strong {
+      font: 900 clamp(0.96rem, 2vw, 1.24rem)/1.1 var(--font-sans);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Slide 10: Rituales & #100,000 ── */
+    .rit-art {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .rit-glow {
+      position: absolute;
+      width: 58vmax;
+      height: 58vmax;
+      border-radius: 50%;
+      top: -22vmax;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(255, 212, 0, 0.16) 0%, rgba(30, 215, 96, 0.08) 42%, transparent 72%);
+    }
+    .rit-wrap {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .rit-plaque {
+      position: relative;
+      width: 100%;
+      border: 2px solid #ffd400;
+      background: linear-gradient(135deg, rgba(255, 212, 0, 0.11) 0%, rgba(11, 22, 18, 0.92) 55%, rgba(30, 215, 96, 0.12) 100%);
+      box-shadow: 7px 7px 0 #1ed760;
+      border-radius: 6px;
+      padding: 18px 24px;
+      color: #f4f1ea;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rit-plaque:active {
+      transform: translate(3px, 3px) scale(0.985);
+      box-shadow: 2px 2px 0 #1ed760;
+    }
+    .rit-sheen {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(108deg, transparent 20%, rgba(255, 212, 0, 0.24) 50%, transparent 80%);
+      transform: translateX(-140%);
+      pointer-events: none;
+    }
+    .rit-plaque-l {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .rit-kicker {
+      font: 700 10.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffd400;
+    }
+    .rit-title {
+      font: 900 clamp(1.55rem, 3.8vw, 2.45rem)/1.02 var(--font-sans);
+      letter-spacing: -0.04em;
+    }
+    .rit-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: #ffd400;
+    }
+    .rit-plaque-r {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 4px;
+      flex-shrink: 0;
+      font: 700 11px/1.25 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .rit-plaque-r span { opacity: 0.72; }
+    .rit-plaque-r b { color: #1ed760; font-size: 13px; }
+    .rit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+    .rit-tile {
+      position: relative;
+      border: 1.5px solid rgba(244, 241, 234, 0.16);
+      background: rgba(244, 241, 234, 0.035);
+      color: #f4f1ea;
+      border-radius: 5px;
+      padding: 14px 14px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      text-align: left;
+      overflow: hidden;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rit-tile::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--rc, #ffd400);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rit-tile.is-on {
+      border-color: var(--rc, #ffd400);
+      background: rgba(244, 241, 234, 0.09);
+    }
+    .rit-tile.is-on::before { transform: scaleX(1); }
+    .rit-tile:active { transform: scale(0.97); }
+    .rit-tile-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.15rem;
+    }
+    .rit-tile-idx {
+      font: 700 9.5px/1 var(--font-mono);
+      opacity: 0.45;
+      letter-spacing: 0.08em;
+    }
+    .rit-tile strong {
+      font: 900 clamp(1.55rem, 3.4vw, 2.15rem)/0.95 var(--font-sans);
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      color: var(--rc, #ffd400);
+    }
+    .rit-tile span.rit-lbl {
+      font: 700 10px/1.15 var(--font-mono);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .rit-note {
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: rgba(244, 241, 234, 0.86);
+      border-top: 1px solid rgba(244, 241, 234, 0.16);
+      padding-top: 11px;
+      text-align: center;
+      min-height: 34px;
+    }
+    .rit-note strong { color: #ffd400; font-weight: 800; }
+
     @media (hover: hover) and (pointer: fine) {
+      .vs-rnd:not(.is-on):hover { background: rgba(244, 241, 234, 0.12); border-color: rgba(244, 241, 234, 0.5); }
+      .pls-tab:not(.is-on):hover { background: rgba(10, 10, 10, 0.14); }
+      .pls-btn:hover { transform: translate(-2px, -2px) scale(1.03); box-shadow: 10px 10px 0 #ffd400; }
+      .rit-plaque:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 #1ed760; }
+      .rit-tile:not(.is-on):hover { background: rgba(244, 241, 234, 0.07); border-color: rgba(244, 241, 234, 0.36); }
       .cta-btn:hover { opacity: 0.9; }
       .sp-leg-btn:hover { opacity: 1; }
       .gate-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1ed760; }
@@ -2168,6 +2734,46 @@
       .clk-phase { padding: 11px 4px; grid-template-columns: 88px minmax(0, 1fr) 48px; gap: 10px; }
       .deck-viewport { width: min(290px, 82vw); height: min(390px, 53vh); }
       .tap-zone { width: 11vw; }
+      .vs-stage { gap: 12px; }
+      .vs-arena { gap: 8px; }
+      .vs-fighter { padding: 11px 10px; }
+      .vs-tag { font-size: 9.5px; letter-spacing: 0.1em; }
+      .vs-val { font-size: 1.48rem; margin-top: 5px; }
+      .vs-val.is-text { font-size: 1.02rem; }
+      .vs-sub { font-size: 9px; margin-top: 4px; }
+      .vs-badge { width: 40px; height: 40px; font-size: 0.92rem; box-shadow: 3px 3px 0 #0a0a0a; }
+      .vs-tug { height: 14px; box-shadow: 3px 3px 0 #0a0a0a; }
+      .vs-tug-meta { font-size: 9.5px; }
+      .vs-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .vs-rnd { padding: 9px 9px 9px 11px; }
+      .vs-rnd b { font-size: 11px; }
+      .pls-tabs { gap: 6px; }
+      .pls-tab { padding: 7px 10px; font-size: 10px; }
+      .pls-spread { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
+      .pls-reactor { width: 164px; height: 164px; }
+      .pls-btn { width: 126px; height: 126px; box-shadow: 5px 5px 0 #ffd400; padding: 10px; gap: 3px; }
+      .pls-wave-svg { width: 92px; height: 30px; }
+      .pls-tempo { font-size: 1.08rem; }
+      .pls-tap-lbl { font-size: 8px; }
+      .pls-info { align-items: center; text-align: center; gap: 8px; width: 100%; }
+      .pls-hero { font-size: 3.1rem; }
+      .pls-headline { font-size: 1.24rem; }
+      .pls-desc { font-size: 0.8rem; }
+      .pls-stat { padding: 8px 6px; text-align: center; }
+      .pls-stat + .pls-stat { padding-left: 6px; }
+      .pls-stat small { font-size: 8.5px; }
+      .pls-stat strong { font-size: 0.88rem; }
+      .rit-wrap { gap: 11px; }
+      .rit-plaque { padding: 13px 14px; box-shadow: 5px 5px 0 #1ed760; gap: 10px; }
+      .rit-kicker { font-size: 9px; }
+      .rit-title { font-size: 1.32rem; }
+      .rit-plaque-r { font-size: 9.5px; }
+      .rit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .rit-tile { padding: 10px 11px 9px; gap: 4px; }
+      .rit-tile-top { font-size: 1rem; }
+      .rit-tile strong { font-size: 1.42rem; }
+      .rit-tile span.rit-lbl { font-size: 9px; }
+      .rit-note { font-size: 0.78rem; padding-top: 8px; min-height: 28px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2262,15 +2868,18 @@
       { id: 'intro',   bg: '#0a0a0a', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' },
       { id: 'scale',   bg: '#1ed760', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ffd400', light: true,  wipe: 'bands'  },
       { id: 'sprint',  bg: '#0c0c10', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' },
-      { id: 'cards',   bg: '#f4f1ea', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff6ad5', light: true,  wipe: 'bands'  },
+      { id: 'versus',  bg: '#6b21ff', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'bands'  },
+      { id: 'cards',   bg: '#f4f1ea', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff6ad5', light: true,  wipe: 'circle' },
+      { id: 'pulse',   bg: '#ff5e1a', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ffd400', light: true,  wipe: 'bands'  },
       { id: 'quiz',    bg: '#2048ff', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'circle' },
       { id: 'clock',   bg: '#0e081d', ink: '#f4f1ea', accent: '#ff6ad5', accent2: '#1ed760', light: false, wipe: 'bands'  },
       { id: 'words',   bg: '#ff4632', ink: '#0a0a0a', accent: '#f4f1ea', accent2: '#0a0a0a', light: true,  wipe: 'circle' },
       { id: 'emojis',  bg: '#ff6ad5', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ffd400', light: true,  wipe: 'bands'  },
-      { id: 'book',    bg: '#ffd400', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff4632', light: true,  wipe: 'circle' },
-      { id: 'receipt', bg: '#ece8df', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'bands'  },
-      { id: 'eco',     bg: '#0c1630', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ffd400', light: false, wipe: 'circle' },
-      { id: 'finale',  bg: '#09090b', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'bands'  }
+      { id: 'rituals', bg: '#0b1612', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'circle' },
+      { id: 'book',    bg: '#ffd400', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff4632', light: true,  wipe: 'bands'  },
+      { id: 'receipt', bg: '#ece8df', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'circle' },
+      { id: 'eco',     bg: '#0c1630', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ffd400', light: false, wipe: 'bands'  },
+      { id: 'finale',  bg: '#09090b', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' }
     ];
 
     let DATA = null;
@@ -2342,9 +2951,10 @@
     }
 
     function updateMusicFocusForSlide(idx) {
-      if (idx === 4 && !quizSolved) setMusicFocus(1100, 0.25, 0.55);
-      else if (idx === 9) setMusicFocus(1100, 0.25, 0.55);
-      else if (idx === 5) setMusicFocus(4200, 0.36, 0.55);
+      const id = THEMES[idx]?.id;
+      if (id === 'quiz' && !quizSolved) setMusicFocus(1100, 0.25, 0.55);
+      else if (id === 'receipt') setMusicFocus(1100, 0.25, 0.55);
+      else if (id === 'clock' || id === 'rituals') setMusicFocus(4200, 0.36, 0.55);
       else setMusicFocus(20000, 0.44, 0.55);
     }
 
@@ -2662,10 +3272,51 @@
           </div>
         </section>
 
-        <!-- 03: Top 5 Hall of Fame Brutalist Showcase -->
+        <!-- 03: Cara a cara — Charles vs Yaire -->
         <section class="slide" data-idx="3">
+          <div class="vs-art" aria-hidden="true">
+            <div class="vs-wedge-ch" id="vs-wedge-ch"></div>
+            <div class="vs-wedge-ya" id="vs-wedge-ya"></div>
+          </div>
+          <div class="scene" style="gap:16px;max-width:860px;">
+            <div class="eyebrow anim-el"><span class="chap-no">03</span><span class="chap-name">Cara a cara</span></div>
+            <h2 class="hero-title" style="font-size:clamp(1.85rem,5.2vw,3.15rem);">
+              <span class="k-mask"><span class="k-line">Charles vs <em>Yaire.</em></span></span>
+            </h2>
+            <div class="vs-stage anim-el">
+              <div class="vs-arena">
+                <div class="vs-fighter ch" id="vs-ch">
+                  <span class="vs-tag"><i style="background:#1ed760;"></i>Charles</span>
+                  <div class="vs-val" id="vs-val-ch">${fmt(pC.count)}</div>
+                  <div class="vs-sub" id="vs-sub-ch">${pC.pct}% del total</div>
+                </div>
+                <div class="vs-badge" id="vs-badge" aria-hidden="true">VS</div>
+                <div class="vs-fighter ya is-win" id="vs-ya">
+                  <span class="vs-tag">Yaire<i style="background:#ff6ad5;"></i></span>
+                  <div class="vs-val" id="vs-val-ya">${fmt(pY.count)}</div>
+                  <div class="vs-sub" id="vs-sub-ya">${pY.pct}% del total</div>
+                </div>
+              </div>
+              <div class="vs-tug-wrap">
+                <div class="vs-tug-meta">
+                  <span id="vs-round-title">VOLUMEN TOTAL</span>
+                  <span class="vs-verdict" id="vs-verdict">YAIRE +${fmt(pY.count - pC.count)}</span>
+                </div>
+                <div class="vs-tug">
+                  <div class="vs-bar-ch" id="vs-bar-ch"></div>
+                  <div class="vs-bar-ya" id="vs-bar-ya"></div>
+                  <div class="vs-tug-mid"></div>
+                </div>
+              </div>
+              <div class="vs-rounds" id="vs-rounds" role="tablist" aria-label="Rondas del duelo"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04: Top 5 Hall of Fame Brutalist Showcase -->
+        <section class="slide" data-idx="4">
           <div class="scene" style="gap:18px;max-width:860px;">
-            <div class="eyebrow anim-el"><span class="chap-no">03</span><span class="chap-name">Hall of Fame</span></div>
+            <div class="eyebrow anim-el"><span class="chap-no">04</span><span class="chap-name">Hall of Fame</span></div>
             <div class="hof-wrap anim-el">
               <div class="hof-rail" id="hof-rail" role="tablist" aria-label="Top 5 récords"></div>
               <div class="hof-feature" id="hof-feature"></div>
@@ -2673,11 +3324,51 @@
           </div>
         </section>
 
-        <!-- 04: Interactive Quiz -->
-        <section class="slide" data-idx="4">
+        <!-- 05: El día más loco — Kinetic Pulse Observatory -->
+        <section class="slide" data-idx="5">
+          <div class="pls-art" aria-hidden="true">
+            <div class="pls-ghost" id="pls-ghost">${fmt(d.peakDay.messages)}</div>
+          </div>
+          <div class="scene" style="gap:16px;max-width:900px;">
+            <div class="eyebrow anim-el"><span class="chap-no">05</span><span class="chap-name">El día más loco</span></div>
+            <div class="pls-tabs anim-el" id="pls-tabs" role="tablist" aria-label="Récords de intensidad">
+              <button type="button" class="pls-tab is-on" data-pi="0" role="tab">01 · Día pico</button>
+              <button type="button" class="pls-tab" data-pi="1" role="tab">02 · Maratón</button>
+              <button type="button" class="pls-tab" data-pi="2" role="tab">03 · Racha</button>
+            </div>
+            <div class="pls-spread anim-el">
+              <div class="pls-reactor" id="pls-reactor">
+                <div class="pls-ring" id="pls-ring-1"></div>
+                <div class="pls-ring" id="pls-ring-2"></div>
+                <div class="pls-ring" id="pls-ring-3"></div>
+                <div class="pls-shock" id="pls-shock"></div>
+                <button type="button" class="pls-btn" id="pls-btn" aria-label="Enviar pulso">
+                  <svg class="pls-wave-svg" viewBox="0 0 140 44" aria-hidden="true">
+                    <path id="pls-wave" d="M 2 22 L 32 22 L 42 8 L 54 38 L 66 4 L 78 36 L 88 18 L 98 22 L 138 22" fill="none" stroke="#1ed760" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="pls-tempo" id="pls-tempo">${d.peakDay.secondsPerMsg}s</span>
+                  <span class="pls-tap-lbl" id="pls-tap-lbl">PULSAR RITMO</span>
+                </button>
+              </div>
+              <div class="pls-info" id="pls-info">
+                <div class="pls-hero" id="pls-hero">0</div>
+                <div class="pls-headline" id="pls-headline">Un mensaje cada ${d.peakDay.secondsPerMsg} segundos.</div>
+                <p class="pls-desc" id="pls-desc">${esc(d.peakDay.date)} — un día entero sin soltar el teléfono.</p>
+                <div class="pls-stats" id="pls-stats">
+                  <div class="pls-stat"><small>Ritmo</small><strong>1 / ${d.peakDay.secondsPerMsg}s</strong></div>
+                  <div class="pls-stat"><small>Fecha</small><strong>${esc(d.peakDay.shortDate)}</strong></div>
+                  <div class="pls-stat"><small>Marca</small><strong>${fmt(d.peakDay.messages)} msgs</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06: Interactive Quiz -->
+        <section class="slide" data-idx="6">
           ${marqueeHTML('HORA PICO 2026', 'bottom')}
           <div class="scene">
-            <div class="eyebrow anim-el"><span class="chap-no">04</span><span class="chap-name">Adivina</span></div>
+            <div class="eyebrow anim-el"><span class="chap-no">06</span><span class="chap-name">Adivina</span></div>
             <h2 class="hero-title" style="font-size:clamp(2rem,6vw,3.6rem);">
               <span class="k-mask"><span class="k-line">¿Cuál fue su <em>hora pico</em></span></span>
               <span class="k-mask"><span class="k-line">de todo 2026?</span></span>
@@ -2694,8 +3385,8 @@
           </div>
         </section>
 
-        <!-- 05: Interactive 24h Midnight Observatory Dial -->
-        <section class="slide" data-idx="5">
+        <!-- 07: Interactive 24h Midnight Observatory Dial -->
+        <section class="slide" data-idx="7">
           <div class="scene" style="max-width:980px;">
             <div class="clk-spread">
               <div class="clk-dial anim-el" id="clk-dial" role="application" aria-label="Reloj interactivo de 24 horas">
@@ -2707,7 +3398,7 @@
                 </div>
               </div>
               <div class="clk-panel">
-                <div class="eyebrow anim-el"><span class="chap-no">05</span><span class="chap-name">Club nocturno</span></div>
+                <div class="eyebrow anim-el"><span class="chap-no">07</span><span class="chap-name">Club nocturno</span></div>
                 <h2 class="hero-title" style="font-size:clamp(2rem,4.8vw,3.35rem);line-height:0.96;">
                   <span class="k-mask"><span class="k-line">Club de las <em>${esc(cl.peakHourLabel)}.</em></span></span>
                 </h2>
@@ -2741,10 +3432,10 @@
           </div>
         </section>
 
-        <!-- 06: Typographic Dictionary Ledger -->
-        <section class="slide" data-idx="6">
+        <!-- 08: Typographic Dictionary Ledger -->
+        <section class="slide" data-idx="8">
           <div class="scene" style="gap:14px;">
-            <div class="eyebrow anim-el"><span class="chap-no">06</span><span class="chap-name">Diccionario propio</span></div>
+            <div class="eyebrow anim-el"><span class="chap-no">08</span><span class="chap-name">Diccionario propio</span></div>
             <h2 class="hero-title" style="font-size:clamp(1.85rem,5.2vw,3.1rem);">
               <span class="k-mask"><span class="k-line">Palabras que <em>se quedaron.</em></span></span>
             </h2>
@@ -2770,15 +3461,15 @@
           </div>
         </section>
 
-        <!-- 07: Emoji Audio Aura & Kinetic Ranked Podium -->
-        <section class="slide" data-idx="7">
+        <!-- 09: Emoji Audio Aura & Kinetic Ranked Podium -->
+        <section class="slide" data-idx="9">
           <div class="em-bg-mesh" aria-hidden="true">
             <div class="em-blob" style="width:48vmax;height:48vmax;background:#ffd400;top:-14%;left:-10%;"></div>
             <div class="em-blob" style="width:44vmax;height:44vmax;background:#ff4632;bottom:-18%;right:-12%;"></div>
             <div class="em-blob" style="width:36vmax;height:36vmax;background:#a855f7;bottom:10%;left:26%;"></div>
           </div>
           <div class="scene" style="gap:18px;max-width:820px;">
-            <div class="eyebrow anim-el"><span class="chap-no">07</span><span class="chap-name">Aura visual</span></div>
+            <div class="eyebrow anim-el"><span class="chap-no">09</span><span class="chap-name">Aura visual</span></div>
             <div class="em-layout anim-el">
               <div class="em-hero-col">
                 <div class="em-hero-glyph" id="em-hero-glyph">${d.emojis.top[0].emoji}</div>
@@ -2803,11 +3494,36 @@
           </div>
         </section>
 
-        <!-- 08: Collector Hardcover Book & Chapter Ledger -->
-        <section class="slide" data-idx="8">
+        <!-- 10: Rituales del año & #100,000 Monument -->
+        <section class="slide" data-idx="10">
+          <div class="rit-art" aria-hidden="true">
+            <div class="rit-glow" id="rit-glow"></div>
+          </div>
+          <div class="scene" style="gap:14px;max-width:860px;">
+            <div class="eyebrow anim-el"><span class="chap-no">10</span><span class="chap-name">Rituales · #100,000</span></div>
+            <div class="rit-wrap anim-el">
+              <button type="button" class="rit-plaque" id="rit-plaque" aria-label="Celebrar mensaje 100,000">
+                <span class="rit-sheen" id="rit-sheen" aria-hidden="true"></span>
+                <span class="rit-plaque-l">
+                  <span class="rit-kicker">★ HITO OFICIAL · MENSAJE #100,000</span>
+                  <span class="rit-title">Lo escribió <em>${esc(t.hundredKSender)}.</em></span>
+                </span>
+                <span class="rit-plaque-r">
+                  <span>${esc(t.hundredKDate.split(' · ')[0])}</span>
+                  <b>${esc(t.hundredKDate.split(' · ')[1] || '')}</b>
+                </span>
+              </button>
+              <div class="rit-grid" id="rit-grid" role="tablist" aria-label="Rituales del año"></div>
+              <div class="rit-note" id="rit-note"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11: Collector Hardcover Book & Chapter Ledger -->
+        <section class="slide" data-idx="11">
           <div class="book-wedge" aria-hidden="true"></div>
           <div class="scene" style="gap:18px;max-width:840px;">
-            <div class="eyebrow anim-el"><span class="chap-no">08</span><span class="chap-name">Tu 2026 como libro</span></div>
+            <div class="eyebrow anim-el"><span class="chap-no">11</span><span class="chap-name">Tu 2026 como libro</span></div>
             <div class="book-grid">
               <div class="book-cover anim-el" id="book-cover">
                 <div class="book-cover-top">
@@ -2841,10 +3557,10 @@
           </div>
         </section>
 
-        <!-- 09: Wide Archival Thermal Ledger -->
-        <section class="slide" data-idx="9">
+        <!-- 12: Wide Archival Thermal Ledger -->
+        <section class="slide" data-idx="12" id="slide-receipt">
           <div class="scene" style="gap:0;max-width:780px;">
-            <div class="eyebrow anim-el" style="margin-bottom:14px;"><span class="chap-no">09</span><span class="chap-name">Archivo oficial</span></div>
+            <div class="eyebrow anim-el" style="margin-bottom:14px;"><span class="chap-no">12</span><span class="chap-name">Archivo oficial</span></div>
             <div class="rc-stage" id="rc-stage">
               <div class="rc-tilt" id="rc-tilt">
                 <div class="slot-bar anim-el">
@@ -2934,8 +3650,8 @@
           </div>
         </section>
 
-        <!-- 10: Ecosistema 28E 2026 -->
-        <section class="slide" data-idx="10">
+        <!-- 13: Ecosistema 28E 2026 -->
+        <section class="slide" data-idx="13">
           <div class="eco-art" aria-hidden="true">
             <div class="eco-slash" id="eco-slash"></div>
             <div class="eco-ghost">28E</div>
@@ -2943,7 +3659,7 @@
           <div class="scene" style="max-width:1020px;">
             <div class="eco-spread">
               <div class="eco-left">
-                <div class="eyebrow anim-el"><span class="chap-no">10</span><span class="chap-name">Ecosistema 28E</span></div>
+                <div class="eyebrow anim-el"><span class="chap-no">13</span><span class="chap-name">Ecosistema 28E</span></div>
                 <h2 class="hero-title" style="font-size:clamp(2.25rem,5.4vw,3.95rem);line-height:0.96;">
                   <span class="k-mask"><span class="k-line">Y además, nació</span></span>
                   <span class="k-mask"><span class="k-line" style="color:#1ed760;"><em>todo 28E.</em></span></span>
@@ -2987,8 +3703,8 @@
           </div>
         </section>
 
-        <!-- 11: Kinetic Finale / Closing -->
-        <section class="slide" data-idx="11">
+        <!-- 14: Kinetic Finale / Closing -->
+        <section class="slide" data-idx="14">
           <div class="fin-art" aria-hidden="true">
             <div class="fin-slab" id="fin-slab"></div>
             <div class="fin-arc" id="fin-arc"></div>
@@ -3071,7 +3787,7 @@
       let rcScanTimer = null, stampIdx = 0;
       const stampLabels = ['VERIFICADO ✓', 'ORIGINAL ✓', 'ARCHIVADO ✓'];
 
-      document.querySelectorAll('.slide[data-idx="9"] .rc-row').forEach((row) => {
+      document.querySelectorAll('#slide-receipt .rc-row').forEach((row) => {
         row.addEventListener('click', (e) => {
           e.stopPropagation();
           const on = row.classList.toggle('is-marked');
@@ -3111,7 +3827,7 @@
       }
 
       const playReceiptPrint = () => {
-        const s9 = document.querySelector('.slide[data-idx="9"]');
+        const s9 = document.getElementById('slide-receipt');
         if (!s9 || reduced) return;
         const tl = gsap.timeline();
         if (rcLed) {
@@ -3132,7 +3848,7 @@
       if (rcReprint) {
         rcReprint.addEventListener('click', (e) => {
           e.stopPropagation();
-          document.querySelectorAll('.slide[data-idx="9"] .rc-row.is-marked').forEach((r) => r.classList.remove('is-marked'));
+          document.querySelectorAll('#slide-receipt .rc-row.is-marked').forEach((r) => r.classList.remove('is-marked'));
           playReceiptPrint();
         });
       }
@@ -3210,8 +3926,340 @@
       }
 
       buildSprintSVG(d);
+      initVersus(d);
       buildTradingDeck(d.tradingCards);
+      initPulse(d);
       buildEmojiAura(d.emojis.top);
+      initRituals(d);
+    }
+
+    // ── Slide 03: Cara a cara (Interactive Versus Scoreboard) ──
+    let vsRounds = [];
+    let vsIdx = 0;
+
+    function initVersus(d) {
+      const pC = d.participants.charles, pY = d.participants.yaire;
+      const totStart = pC.starters + pY.starters;
+      const totWords = pC.avgWords + pY.avgWords;
+      const totLong = pC.longMsgs + pY.longMsgs;
+      vsRounds = [
+        {
+          id: 'vol', short: 'Volumen', title: 'VOLUMEN TOTAL',
+          chVal: fmt(pC.count), yaVal: fmt(pY.count),
+          chSub: `${pC.pct}% del total`, yaSub: `${pY.pct}% del total`,
+          ratioCh: pC.pct / 100, win: pY.count >= pC.count ? 'ya' : 'ch',
+          verdict: `YAIRE +${fmt(pY.count - pC.count)}`
+        },
+        {
+          id: 'start', short: 'Rompe hielo', title: 'INICIOS DE CONVERSACIÓN',
+          chVal: fmt(pC.starters), yaVal: fmt(pY.starters),
+          chSub: `${((pC.starters / totStart) * 100).toFixed(1)}% de inicios`, yaSub: `${((pY.starters / totStart) * 100).toFixed(1)}% de inicios`,
+          ratioCh: pC.starters / totStart, win: pY.starters >= pC.starters ? 'ya' : 'ch',
+          verdict: `YAIRE +${fmt(pY.starters - pC.starters)} INICIOS`
+        },
+        {
+          id: 'words', short: 'Palabras / msg', title: 'PALABRAS POR MENSAJE',
+          chVal: String(pC.avgWords), yaVal: String(pY.avgWords),
+          chSub: 'conciso al grano', yaSub: 'más detalle',
+          ratioCh: pC.avgWords / totWords, win: pY.avgWords >= pC.avgWords ? 'ya' : 'ch',
+          verdict: `YAIRE +${(pY.avgWords - pC.avgWords).toFixed(1)} PALABRAS`
+        },
+        {
+          id: 'long', short: 'Testamentos', title: 'MENSAJES LARGOS (+30 PALABRAS)',
+          chVal: fmt(pC.longMsgs), yaVal: fmt(pY.longMsgs),
+          chSub: `${((pC.longMsgs / totLong) * 100).toFixed(1)}% del total`, yaSub: `${((pY.longMsgs / totLong) * 100).toFixed(1)}% del total`,
+          ratioCh: pC.longMsgs / totLong, win: pY.longMsgs >= pC.longMsgs ? 'ya' : 'ch',
+          verdict: `YAIRE ×${(pY.longMsgs / Math.max(1, pC.longMsgs)).toFixed(1)}`
+        },
+        {
+          id: 'word', short: 'Palabra firma', title: 'SELLO PERSONAL EN EL CHAT',
+          chVal: pC.signatureWord, yaVal: pY.signatureWord, isText: true,
+          chSub: 'firma de Charles', yaSub: 'firma de Yaire',
+          ratioCh: 0.5, win: 'both',
+          verdict: 'EMPATE DE FIRMA'
+        },
+        {
+          id: 'emoji', short: 'Top emoji', title: 'EMOJI INSIGNIA DEL AÑO',
+          chVal: pC.topEmoji, yaVal: pY.topEmoji,
+          chSub: pC.signatureEmojis.join(' '), yaSub: pY.signatureEmojis.join(' '),
+          ratioCh: 0.5, win: 'both',
+          verdict: 'SELLO PROPIO'
+        }
+      ];
+      const railEl = document.getElementById('vs-rounds');
+      if (!railEl) return;
+      railEl.innerHTML = vsRounds.map((r, i) => `
+        <button type="button" class="vs-rnd ${i === 0 ? 'is-on' : ''}" data-vi="${i}" role="tab">
+          <b>${esc(r.short)}</b>
+          <small>0${i + 1}</small>
+        </button>
+      `).join('');
+      railEl.querySelectorAll('.vs-rnd').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectVersusRound(Number(btn.dataset.vi), true);
+        });
+      });
+      selectVersusRound(0, false);
+    }
+
+    function selectVersusRound(i, withSfx = false) {
+      if (!vsRounds.length) return;
+      vsIdx = ((i % vsRounds.length) + vsRounds.length) % vsRounds.length;
+      const r = vsRounds[vsIdx];
+      document.querySelectorAll('#vs-rounds .vs-rnd').forEach((b, k) => b.classList.toggle('is-on', k === vsIdx));
+      const vCh = document.getElementById('vs-val-ch');
+      const vYa = document.getElementById('vs-val-ya');
+      const sCh = document.getElementById('vs-sub-ch');
+      const sYa = document.getElementById('vs-sub-ya');
+      const fCh = document.getElementById('vs-ch');
+      const fYa = document.getElementById('vs-ya');
+      const bCh = document.getElementById('vs-bar-ch');
+      const bYa = document.getElementById('vs-bar-ya');
+      const ttl = document.getElementById('vs-round-title');
+      const vrd = document.getElementById('vs-verdict');
+      const badge = document.getElementById('vs-badge');
+
+      if (vCh) { vCh.textContent = r.chVal; vCh.classList.toggle('is-text', !!r.isText); }
+      if (vYa) { vYa.textContent = r.yaVal; vYa.classList.toggle('is-text', !!r.isText); }
+      if (sCh) sCh.textContent = r.chSub;
+      if (sYa) sYa.textContent = r.yaSub;
+      if (ttl) ttl.textContent = r.title;
+      if (vrd) vrd.textContent = r.verdict;
+      if (fCh) fCh.classList.toggle('is-win', r.win === 'ch' || r.win === 'both');
+      if (fYa) fYa.classList.toggle('is-win', r.win === 'ya' || r.win === 'both');
+
+      const rCh = Math.max(0.08, Math.min(0.92, r.ratioCh));
+      const rYa = 1 - rCh;
+      if (reduced) {
+        if (bCh) gsap.set(bCh, { scaleX: rCh });
+        if (bYa) gsap.set(bYa, { scaleX: rYa });
+      } else {
+        if (bCh) gsap.to(bCh, { scaleX: rCh, duration: 0.56, ease: 'power3.out', overwrite: true });
+        if (bYa) gsap.to(bYa, { scaleX: rYa, duration: 0.56, ease: 'power3.out', overwrite: true });
+        if (withSfx) {
+          gsap.fromTo([vCh, vYa], { y: 10, opacity: 0.4, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, stagger: 0.04, ease: 'power3.out', overwrite: true });
+          if (badge) gsap.fromTo(badge, { scale: 0.88, rotate: -14 }, { scale: 1, rotate: -6, duration: 0.36, ease: 'back.out(1.9)', overwrite: true });
+        }
+      }
+      if (withSfx) playSfx('tarjetas', 0.34, { minGap: 60, rate: 0.94 + vsIdx * 0.05, key: 'vs_rnd' });
+    }
+
+    // ── Slide 05: El día más loco (Kinetic Pulse Observatory) ──
+    let plsModes = [];
+    let plsIdx = 0;
+    let plsLoops = [];
+    let plsTaps = 0;
+
+    function initPulse(d) {
+      plsModes = [
+        {
+          num: d.peakDay.messages,
+          ghost: fmt(d.peakDay.messages),
+          tempoLabel: `${d.peakDay.secondsPerMsg}s`,
+          tapLabel: 'PULSAR RITMO',
+          period: 1.35,
+          wave: 'M 2 22 L 28 22 L 38 9 L 50 38 L 62 4 L 74 36 L 84 17 L 94 22 L 138 22',
+          waveCol: '#1ed760',
+          headline: `Un mensaje cada ${d.peakDay.secondsPerMsg} segundos.`,
+          desc: `${d.peakDay.date} — 24 horas seguidas manteniendo el chat vivo sin parar.`,
+          stats: [
+            ['Ritmo', `1 / ${d.peakDay.secondsPerMsg}s`],
+            ['Fecha', d.peakDay.shortDate],
+            ['Marca', `${fmt(d.peakDay.messages)} msgs`]
+          ]
+        },
+        {
+          num: d.marathon.messages,
+          ghost: fmt(d.marathon.messages),
+          tempoLabel: '64h',
+          tapLabel: 'PULSAR TURBO',
+          period: 0.9,
+          wave: 'M 2 22 L 18 22 L 26 6 L 36 38 L 46 6 L 56 38 L 66 4 L 76 40 L 86 8 L 96 36 L 106 14 L 116 22 L 138 22',
+          waveCol: '#ff6ad5',
+          headline: 'Sin soltar el chat.',
+          desc: `Del ${d.marathon.start} al ${d.marathon.end} — la ráfaga continua más larga del año.`,
+          stats: [
+            ['Inicio', d.marathon.start.split(' · ')[0]],
+            ['Cierre', d.marathon.end.split(' · ')[0]],
+            ['Ráfaga', `${fmt(d.marathon.messages)} msgs`]
+          ]
+        },
+        {
+          num: d.streak.days,
+          ghost: String(d.streak.days),
+          tempoLabel: `${d.streak.days}d`,
+          tapLabel: 'PULSAR RACHA',
+          period: 1.7,
+          wave: 'M 2 24 C 24 24, 30 8, 48 8 C 66 8, 72 36, 90 36 C 108 36, 114 14, 138 14',
+          waveCol: '#ffd400',
+          headline: 'Ocho meses sin fallar un día.',
+          desc: `Del ${d.streak.start} al ${d.streak.end} — constancia pura casi todo el 2026.`,
+          stats: [
+            ['Inicio', d.streak.start],
+            ['Hasta', d.streak.end],
+            ['Activa', `${d.streak.current} días hoy`]
+          ]
+        }
+      ];
+      document.querySelectorAll('#pls-tabs .pls-tab').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectPulseMode(Number(btn.dataset.pi), true);
+        });
+      });
+      const pBtn = document.getElementById('pls-btn');
+      if (pBtn) {
+        pBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerPulseWave(true);
+        });
+      }
+      selectPulseMode(0, false);
+    }
+
+    function stopPulseLoops() {
+      plsLoops.forEach((tw) => tw.kill());
+      plsLoops = [];
+    }
+
+    function startPulseHeartbeat(period = 1.35) {
+      stopPulseLoops();
+      if (reduced) return;
+      ['#pls-ring-1', '#pls-ring-2', '#pls-ring-3'].forEach((sel, i) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        const tw = gsap.fromTo(el,
+          { scale: 0.9, opacity: 0.62 },
+          { scale: 1.48, opacity: 0, duration: period * 1.4, delay: (period * 1.4 / 3) * i, repeat: -1, ease: 'power2.out' }
+        );
+        plsLoops.push(tw);
+        ambientLoops.push(tw);
+      });
+      const btn = document.getElementById('pls-btn');
+      if (btn) {
+        const beat = gsap.to(btn, { scale: 1.035, duration: period * 0.45, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+        plsLoops.push(beat);
+        ambientLoops.push(beat);
+      }
+    }
+
+    function triggerPulseWave(manual = true) {
+      plsTaps++;
+      const shock = document.getElementById('pls-shock');
+      const btn = document.getElementById('pls-btn');
+      const lbl = document.getElementById('pls-tap-lbl');
+      if (manual) {
+        playSfx('clickgirasol', 0.28, { minGap: 60, rate: 0.95 + (plsTaps % 6) * 0.08, key: 'pls_tap' });
+        if (lbl) lbl.textContent = `PULSO ×${plsTaps}`;
+      }
+      if (!reduced) {
+        if (shock) {
+          gsap.killTweensOf(shock);
+          gsap.fromTo(shock, { scale: 0.92, opacity: 0.95 }, { scale: 1.66, opacity: 0, duration: 0.56, ease: 'power3.out' });
+        }
+        if (btn && manual) {
+          gsap.fromTo(btn, { scale: 0.94 }, { scale: 1.05, duration: 0.26, ease: 'back.out(2.2)', clearProps: 'transform' });
+        }
+      }
+    }
+
+    function selectPulseMode(i, animate = true) {
+      if (!plsModes.length) return;
+      plsIdx = ((i % plsModes.length) + plsModes.length) % plsModes.length;
+      plsTaps = 0;
+      const m = plsModes[plsIdx];
+      document.querySelectorAll('#pls-tabs .pls-tab').forEach((b, k) => b.classList.toggle('is-on', k === plsIdx));
+      const hero = document.getElementById('pls-hero');
+      const hl = document.getElementById('pls-headline');
+      const desc = document.getElementById('pls-desc');
+      const stats = document.getElementById('pls-stats');
+      const ghost = document.getElementById('pls-ghost');
+      const tempo = document.getElementById('pls-tempo');
+      const tapLbl = document.getElementById('pls-tap-lbl');
+      const wave = document.getElementById('pls-wave');
+
+      if (ghost) ghost.textContent = m.ghost;
+      if (tempo) tempo.textContent = m.tempoLabel;
+      if (tapLbl) tapLbl.textContent = m.tapLabel;
+      if (hl) hl.textContent = m.headline;
+      if (desc) desc.textContent = m.desc;
+      if (stats) stats.innerHTML = m.stats.map(([k, v]) => `<div class="pls-stat"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
+      if (wave) {
+        wave.setAttribute('d', m.wave);
+        wave.setAttribute('stroke', m.waveCol);
+        if (!reduced) {
+          const len = wave.getTotalLength();
+          gsap.fromTo(wave, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.65, ease: 'power3.out', overwrite: true });
+        }
+      }
+      if (animate && !reduced) {
+        const tl = gsap.timeline();
+        countUp(hero, m.num, tl, 0, 0.72, { tick: true, tickVol: 0.14, baseRate: 0.95, endRate: 1.32, minGap: 60, landSfx: 'modos', landVol: 0.28 });
+        gsap.fromTo('#pls-info > *:not(#pls-hero)', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, stagger: 0.04, ease: 'power3.out', overwrite: true });
+        playSfx('revelacion', 0.26, { minGap: 80, rate: 0.96 + plsIdx * 0.08, key: 'pls_sw' });
+        if (THEMES[current]?.id === 'pulse') startPulseHeartbeat(m.period);
+      } else if (hero) {
+        hero.textContent = fmt(m.num);
+      }
+    }
+
+    // ── Slide 10: Rituales & #100,000 Monument ──
+    let ritItems = [];
+    let ritIdx = 0;
+
+    function initRituals(d) {
+      const t = d.totals;
+      ritItems = [
+        { icon: '☀️', num: t.buenosDias, label: 'Buenos días', col: '#ffd400', note: `<strong>${fmt(t.buenosDias)} buenos días</strong> — prácticamente cada mañana desde febrero arrancó con saludo.` },
+        { icon: '🌙', num: t.buenasNoches, label: 'Buenas noches', col: '#a78bfa', note: `<strong>${fmt(t.buenasNoches)} buenas noches</strong> — cerrando el día juntos antes de dormir.` },
+        { icon: '😂', num: t.laughs, label: 'Risas', col: '#1ed760', note: `<strong>${fmt(t.laughs)} risas</strong> — momentos en los que la pantalla no aguantaba el chiste.` },
+        { icon: '📸', num: t.media, label: 'Media', col: '#ff6ad5', note: `<strong>${fmt(t.media)} fotos, audios y stickers</strong> — casi 25 archivos compartidos por día activo.` },
+        { icon: '🔗', num: t.links, label: 'Links', col: '#38bdf8', note: `<strong>${fmt(t.links)} links</strong> — canciones, videos y cosas para ver juntos.` },
+        { icon: '📌', num: t.pinned, label: 'Fijados', col: '#fb923c', note: `<strong>${fmt(t.pinned)} mensajes fijados</strong> — los recuerdos que decidieron guardar arriba.` }
+      ];
+      const grid = document.getElementById('rit-grid');
+      if (!grid) return;
+      grid.innerHTML = ritItems.map((it, i) => `
+        <button type="button" class="rit-tile ${i === 0 ? 'is-on' : ''}" data-ri="${i}" style="--rc:${it.col};" role="tab">
+          <span class="rit-tile-top"><span>${it.icon}</span><span class="rit-tile-idx">0${i + 1}</span></span>
+          <strong class="rit-num" data-target="${it.num}">${fmt(it.num)}</strong>
+          <span class="rit-lbl">${esc(it.label)}</span>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.rit-tile').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectRitual(Number(btn.dataset.ri), true);
+        });
+      });
+      const plaque = document.getElementById('rit-plaque');
+      if (plaque) {
+        plaque.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSfx('celebration', 0.48, { minGap: 180 });
+          const rect = plaque.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5, ['#ffd400', '#1ed760', '#ff6ad5', '#f4f1ea'], 36);
+          if (!reduced) {
+            gsap.fromTo(plaque, { scale: 0.97 }, { scale: 1, duration: 0.36, ease: 'back.out(1.9)', clearProps: 'transform' });
+            gsap.fromTo('#rit-sheen', { xPercent: -140 }, { xPercent: 320, duration: 0.95, ease: 'power2.inOut', overwrite: true });
+          }
+        });
+      }
+      selectRitual(0, false);
+    }
+
+    function selectRitual(i, withSfx = false) {
+      if (!ritItems.length) return;
+      ritIdx = ((i % ritItems.length) + ritItems.length) % ritItems.length;
+      const it = ritItems[ritIdx];
+      document.querySelectorAll('#rit-grid .rit-tile').forEach((b, k) => b.classList.toggle('is-on', k === ritIdx));
+      const note = document.getElementById('rit-note');
+      if (note) {
+        note.innerHTML = it.note;
+        if (withSfx && !reduced) gsap.fromTo(note, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power3.out', overwrite: true });
+      }
+      if (withSfx) playSfx('seleccionsi', 0.28, { minGap: 50, rate: 0.92 + ritIdx * 0.06, key: 'rit_sel' });
     }
 
     // ── Editorial Full-Bleed Dual-Line SVG Sprint Chart (Interactive Scrub + Legend Solo) ──
@@ -3764,7 +4812,8 @@
 
     // ── Pre-reset dynamic SVG/canvas elements before curtain lifts (zero frame-0 flash) ──
     function primeSlideVisuals(idx) {
-      if (idx === 2) {
+      const id = THEMES[idx]?.id;
+      if (id === 'sprint') {
         const lCh = document.getElementById('sp-line-ch');
         const lYa = document.getElementById('sp-line-ya');
         if (lCh && lYa) {
@@ -3773,7 +4822,10 @@
         }
         gsap.set('#sp-area-ch, #sp-area-ya, #sp-peak-guide, #sp-peak-pin, #sp-dots-ch circle, #sp-dots-ya circle', { opacity: 0 });
       }
-      if (idx === 9) {
+      if (id === 'versus') {
+        gsap.set('#vs-bar-ch, #vs-bar-ya', { scaleX: 0 });
+      }
+      if (id === 'receipt') {
         gsap.set('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' });
       }
     }
@@ -3782,9 +4834,11 @@
     function enterSlide(idx, startPaused = false) {
       if (slideTL) { slideTL.kill(); slideTL = null; }
       if (sprintTL) { sprintTL.kill(); sprintTL = null; }
+      stopPulseLoops();
       killAmbientLoops();
 
       const slide = document.querySelector(`.slide[data-idx="${idx}"]`);
+      const id = THEMES[idx]?.id;
       if (!slide) return;
 
       // Start smooth GSAP marquee loops ONLY for active slide
@@ -3800,26 +4854,29 @@
       if (reduced) {
         gsap.set(lines, { yPercent: 0, opacity: 1, rotate: 0 });
         gsap.set(anims, { y: 0, opacity: 1, scale: 1 });
-        if (idx === 0) {
+        if (id === 'intro') {
           gsap.set('#cv-disc', { xPercent: -50, yPercent: -50 });
           gsap.set('#cv-replay-word, #btn-start', { opacity: 1 });
         }
-        if (idx === 1) {
+        if (id === 'scale') {
           document.getElementById('odo-total').textContent = fmt(DATA.totals.messages);
           document.getElementById('odo-words').textContent = fmt(DATA.totals.words);
           document.getElementById('odo-avg').textContent = fmt(DATA.totals.dailyAvgActive);
           document.getElementById('odo-pages').textContent = fmt(DATA.totals.bookPages);
         }
-        if (idx === 2) playSprintSVG();
-        if (idx === 5) drawPolarClock(gsap.timeline());
-        if (idx === 10) {
+        if (id === 'sprint') playSprintSVG();
+        if (id === 'versus') selectVersusRound(0, false);
+        if (id === 'pulse') selectPulseMode(0, false);
+        if (id === 'clock') drawPolarClock(gsap.timeline());
+        if (id === 'rituals') selectRitual(0, false);
+        if (id === 'eco') {
           document.getElementById('eco-commits').textContent = fmt(DATA.ecosystem.commits);
           document.getElementById('eco-songs').textContent = fmt(DATA.ecosystem.songs);
           document.getElementById('eco-radio').textContent = fmt(DATA.ecosystem.radioTracks);
           document.getElementById('eco-prods').textContent = fmt(DATA.ecosystem.activeProducts);
           gsap.set(slide.querySelectorAll('.eco-tile, .eco-track'), { opacity: 1, clearProps: 'transform' });
         }
-        if (idx === 11) {
+        if (id === 'finale') {
           gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50 });
           gsap.set('#fin-highlight, #fin-actions button, .fin-spark', { opacity: 1 });
         }
@@ -3831,7 +4888,7 @@
       slideTL.fromTo(lines, { yPercent: 108, opacity: 0, rotate: 1 }, { yPercent: 0, opacity: 1, rotate: 0, duration: 0.72, stagger: 0.075, ease: 'power4.out' }, 0);
       slideTL.fromTo(anims, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: 'power3.out' }, 0.06);
 
-      if (idx === 0) {
+      if (id === 'intro') {
         gsap.set('#cv-disc', { xPercent: -50, yPercent: -50 });
 
         slideTL
@@ -3850,28 +4907,58 @@
           ambientLoops.push(gsap.to('#cv-arc', { x: 20, y: -14, scale: 1.05, duration: 4.8, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
           ambientLoops.push(gsap.to('#cv-replay-word', { rotate: -1.4, y: -5, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         }, 0.92);
-      } else if (idx === 1) {
+      } else if (id === 'scale') {
         countUp(document.getElementById('odo-total'), DATA.totals.messages, slideTL, 0.08, 1.35, { tick: true, tickVol: 0.16, baseRate: 0.9, endRate: 1.4, minGap: 62, landSfx: 'launch', landVol: 0.42 });
         countUp(document.getElementById('odo-words'), DATA.totals.words, slideTL, 0.18, 1.15, { landSfx: 'toggle_on', landVol: 0.14, landRate: 0.96 });
         countUp(document.getElementById('odo-avg'), DATA.totals.dailyAvgActive, slideTL, 0.22, 1.0, { landSfx: 'toggle_on', landVol: 0.14, landRate: 1.08 });
         countUp(document.getElementById('odo-pages'), DATA.totals.bookPages, slideTL, 0.26, 1.05, { landSfx: 'toggle_on', landVol: 0.14, landRate: 1.2 });
-      } else if (idx === 2) {
+      } else if (id === 'sprint') {
         slideTL.add(() => playSprintSVG(), 0.12);
-      } else if (idx === 3) {
+      } else if (id === 'versus') {
+        slideTL.add(() => selectVersusRound(0, false), 0);
+        slideTL.fromTo('#vs-wedge-ch', { xPercent: -35, opacity: 0 }, { xPercent: 0, opacity: 0.16, duration: 0.78, ease: 'power3.out' }, 0);
+        slideTL.fromTo('#vs-wedge-ya', { xPercent: 35, opacity: 0 }, { xPercent: 0, opacity: 0.16, duration: 0.78, ease: 'power3.out' }, 0);
+        slideTL.fromTo('#vs-ch', { x: -34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform' }, 0.08);
+        slideTL.fromTo('#vs-ya', { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform' }, 0.08);
+        slideTL.fromTo('#vs-badge', { scale: 0.84, rotate: -22, opacity: 0 }, { scale: 1, rotate: -6, opacity: 1, duration: 0.58, ease: 'back.out(1.85)' }, 0.14);
+        slideTL.add(() => playSfx('launch', 0.34, { minGap: 180 }), 0.14);
+        const r0 = vsRounds[0] || { ratioCh: 0.474 };
+        slideTL.fromTo('#vs-bar-ch', { scaleX: 0 }, { scaleX: r0.ratioCh, duration: 0.82, ease: 'power3.out' }, 0.2);
+        slideTL.fromTo('#vs-bar-ya', { scaleX: 0 }, { scaleX: 1 - r0.ratioCh, duration: 0.82, ease: 'power3.out' }, 0.2);
+        slideTL.add(() => playSfx('scroll', 0.22, { minGap: 140 }), 0.2);
+        slideTL.fromTo(slide.querySelectorAll('#vs-rounds .vs-rnd'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.045, ease: 'power3.out', clearProps: 'transform' }, 0.24);
+        slide.querySelectorAll('#vs-rounds .vs-rnd').forEach((_, i) => {
+          slideTL.add(() => playSfx('toggle_on', 0.08, { minGap: 40, rate: 0.92 + i * 0.06, key: 'vs_i' + i }), 0.26 + i * 0.045);
+        });
+      } else if (id === 'cards') {
         slideTL.fromTo(slide.querySelectorAll('#hof-rail .hof-tab'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.46, stagger: 0.06, ease: 'power3.out' }, 0.08);
         slide.querySelectorAll('#hof-rail .hof-tab').forEach((_, i) => {
           slideTL.add(() => playSfx('toggle_on', 0.1, { minGap: 45, rate: 0.92 + i * 0.08, key: 'hof_in' + i }), 0.1 + i * 0.06);
         });
         slideTL.fromTo('#hof-feature', { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.58, ease: 'power3.out' }, 0.14);
         slideTL.add(() => playSfx('tarjetas', 0.28, { minGap: 160 }), 0.16);
-      } else if (idx === 5) {
+      } else if (id === 'pulse') {
+        slideTL.add(() => selectPulseMode(0, false), 0);
+        slideTL.fromTo('#pls-btn', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.62, ease: 'back.out(1.6)' }, 0.08);
+        countUp(document.getElementById('pls-hero'), DATA.peakDay.messages, slideTL, 0.12, 1.05, { tick: true, tickVol: 0.14, baseRate: 0.94, endRate: 1.35, minGap: 62, landSfx: 'modos', landVol: 0.34 });
+        slideTL.fromTo(slide.querySelectorAll('#pls-tabs .pls-tab'), { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }, 0.08);
+        slideTL.add(() => {
+          const w = document.getElementById('pls-wave');
+          if (w) {
+            const len = w.getTotalLength();
+            gsap.fromTo(w, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.72, ease: 'power3.out' });
+          }
+          playSfx('scroll', 0.22, { minGap: 140 });
+          startPulseHeartbeat(plsModes[0]?.period || 1.35);
+        }, 0.16);
+      } else if (id === 'clock') {
         drawPolarClock(slideTL);
-      } else if (idx === 6) {
+      } else if (id === 'words') {
         slideTL.fromTo(slide.querySelectorAll('.w-row'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44, stagger: 0.05, ease: 'power3.out' }, 0.12);
         slide.querySelectorAll('.w-row').forEach((_, i) => {
           slideTL.add(() => playSfx('toggle_on', 0.08, { minGap: 40, rate: 0.9 + i * 0.06, key: 'w_in' + i }), 0.12 + i * 0.05);
         });
-      } else if (idx === 7) {
+      } else if (id === 'emojis') {
         slideTL.add(() => playSfx('colors', 0.34, { minGap: 180 }), 0.08);
         countUp(document.getElementById('em-hero-num'), DATA.emojis.top[0].count, slideTL, 0.12, 1.05, { tick: true, tickVol: 0.13, baseRate: 0.94, endRate: 1.32, minGap: 68, landSfx: 'modos', landVol: 0.28 });
         slideTL.fromTo('#em-hero-glyph', { scale: 0.72, rotate: -10, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0.08);
@@ -3885,7 +4972,17 @@
         slide.querySelectorAll('.em-blob').forEach((b, i) => {
           ambientLoops.push(gsap.to(b, { x: i % 2 === 0 ? 36 : -36, y: i === 1 ? -28 : 28, duration: 5.5 + i * 1.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         });
-      } else if (idx === 8) {
+      } else if (id === 'rituals') {
+        slideTL.add(() => selectRitual(0, false), 0);
+        slideTL.fromTo('#rit-plaque', { y: -22, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.62, ease: 'back.out(1.45)', clearProps: 'transform' }, 0.06);
+        slideTL.add(() => playSfx('revelacion', 0.34, { minGap: 180 }), 0.08);
+        slideTL.fromTo(slide.querySelectorAll('#rit-grid .rit-tile'), { y: 20, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.46, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }, 0.18);
+        slide.querySelectorAll('#rit-grid .rit-num').forEach((el, i) => {
+          const tg = Number(el.dataset.target) || 0;
+          countUp(el, tg, slideTL, 0.22 + i * 0.05, 0.78, { landSfx: 'toggle_on', landVol: 0.09, landRate: 0.9 + i * 0.07 });
+        });
+        ambientLoops.push(gsap.fromTo('#rit-sheen', { xPercent: -140 }, { xPercent: 320, duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.8 }));
+      } else if (id === 'book') {
         slideTL.add(() => playSfx('revelacion', 0.3, { minGap: 180 }), 0.1);
         slideTL.fromTo('#book-cover', { rotate: -9, x: -34, opacity: 0 }, { rotate: -3, x: 0, opacity: 1, duration: 0.74, ease: 'back.out(1.35)' }, 0.06);
         slideTL.fromTo('#tl-fill', { scaleY: 0 }, { scaleY: 1, duration: 0.96, ease: 'power3.out' }, 0.14);
@@ -3897,7 +4994,7 @@
         slideTL.add(() => {
           ambientLoops.push(gsap.to('#book-cover', { y: -7, rotate: -1.8, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         }, 0.85);
-      } else if (idx === 9) {
+      } else if (id === 'receipt') {
         slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0.06);
         slideTL.fromTo('#rc-sheet', { y: -16 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0.06);
         slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.14);
@@ -3910,7 +5007,7 @@
         slideTL.fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.82);
         const led = document.getElementById('rc-led');
         if (led) slideTL.add(() => { gsap.fromTo(led, { opacity: 0.2 }, { opacity: 1, duration: 0.11, repeat: 7, yoyo: true }); }, 0.06);
-      } else if (idx === 10) {
+      } else if (id === 'eco') {
         slideTL.fromTo('#eco-slash', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.82, ease: 'power4.out' }, 0);
         const isMob = window.innerWidth <= 640;
         const tileTargets = [
@@ -3937,7 +5034,7 @@
         slideTL.add(() => playSfx('colors', 0.28, { minGap: 180 }), 0.42);
         slideTL.fromTo(slide.querySelectorAll('.eco-track-bar'), { scaleY: 0 }, { scaleY: 1, duration: 0.42, stagger: 0.065, ease: 'power3.out' }, 0.24);
         ambientLoops.push(gsap.to('#eco-live-dot', { scale: 1.45, opacity: 0.45, duration: 0.95, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
-      } else if (idx === 11) {
+      } else if (id === 'finale') {
         gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50, rotation: 0 });
         slideTL.add(() => playSfx('launch', 0.36, { minGap: 250 }), 0.02);
         slideTL.fromTo('#fin-slab', { xPercent: -44, yPercent: 34, rotate: 20 }, { xPercent: 0, yPercent: 0, rotate: 12, duration: 0.84, ease: 'power4.out' }, 0);
@@ -3971,7 +5068,7 @@
 
         const queueBurst = (delay) => {
           ambientLoops.push(gsap.delayedCall(delay, () => {
-            if (current !== 11) return;
+            if (THEMES[current]?.id !== 'finale') return;
             spawnBurst(tW * (0.28 + Math.random() * 0.44), tH * (0.28 + Math.random() * 0.24), ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 34);
             queueBurst(4.2);
           }));
@@ -4164,7 +5261,7 @@
         stepBy(1);
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault(); stepBy(-1);
-      } else if (e.key.toLowerCase() === 'f' && current === 3) {
+      } else if (e.key.toLowerCase() === 'f' && THEMES[current]?.id === 'cards') {
         flipCard();
       }
     });
@@ -4268,29 +5365,40 @@
 
       if (window.GamepadLite28E) {
         window.GamepadLite28E.init({
-          getPrompts: (g) => current === 3
-            ? [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Siguiente' }, { key: g.back, label: 'Salir' }]
-            : current === 11
-              ? [{ key: g.confirm, label: 'Repetir' }, { key: g.back, label: 'Ir a 28E' }]
-              : [{ key: g.dpadLR, label: 'Capítulo' }, { key: g.alt1, label: 'Audio' }, { key: g.back, label: 'Salir' }],
+          getPrompts: (g) => {
+            const id = THEMES[current]?.id;
+            if (id === 'cards') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Siguiente' }, { key: g.back, label: 'Salir' }];
+            if (id === 'versus') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ronda' }, { key: g.back, label: 'Salir' }];
+            if (id === 'pulse') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Pulsar' }, { key: g.back, label: 'Salir' }];
+            if (id === 'rituals') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ritual' }, { key: g.confirm, label: 'Celebrar' }, { key: g.back, label: 'Salir' }];
+            if (id === 'finale') return [{ key: g.confirm, label: 'Repetir' }, { key: g.back, label: 'Ir a 28E' }];
+            return [{ key: g.dpadLR, label: 'Capítulo' }, { key: g.alt1, label: 'Audio' }, { key: g.back, label: 'Salir' }];
+          },
           onAction: (action, api) => {
+            const id = THEMES[current]?.id;
             if (action === 'l1') { goTo(current - 1); api.pulse(20, 0.16, 0.08); }
             else if (action === 'r1') { goTo(current + 1); api.pulse(20, 0.16, 0.08); }
             else if (action === 'alt1') { toggleMute(); api.pulse(22, 0.18, 0.08); }
             else if (action === 'confirm') {
-              if (current === 0) { startAudio(); goTo(1); }
-              else if (current === 3) flipCard();
-              else if (current === 11) goTo(0);
+              if (id === 'intro') { startAudio(); goTo(1); }
+              else if (id === 'cards') flipCard();
+              else if (id === 'pulse') triggerPulseWave(true);
+              else if (id === 'rituals') document.getElementById('rit-plaque')?.click();
+              else if (id === 'finale') goTo(0);
               api.pulse(28, 0.24, 0.12);
             } else if (action === 'back') { window.location.href = 'index.html'; }
           },
           onNav: (dx, _, api) => {
             if (dx === 0) return;
-            if (current === 3) { cycleCard(dx); api.pulse(18, 0.14, 0.08); }
+            const id = THEMES[current]?.id;
+            if (id === 'cards') { cycleCard(dx); api.pulse(18, 0.14, 0.08); }
+            else if (id === 'versus') { selectVersusRound(vsIdx + dx, true); api.pulse(18, 0.14, 0.08); }
+            else if (id === 'pulse') { selectPulseMode(plsIdx + dx, true); api.pulse(18, 0.14, 0.08); }
+            else if (id === 'rituals') { selectRitual(ritIdx + dx, true); api.pulse(18, 0.14, 0.08); }
             else { goTo(current + dx); api.pulse(20, 0.16, 0.08); }
           },
           onScroll: (vy) => {
-            if (current === 9) {
+            if (THEMES[current]?.id === 'receipt') {
               const r = document.querySelector('.receipt-view');
               if (r) r.scrollBy({ top: vy, behavior: 'instant' });
             }
