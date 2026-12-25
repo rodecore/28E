@@ -2787,8 +2787,338 @@
       .rit-note { font-size: 0.78rem; padding-top: 8px; min-height: 28px; }
     }
 
+    /* ── Spotify Wrapped Chapter Prelude Overlay (Setup -> Reveal) ── */
+    #app.is-prelude .topbar { color: #f4f1ea; }
+    #app.is-prelude .prog-seg::before { background: #f4f1ea; }
+    #app.is-prelude .prog-seg.is-current::before { background: var(--pre-accent, #a7f3be); }
+    #app.is-prelude .edge-nav,
+    #app.is-prelude .nav-whisper { opacity: 0 !important; pointer-events: none !important; }
+
+    #prelude-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 46;
+      background: #131316;
+      color: #f4f1ea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      --pre-tint: #b3a5ff;
+      --pre-c1: #1ed760;
+      --pre-c2: #7b61ff;
+      --pre-c3: #38bdf8;
+      --pre-c4: #ffd400;
+      will-change: opacity;
+    }
+    #prelude-layer.is-open {
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .pre-art {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .pre-grain {
+      position: absolute;
+      inset: -32px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.13;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+    .pre-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(ellipse 72% 52% at 50% 48%, rgba(19, 19, 22, 0.56) 0%, rgba(19, 19, 22, 0.14) 62%, rgba(10, 10, 14, 0.52) 100%);
+    }
+
+    /* World A: Aurora Wave (bottom rising chromatic flames) */
+    .pre-aurora {
+      position: absolute;
+      left: -12%;
+      right: -12%;
+      bottom: -14%;
+      height: 58%;
+      filter: blur(34px);
+      transform-origin: 50% 100%;
+      will-change: transform, opacity;
+    }
+    .pre-plume {
+      position: absolute;
+      bottom: -8%;
+      border-radius: 50% 50% 24% 24%;
+      mix-blend-mode: screen;
+      will-change: transform, opacity;
+    }
+    .pre-plume.p1 {
+      left: 2%; width: 42%; height: 96%;
+      background: radial-gradient(ellipse at 50% 72%, var(--pre-c2) 0%, var(--pre-c3) 42%, transparent 74%);
+      transform: skewX(-16deg) rotate(-12deg);
+    }
+    .pre-plume.p2 {
+      left: 26%; width: 38%; height: 112%;
+      background: radial-gradient(ellipse at 50% 68%, var(--pre-c1) 0%, var(--pre-c2) 48%, transparent 76%);
+      transform: skewX(-10deg) rotate(-6deg);
+    }
+    .pre-plume.p3 {
+      left: 50%; width: 36%; height: 104%;
+      background: radial-gradient(ellipse at 50% 70%, var(--pre-c4) 0%, var(--pre-c1) 44%, transparent 75%);
+      transform: skewX(-14deg) rotate(-9deg);
+    }
+    .pre-plume.p4 {
+      right: 0%; width: 38%; height: 90%;
+      background: radial-gradient(ellipse at 50% 74%, var(--pre-c3) 0%, var(--pre-c2) 46%, transparent 74%);
+      transform: skewX(-18deg) rotate(-14deg);
+    }
+    .pre-aurora-wash {
+      position: absolute;
+      left: -10%; right: -10%; bottom: -6%;
+      height: 30%;
+      background: linear-gradient(0deg, color-mix(in srgb, var(--pre-c2) 55%, transparent) 0%, transparent 100%);
+      opacity: 0.7;
+    }
+
+    /* World B: Chromatic Iridescent Ribbons */
+    .pre-ribbons-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .pre-rib-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    /* World C: Holographic Floating Charms */
+    .pre-charms {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .pre-charm-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .pre-charm-glow.g-top {
+      width: min(56vw, 480px);
+      height: min(44vw, 340px);
+      top: -12%;
+      right: 4%;
+      background: radial-gradient(circle, var(--pre-c2) 0%, var(--pre-c1) 46%, transparent 72%);
+    }
+    .pre-charm-glow.g-bot {
+      width: min(60vw, 520px);
+      height: min(44vw, 360px);
+      bottom: -14%;
+      left: 6%;
+      background: radial-gradient(circle, var(--pre-c1) 0%, var(--pre-c3) 48%, transparent 72%);
+    }
+    .pre-charm {
+      position: absolute;
+      width: clamp(92px, 14vw, 184px);
+      height: clamp(92px, 14vw, 184px);
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
+      will-change: transform, opacity;
+    }
+    .pre-charm svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .pre-charm.slot-1 { top: 8%; left: clamp(4%, 9vw, 14%); }
+    .pre-charm.slot-2 { top: 6%; right: clamp(5%, 10vw, 16%); width: clamp(104px, 15.5vw, 198px); height: clamp(104px, 15.5vw, 198px); }
+    .pre-charm.slot-3 { top: 9.5%; left: 50%; margin-left: clamp(-52px, -6vw, -72px); width: clamp(80px, 10.5vw, 136px); height: clamp(80px, 10.5vw, 136px); }
+    .pre-charm.slot-4 { bottom: 13%; left: clamp(18%, 22vw, 25%); width: clamp(92px, 13vw, 168px); height: clamp(92px, 13vw, 168px); }
+    .pre-charm.slot-5 { bottom: 8%; right: clamp(5%, 11vw, 16%); width: clamp(102px, 15vw, 190px); height: clamp(102px, 15vw, 190px); }
+
+    /* World D: Clash / Pulsewave / Orbits */
+    .pre-clash {
+      position: absolute;
+      inset: -12%;
+      filter: blur(42px);
+    }
+    .pre-clash-half {
+      position: absolute;
+      width: 62%;
+      height: 120%;
+      top: -10%;
+      border-radius: 44%;
+      mix-blend-mode: screen;
+      opacity: 0.62;
+      will-change: transform, opacity;
+    }
+    .pre-clash-half.left {
+      left: -24%;
+      background: radial-gradient(ellipse at 70% 50%, var(--pre-c1) 0%, color-mix(in srgb, var(--pre-c1) 35%, transparent) 52%, transparent 74%);
+      transform: skewX(-12deg);
+    }
+    .pre-clash-half.right {
+      right: -24%;
+      background: radial-gradient(ellipse at 30% 50%, var(--pre-c2) 0%, color-mix(in srgb, var(--pre-c2) 35%, transparent) 52%, transparent 74%);
+      transform: skewX(-12deg);
+    }
+    .pre-clash-beam {
+      position: absolute;
+      left: 50%;
+      top: -18%;
+      width: 4px;
+      height: 136%;
+      margin-left: -2px;
+      background: linear-gradient(180deg, transparent 0%, var(--pre-c3) 30%, #ffffff 50%, var(--pre-c3) 70%, transparent 100%);
+      transform: rotate(12deg);
+      opacity: 0.55;
+      filter: blur(3px);
+      will-change: transform, opacity;
+    }
+    .pre-pulse-svg, .pre-orbit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .pre-pulse-ring, .pre-orbit-el {
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform, opacity;
+    }
+
+    /* Typography Stage */
+    .pre-stage {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 960px;
+      padding: clamp(92px, 13vh, 130px) clamp(24px, 6vw, 56px) clamp(112px, 16vh, 140px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(14px, 2.2vh, 22px);
+      pointer-events: none;
+    }
+    .pre-title {
+      font: 900 clamp(2.05rem, 6.2vw, 4.35rem)/1.03 var(--font-sans);
+      letter-spacing: -0.048em;
+      color: var(--pre-tint);
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.36);
+      max-width: 22ch;
+    }
+    .pre-line-mask {
+      display: block;
+      overflow: hidden;
+      padding: 0.04em 0.04em 0.08em;
+      margin: -0.04em 0 -0.06em;
+    }
+    .pre-line {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+    .pre-sub {
+      font: 600 clamp(1.02rem, 2.1vw, 1.38rem)/1.36 var(--font-sans);
+      letter-spacing: -0.015em;
+      color: var(--pre-tint);
+      opacity: 0.86;
+      max-width: 34ch;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
+      will-change: transform, opacity;
+    }
+
+    /* Bottom-Left Manual "Siguiente" Button (Spotify Wrapped signature) */
+    .pre-next-wrap {
+      position: fixed;
+      left: clamp(22px, 4.2vw, 48px);
+      bottom: max(24px, env(safe-area-inset-bottom, 20px));
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      will-change: transform, opacity;
+    }
+    .pre-next-lbl {
+      font: 700 12.5px/1 var(--font-sans);
+      letter-spacing: -0.01em;
+      color: rgba(244, 241, 234, 0.94);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+    .pre-next-btn {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(24, 24, 30, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f4f1ea;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+    .pre-next-btn::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pre-tint);
+      opacity: 0;
+      pointer-events: none;
+      animation: preNextPulse 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    }
+    @keyframes preNextPulse {
+      0%   { transform: scale(0.92); opacity: 0; }
+      22%  { opacity: 0.42; }
+      100% { transform: scale(1.26); opacity: 0; }
+    }
+    .pre-next-btn svg {
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pre-next-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(255, 255, 255, 0.42);
+        transform: scale(1.06);
+      }
+      .pre-next-btn:hover svg { transform: translateX(2px); }
+    }
+    .pre-next-btn:active { transform: scale(0.92); }
+    .pre-next-btn:focus-visible { outline: 2px solid var(--pre-tint); outline-offset: 4px; }
+
+    @media (max-width: 720px) {
+      .pre-title { font-size: clamp(2.05rem, 8.6vw, 2.85rem); line-height: 1.04; max-width: 14ch; }
+      .pre-sub { font-size: 1.02rem; max-width: 28ch; }
+      .pre-aurora { height: 48%; bottom: -10%; filter: blur(26px); }
+      .pre-charm { width: clamp(78px, 24vw, 118px); height: clamp(78px, 24vw, 118px); }
+      .pre-charm.slot-1 { top: 20%; left: -3%; }
+      .pre-charm.slot-2 { top: 21%; right: -4%; width: clamp(92px, 28vw, 132px); height: clamp(92px, 28vw, 132px); }
+      .pre-charm.slot-3 { top: 12.5%; left: 50%; margin-left: -44px; width: clamp(74px, 22vw, 96px); height: clamp(74px, 22vw, 96px); }
+      .pre-charm.slot-4 { bottom: 16%; left: 26%; width: clamp(82px, 24vw, 114px); height: clamp(82px, 24vw, 114px); }
+      .pre-charm.slot-5 { bottom: 5%; right: -2%; width: clamp(94px, 29vw, 136px); height: clamp(94px, 29vw, 136px); }
+      .pre-next-wrap { left: 22px; bottom: max(22px, env(safe-area-inset-bottom, 18px)); gap: 7px; }
+      .pre-next-btn { width: 48px; height: 48px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .marquee-wrap { opacity: 0.05; }
+      .pre-next-btn::after { animation: none; display: none; }
     }
   </style>
 </head>
@@ -2833,6 +3163,22 @@
     <div class="nav-whisper" id="nav-whisper">desliza · barra superior</div>
 
     <main id="deck" aria-live="polite"></main>
+
+    <div id="prelude-layer" role="region" aria-label="Anticipación del capítulo" aria-hidden="true">
+      <div class="pre-art" id="pre-art" aria-hidden="true"></div>
+      <div class="pre-vignette" aria-hidden="true"></div>
+      <div class="pre-grain" aria-hidden="true"></div>
+      <div class="pre-stage" id="pre-stage">
+        <h2 class="pre-title" id="pre-title"></h2>
+        <p class="pre-sub" id="pre-sub"></p>
+      </div>
+      <div class="pre-next-wrap" id="pre-next-wrap">
+        <span class="pre-next-lbl">Siguiente</span>
+        <button type="button" class="pre-next-btn" id="pre-next-btn" aria-label="Ver capítulo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
 
   <div id="gate" role="dialog" aria-modal="true" aria-label="28E Replay 2026">
@@ -2898,6 +3244,8 @@
     let wipeTL = null;
     let wipeTarget = null;
     let slideTL = null;
+    let preludeActive = false;
+    let preludeDismissing = false;
     let sprintTL = null;
     let ambientLoops = [];
     let cardIdx = 0;
@@ -2962,6 +3310,10 @@
     }
 
     function updateMusicFocusForSlide(idx) {
+      if (preludeActive) {
+        setMusicFocus(2600, 0.34, 0.45);
+        return;
+      }
       const id = THEMES[idx]?.id;
       if (id === 'quiz' && !quizSolved) setMusicFocus(1100, 0.25, 0.55);
       else if (id === 'receipt') setMusicFocus(1400, 0.28, 0.55);
@@ -4027,6 +4379,10 @@
         seg.addEventListener('click', (e) => {
           e.stopPropagation();
           const target = Number(seg.dataset.go);
+          if (target === current && preludeActive) {
+            dismissPrelude();
+            return;
+          }
           if (!bgmStarted && !muted && !gateOpen && target !== 0) startAudio(target);
           goTo(target);
         });
@@ -4051,6 +4407,7 @@
       if (fineHover && restartBtn) restartBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'fin_hov' }));
       if (fineHover && exitBtn) exitBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'fin_hov' }));
       restartBtn.addEventListener('click', () => {
+        seenPreludes.clear();
         playSfx('entry', 0.46);
         goTo(0, false, true);
       });
@@ -5412,15 +5769,549 @@
 
         const queueBurst = (delay) => {
           ambientLoops.push(gsap.delayedCall(delay, () => {
-            if (THEMES[current]?.id !== 'finale') return;
+            if (THEMES[current]?.id !== 'finale' || preludeActive) return;
             spawnBurst(tW * (0.28 + Math.random() * 0.44), tH * (0.28 + Math.random() * 0.24), ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 34);
             queueBurst(4.2);
           }));
         };
         slideTL.add(() => { playSfx('celebration', 0.54, { minGap: 250 }); spawnBurst(tW * 0.34, tH * 0.38, ['#1ed760', '#ff6ad5', '#ffd400', '#f4f1ea'], 36); }, 0.22);
         slideTL.add(() => { playSfx('revelacion', 0.28, { minGap: 200 }); spawnBurst(tW * 0.66, tH * 0.38, ['#ff6ad5', '#ffd400', '#1ed760', '#f4f1ea'], 36); }, 0.42);
-        queueBurst(4.8);
+        slideTL.add(() => queueBurst(4.4), 0.48);
       }
+    }
+
+    // ── Spotify Wrapped Chapter Preludes (Setup -> Manual Reveal) ──
+    const preludeLayer = document.getElementById('prelude-layer');
+    const preArt = document.getElementById('pre-art');
+    const preTitle = document.getElementById('pre-title');
+    const preSub = document.getElementById('pre-sub');
+    const preNextWrap = document.getElementById('pre-next-wrap');
+    const preNextBtn = document.getElementById('pre-next-btn');
+    let preludeTL = null;
+    let preludeLoops = [];
+    const seenPreludes = new Set();
+
+    const PRELUDES = {
+      scale: {
+        mode: 'aurora',
+        tint: '#a7f3be',
+        c: ['#1ed760', '#7b61ff', '#38bdf8', '#c7ff4e'],
+        lines: ['Este año no se', 'quedaron callados.'],
+        sub: 'Vamos a ver hasta dónde llegaron.'
+      },
+      sprint: {
+        mode: 'ribbons',
+        tint: '#f4a393',
+        c: ['#38bdf8', '#1ed760', '#ffd400', '#ff5e3a'],
+        lines: ['Meses tranquilos…', 'y otros sin freno.'],
+        sub: 'Uno en especial rompió la gráfica.'
+      },
+      versus: {
+        mode: 'clash',
+        tint: '#f4f1ea',
+        c: ['#1ed760', '#ff6ad5', '#ffd400', '#1ed760'],
+        lines: ['Dos personas.', 'Un solo chat.'],
+        sub: 'Hora de ver quién manda en cada ronda.'
+      },
+      cards: {
+        mode: 'charms',
+        set: 'trophies',
+        tint: '#ffe082',
+        c: ['#ffd400', '#ff6ad5', '#1ed760', '#7b61ff'],
+        lines: ['Algunas cifras', 'merecen vitrina.'],
+        sub: 'Sus récords oficiales del 2026.'
+      },
+      pulse: {
+        mode: 'pulsewave',
+        tint: '#ffb38a',
+        c: ['#ff5e1a', '#ffd400', '#ff3d68', '#ff944d'],
+        lines: ['Un domingo el teclado', 'echó humo.'],
+        sub: 'No van a creer cuántos mensajes cayeron.'
+      },
+      clock: {
+        mode: 'orbits',
+        tint: '#c7b6ff',
+        c: ['#8b5cf6', '#ff6ad5', '#38bdf8', '#1ed760'],
+        lines: ['Cuando el mundo dormía,', 'ustedes seguían.'],
+        sub: 'Su chat tiene horario propio.'
+      },
+      words: {
+        mode: 'ribbons',
+        tint: '#ff9e8f',
+        c: ['#ff4632', '#ffd400', '#ff6ad5', '#f4f1ea'],
+        lines: ['Medio millón de', 'palabras después…'],
+        sub: 'Unas pocas terminaron mandando.'
+      },
+      emojis: {
+        mode: 'charms',
+        set: 'chemistry',
+        tint: '#b3a5ff',
+        c: ['#ff6ad5', '#7b61ff', '#1ed760', '#ffd400'],
+        lines: ['Ustedes y sus emojis', 'tuvieron química.'],
+        sub: 'Así se vio su aura visual en 2026.'
+      },
+      rituals: {
+        mode: 'aurora',
+        tint: '#9df0c6',
+        c: ['#1ed760', '#ffd400', '#0ea5e9', '#10b981'],
+        lines: ['Lo cotidiano también', 'hace historia.'],
+        sub: 'Y un mensaje cruzó una marca única.'
+      },
+      book: {
+        mode: 'ribbons',
+        tint: '#ffe27a',
+        c: ['#ffd400', '#ff5e1a', '#ff6ad5', '#1ed760'],
+        lines: ['Si imprimieran todo', 'lo que hablaron…'],
+        sub: 'Vayan haciendo espacio en la estantería.'
+      },
+      eco: {
+        mode: 'charms',
+        set: 'universe',
+        tint: '#9ad4ff',
+        c: ['#38bdf8', '#1ed760', '#ffd400', '#a855f7'],
+        lines: ['No fue solo una', 'conversación.'],
+        sub: 'Construyeron un universo alrededor.'
+      },
+      finale: {
+        mode: 'aurora',
+        tint: '#c4b8ff',
+        c: ['#7b61ff', '#1ed760', '#ff6ad5', '#ffd400'],
+        lines: ['310 días activos.', 'Un año irrepetible.'],
+        sub: 'Gracias por cada palabra, 2026.'
+      }
+    };
+
+    function charmSvg(kind, c, uid) {
+      const g1 = `pcg1_${uid}`, g2 = `pcg2_${uid}`;
+      const defs = `<defs>
+        <linearGradient id="${g1}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="${c[0]}"/>
+          <stop offset="34%" stop-color="${c[1]}"/>
+          <stop offset="68%" stop-color="${c[2]}"/>
+          <stop offset="100%" stop-color="${c[3]}"/>
+        </linearGradient>
+        <radialGradient id="${g2}" cx="32%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
+          <stop offset="28%" stop-color="${c[0]}" stop-opacity="0.85"/>
+          <stop offset="65%" stop-color="${c[1]}" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#141320" stop-opacity="0.98"/>
+        </radialGradient>
+      </defs>`;
+      if (kind === 'padlock') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M40 50 V34 a20 20 0 0 1 40 0 V50" fill="none" stroke="url(#${g1})" stroke-width="11" stroke-linecap="round"/>
+          <path d="M60 104 C28 84 18 68 18 52 C18 39 29 31 41 31 C49 31 56 36 60 42 C64 36 71 31 79 31 C91 31 102 39 102 52 C102 68 92 84 60 104 Z" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4.5"/>
+          <circle cx="60" cy="61" r="6.5" fill="#131316"/>
+          <path d="M56.5 64 L63.5 64 L65 80 L55 80 Z" fill="#131316"/>
+        </svg>`;
+      }
+      if (kind === 'clover') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <g fill="url(#${g2})" stroke="url(#${g1})" stroke-width="3.5">
+            <path d="M60 56 C46 38 30 16 50 12 C62 10 66 24 60 36 C70 20 88 22 86 38 C84 52 72 56 60 56 Z" transform="rotate(-12 60 56)"/>
+            <path d="M60 56 C44 48 16 40 16 62 C16 76 34 78 48 66 C34 80 42 96 58 92 C68 88 64 70 60 56 Z" transform="rotate(-8 60 56)"/>
+            <path d="M60 56 C76 48 104 42 104 64 C104 78 86 80 72 68 C84 82 78 96 64 90 C54 86 58 70 60 56 Z" transform="rotate(8 60 56)"/>
+          </g>
+          <path d="M60 58 Q56 88 44 108" fill="none" stroke="url(#${g1})" stroke-width="6.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (kind === 'cube') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <polygon points="60,12 104,36 60,60 16,36" fill="url(#${g1})" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+          <polygon points="16,36 60,60 60,108 16,84" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="3"/>
+          <polygon points="104,36 60,60 60,108 104,84" fill="url(#${g1})" fill-opacity="0.72" stroke="url(#${g1})" stroke-width="3"/>
+          <path d="M38 62 C33 56 26 60 28 67 C30 74 38 78 38 78 C38 78 46 74 48 67 C50 60 43 56 38 62 Z" fill="#131316"/>
+          <path d="M84 56 L76 72 H84 L79 88 L93 68 H84 Z" fill="#131316"/>
+        </svg>`;
+      }
+      if (kind === 'cherries') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M40 72 Q52 34 74 18 Q72 44 82 68" fill="none" stroke="url(#${g1})" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M74 18 Q94 14 96 28 Q82 32 74 18 Z" fill="url(#${g1})"/>
+          <circle cx="38" cy="82" r="24" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="3.5"/>
+          <circle cx="80" cy="80" r="25" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="3.5"/>
+          <ellipse cx="30" cy="73" rx="6" ry="3.5" transform="rotate(-30 30 73)" fill="#ffffff" fill-opacity="0.65"/>
+          <ellipse cx="72" cy="70" rx="7" ry="4" transform="rotate(-28 72 70)" fill="#ffffff" fill-opacity="0.65"/>
+        </svg>`;
+      }
+      if (kind === 'prismheart') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M60 102 C22 78 12 58 12 40 C12 24 25 14 39 14 C49 14 56 20 60 28 C64 20 71 14 81 14 C95 14 108 24 108 40 C108 58 98 78 60 102 Z" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4.5"/>
+          <path d="M60 32 L68 50 L86 58 L68 66 L60 84 L52 66 L34 58 L52 50 Z" fill="#131316" fill-opacity="0.72"/>
+        </svg>`;
+      }
+      if (kind === 'trophy') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M30 24 H90 V48 C90 68 77 80 60 80 C43 80 30 68 30 48 Z" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4"/>
+          <path d="M30 32 H16 C16 52 24 60 34 60 M90 32 H104 C104 52 96 60 86 60" fill="none" stroke="url(#${g1})" stroke-width="6" stroke-linecap="round"/>
+          <rect x="52" y="80" width="16" height="16" rx="3" fill="url(#${g1})"/>
+          <rect x="34" y="96" width="52" height="12" rx="6" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="3"/>
+          <path d="M60 36 L64 46 L74 47 L66 54 L68 64 L60 58 L52 64 L54 54 L46 47 L56 46 Z" fill="#131316" fill-opacity="0.75"/>
+        </svg>`;
+      }
+      if (kind === 'crown') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M16 86 L24 36 L48 58 L60 24 L72 58 L96 36 L104 86 Z" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4.5" stroke-linejoin="round"/>
+          <rect x="18" y="88" width="84" height="12" rx="6" fill="url(#${g1})"/>
+          <circle cx="60" cy="22" r="6" fill="${c[0]}"/>
+          <circle cx="24" cy="34" r="5" fill="${c[1]}"/>
+          <circle cx="96" cy="34" r="5" fill="${c[2]}"/>
+        </svg>`;
+      }
+      if (kind === 'star4') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M60 8 C64 42 78 56 112 60 C78 64 64 78 60 112 C56 78 42 64 8 60 C42 56 56 42 60 8 Z" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4"/>
+          <circle cx="60" cy="60" r="10" fill="#131316"/>
+        </svg>`;
+      }
+      if (kind === 'vinyl') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <circle cx="60" cy="60" r="48" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4"/>
+          <circle cx="60" cy="60" r="35" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+          <circle cx="60" cy="60" r="24" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+          <circle cx="60" cy="60" r="17" fill="url(#${g1})"/>
+          <circle cx="60" cy="60" r="5.5" fill="#131316"/>
+        </svg>`;
+      }
+      if (kind === 'medal') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M36 14 L54 52 H66 L84 14 H68 L60 34 L52 14 Z" fill="url(#${g1})"/>
+          <circle cx="60" cy="76" r="32" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4.5"/>
+          <path d="M60 58 L65 70 L78 71 L68 79 L71 91 L60 84 L49 91 L52 79 L42 71 L55 70 Z" fill="#131316" fill-opacity="0.8"/>
+        </svg>`;
+      }
+      if (kind === 'gamepad') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M28 42 H92 C104 42 110 58 106 78 C103 92 92 94 84 84 L74 74 H46 L36 84 C28 94 17 92 14 78 C10 58 16 42 28 42 Z" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4"/>
+          <path d="M34 52 V68 M26 60 H42" stroke="#131316" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="80" cy="56" r="4.5" fill="#131316"/>
+          <circle cx="90" cy="64" r="4.5" fill="#131316"/>
+        </svg>`;
+      }
+      if (kind === 'radio') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <path d="M30 42 A42 42 0 0 1 90 42 M42 54 A26 26 0 0 1 78 54" fill="none" stroke="url(#${g1})" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="60" cy="68" r="14" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4"/>
+          <path d="M60 82 L44 108 H76 Z" fill="url(#${g1})"/>
+        </svg>`;
+      }
+      if (kind === 'letter') {
+        return `<svg viewBox="0 0 120 120">${defs}
+          <rect x="14" y="28" width="92" height="64" rx="12" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="4"/>
+          <path d="M18 34 L60 66 L102 34" fill="none" stroke="#131316" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="64" r="9" fill="url(#${g1})"/>
+        </svg>`;
+      }
+      // planet
+      return `<svg viewBox="0 0 120 120">${defs}
+        <circle cx="60" cy="60" r="28" fill="url(#${g2})" stroke="url(#${g1})" stroke-width="3.5"/>
+        <ellipse cx="60" cy="60" rx="52" ry="16" transform="rotate(-24 60 60)" fill="none" stroke="url(#${g1})" stroke-width="7"/>
+        <circle cx="96" cy="34" r="6.5" fill="${c[2]}"/>
+      </svg>`;
+    }
+
+    function buildPreludeArt(cfg) {
+      const c = cfg.c || ['#1ed760', '#7b61ff', '#38bdf8', '#ffd400'];
+      if (cfg.mode === 'aurora') {
+        return `<div class="pre-aurora">
+          <div class="pre-plume p1"></div>
+          <div class="pre-plume p2"></div>
+          <div class="pre-plume p3"></div>
+          <div class="pre-plume p4"></div>
+        </div>
+        <div class="pre-aurora-wash"></div>`;
+      }
+      if (cfg.mode === 'ribbons') {
+        return `<svg class="pre-ribbons-svg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <filter id="preRibBlur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="16"/>
+            </filter>
+          </defs>
+          <g class="pre-rib-group pre-rib-top" filter="url(#preRibBlur)">
+            <path d="M -120 160 C 260 440, 880 420, 1340 40" fill="none" stroke="${c[3]}" stroke-width="118" stroke-linecap="round" opacity="0.62"/>
+            <path d="M -120 190 C 260 470, 880 450, 1340 70" fill="none" stroke="${c[1]}" stroke-width="76" stroke-linecap="round" opacity="0.88"/>
+            <path d="M -120 210 C 260 490, 880 470, 1340 90" fill="none" stroke="${c[0]}" stroke-width="44" stroke-linecap="round" opacity="0.96"/>
+            <path d="M -120 130 C 260 410, 880 390, 1340 10" fill="none" stroke="${c[2]}" stroke-width="34" stroke-linecap="round" opacity="0.85"/>
+          </g>
+          <g class="pre-rib-group pre-rib-bot" filter="url(#preRibBlur)">
+            <path d="M 180 1340 C 420 960, 860 760, 1340 680" fill="none" stroke="${c[3]}" stroke-width="110" stroke-linecap="round" opacity="0.66"/>
+            <path d="M 210 1360 C 450 980, 890 780, 1360 700" fill="none" stroke="${c[0]}" stroke-width="72" stroke-linecap="round" opacity="0.9"/>
+            <path d="M 235 1375 C 475 995, 915 795, 1380 715" fill="none" stroke="${c[1]}" stroke-width="40" stroke-linecap="round" opacity="0.95"/>
+            <path d="M 155 1320 C 395 940, 835 740, 1310 660" fill="none" stroke="${c[2]}" stroke-width="30" stroke-linecap="round" opacity="0.82"/>
+          </g>
+        </svg>`;
+      }
+      if (cfg.mode === 'charms') {
+        const sets = {
+          chemistry: ['padlock', 'prismheart', 'cube', 'clover', 'cherries'],
+          trophies:  ['crown', 'trophy', 'star4', 'medal', 'vinyl'],
+          universe:  ['letter', 'gamepad', 'planet', 'radio', 'vinyl']
+        };
+        const items = sets[cfg.set] || sets.chemistry;
+        const rots = [-14, 12, -8, 10, -11];
+        return `<div class="pre-charms">
+          <div class="pre-charm-glow g-top"></div>
+          <div class="pre-charm-glow g-bot"></div>
+          ${items.map((k, i) => `<div class="pre-charm slot-${i + 1}" data-rot="${rots[i]}">${charmSvg(k, c, `${cfg.set}_${i}`)}</div>`).join('')}
+        </div>`;
+      }
+      if (cfg.mode === 'clash') {
+        return `<div class="pre-clash">
+          <div class="pre-clash-half left"></div>
+          <div class="pre-clash-half right"></div>
+          <div class="pre-clash-beam"></div>
+        </div>`;
+      }
+      if (cfg.mode === 'pulsewave') {
+        return `<div class="pre-aurora" style="height:40%;bottom:-12%;opacity:0.75">
+          <div class="pre-plume p2"></div>
+          <div class="pre-plume p3"></div>
+        </div>
+        <svg class="pre-pulse-svg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <filter id="prePlsGlow" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="8"/>
+            </filter>
+          </defs>
+          <g filter="url(#prePlsGlow)">
+            <circle class="pre-pulse-ring r1" cx="600" cy="600" r="240" fill="none" stroke="${c[0]}" stroke-width="18" opacity="0.55"/>
+            <circle class="pre-pulse-ring r2" cx="600" cy="600" r="380" fill="none" stroke="${c[1]}" stroke-width="12" opacity="0.46"/>
+            <circle class="pre-pulse-ring r3" cx="600" cy="600" r="520" fill="none" stroke="${c[2]}" stroke-width="14" opacity="0.38"/>
+          </g>
+        </svg>`;
+      }
+      // orbits (midnight clock)
+      return `<svg class="pre-orbit-svg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <filter id="preOrbBlur" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="10"/>
+          </filter>
+        </defs>
+        <g filter="url(#preOrbBlur)">
+          <ellipse class="pre-orbit-el o1" cx="600" cy="600" rx="540" ry="260" transform="rotate(-24 600 600)" fill="none" stroke="${c[0]}" stroke-width="24" opacity="0.62"/>
+          <ellipse class="pre-orbit-el o2" cx="600" cy="600" rx="490" ry="210" transform="rotate(18 600 600)" fill="none" stroke="${c[1]}" stroke-width="18" opacity="0.54"/>
+          <ellipse class="pre-orbit-el o3" cx="600" cy="600" rx="640" ry="340" transform="rotate(-8 600 600)" fill="none" stroke="${c[2]}" stroke-width="12" opacity="0.4"/>
+          <circle class="pre-orbit-el dot1" cx="210" cy="280" r="26" fill="${c[1]}" opacity="0.82"/>
+          <circle class="pre-orbit-el dot2" cx="980" cy="860" r="34" fill="${c[0]}" opacity="0.78"/>
+          <circle class="pre-orbit-el dot3" cx="940" cy="240" r="18" fill="${c[3]}" opacity="0.72"/>
+        </g>
+      </svg>`;
+    }
+
+    function killPreludeLoops() {
+      preludeLoops.forEach((tw) => { try { tw.kill(); } catch (_) {} });
+      preludeLoops = [];
+    }
+
+    function cancelPreludeInstant() {
+      if (preludeTL) { preludeTL.kill(); preludeTL = null; }
+      killPreludeLoops();
+      gsap.killTweensOf([preludeLayer, preArt, preTitle, preSub, preNextWrap]);
+      preludeActive = false;
+      preludeDismissing = false;
+      if (preludeLayer) {
+        preludeLayer.classList.remove('is-open');
+        preludeLayer.setAttribute('aria-hidden', 'true');
+        gsap.set(preludeLayer, { opacity: 0, clearProps: 'transform' });
+      }
+      if (app) app.classList.remove('is-prelude');
+      if (preArt) preArt.innerHTML = '';
+    }
+
+    function preparePrelude(idx) {
+      const id = THEMES[idx]?.id;
+      const cfg = PRELUDES[id];
+      if (!cfg || !preludeLayer) return;
+
+      if (preludeTL) { preludeTL.kill(); preludeTL = null; }
+      killPreludeLoops();
+      preludeDismissing = false;
+      preludeActive = true;
+
+      const c = cfg.c || ['#1ed760', '#7b61ff', '#38bdf8', '#ffd400'];
+      preludeLayer.style.setProperty('--pre-tint', cfg.tint);
+      preludeLayer.style.setProperty('--pre-c1', c[0]);
+      preludeLayer.style.setProperty('--pre-c2', c[1]);
+      preludeLayer.style.setProperty('--pre-c3', c[2]);
+      preludeLayer.style.setProperty('--pre-c4', c[3]);
+      app.style.setProperty('--pre-accent', cfg.tint);
+      app.classList.add('is-prelude');
+
+      preArt.innerHTML = buildPreludeArt(cfg);
+      preTitle.innerHTML = cfg.lines.map((l) => `<span class="pre-line-mask"><span class="pre-line">${esc(l)}</span></span>`).join('');
+      preSub.textContent = cfg.sub;
+
+      preludeLayer.classList.add('is-open');
+      preludeLayer.setAttribute('aria-hidden', 'false');
+      gsap.set(preludeLayer, { opacity: 1 });
+      gsap.set(preArt, { scale: 1, opacity: 1, clearProps: 'transform' });
+      gsap.set('#pre-stage', { y: 0, scale: 1, opacity: 1 });
+      gsap.set(preTitle.querySelectorAll('.pre-line'), { yPercent: reduced ? 0 : 108, opacity: 0 });
+      gsap.set(preSub, { y: reduced ? 0 : 16, opacity: 0 });
+      gsap.set(preNextWrap, { y: reduced ? 0 : 16, scale: reduced ? 1 : 0.94, opacity: 0 });
+    }
+
+    function playPreludeEntrance(idx) {
+      const id = THEMES[idx]?.id;
+      const cfg = PRELUDES[id];
+      if (!cfg || !preludeActive) return;
+
+      const lines = preTitle.querySelectorAll('.pre-line');
+      if (reduced) {
+        preludeTL = gsap.timeline();
+        preludeTL
+          .to(lines, { opacity: 1, duration: 0.24, ease: 'power2.out' }, 0)
+          .to(preSub, { opacity: 0.88, duration: 0.24, ease: 'power2.out' }, 0.06)
+          .to(preNextWrap, { opacity: 1, duration: 0.24, ease: 'power2.out' }, 0.12);
+        return;
+      }
+
+      playSfx('flyin', 0.18, { minGap: 140, key: 'pre_in' });
+      preludeTL = gsap.timeline();
+      preludeTL
+        .to(lines, { yPercent: 0, opacity: 1, duration: 0.66, stagger: 0.09, ease: 'power4.out' }, 0.04)
+        .to(preSub, { y: 0, opacity: 0.88, duration: 0.54, ease: 'power3.out' }, 0.22)
+        .to(preNextWrap, { y: 0, scale: 1, opacity: 1, duration: 0.48, ease: 'power3.out', clearProps: 'transform' }, 0.36);
+
+      if (cfg.mode === 'aurora') {
+        const au = preArt.querySelector('.pre-aurora');
+        const plumes = preArt.querySelectorAll('.pre-plume');
+        if (au) preludeTL.fromTo(au, { yPercent: 28, scale: 0.94, opacity: 0 }, { yPercent: 0, scale: 1, opacity: 1, duration: 0.92, ease: 'power3.out' }, 0);
+        preludeTL.add(() => {
+          plumes.forEach((p, i) => {
+            preludeLoops.push(gsap.to(p, {
+              x: i % 2 === 0 ? 22 : -22,
+              y: -14 - i * 3,
+              scaleY: 1.08,
+              duration: 3.4 + i * 0.55,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            }));
+          });
+        }, 0.65);
+      } else if (cfg.mode === 'ribbons') {
+        const topR = preArt.querySelector('.pre-rib-top');
+        const botR = preArt.querySelector('.pre-rib-bot');
+        if (topR) preludeTL.fromTo(topR, { x: -48, y: -36, scale: 0.92, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out' }, 0);
+        if (botR) preludeTL.fromTo(botR, { x: 48, y: 36, scale: 0.92, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out' }, 0.08);
+        preludeTL.add(() => {
+          if (topR) preludeLoops.push(gsap.to(topR, { y: 18, x: 14, rotation: 2.2, duration: 4.8, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          if (botR) preludeLoops.push(gsap.to(botR, { y: -16, x: -14, rotation: -2.2, duration: 5.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        }, 0.72);
+      } else if (cfg.mode === 'charms') {
+        const charms = preArt.querySelectorAll('.pre-charm');
+        charms.forEach((ch, i) => {
+          const rot = Number(ch.dataset.rot) || 0;
+          preludeTL.fromTo(
+            ch,
+            { scale: 0.86, y: i < 3 ? -26 : 26, rotation: rot + (i % 2 === 0 ? -12 : 12), opacity: 0 },
+            { scale: 1, y: 0, rotation: rot, opacity: 1, duration: 0.72, ease: 'back.out(1.45)' },
+            0.04 + i * 0.06
+          );
+        });
+        preludeTL.add(() => {
+          charms.forEach((ch, i) => {
+            const rot = Number(ch.dataset.rot) || 0;
+            preludeLoops.push(gsap.to(ch, {
+              y: i % 2 === 0 ? -12 : 11,
+              rotation: rot + (i % 2 === 0 ? 5 : -5),
+              duration: 3.1 + i * 0.45,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            }));
+          });
+        }, 0.75);
+      } else if (cfg.mode === 'clash') {
+        const l = preArt.querySelector('.pre-clash-half.left');
+        const r = preArt.querySelector('.pre-clash-half.right');
+        const b = preArt.querySelector('.pre-clash-beam');
+        if (l) preludeTL.fromTo(l, { xPercent: -24, opacity: 0 }, { xPercent: 0, opacity: 0.62, duration: 0.82, ease: 'power3.out' }, 0);
+        if (r) preludeTL.fromTo(r, { xPercent: 24, opacity: 0 }, { xPercent: 0, opacity: 0.62, duration: 0.82, ease: 'power3.out' }, 0);
+        if (b) preludeTL.fromTo(b, { scaleY: 0.88, opacity: 0 }, { scaleY: 1, opacity: 0.6, duration: 0.7, ease: 'power3.out' }, 0.14);
+        preludeTL.add(() => {
+          if (l) preludeLoops.push(gsap.to(l, { xPercent: 6, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          if (r) preludeLoops.push(gsap.to(r, { xPercent: -6, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          if (b) preludeLoops.push(gsap.to(b, { opacity: 0.25, duration: 1.8, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        }, 0.7);
+      } else if (cfg.mode === 'pulsewave') {
+        const rings = preArt.querySelectorAll('.pre-pulse-ring');
+        preludeTL.fromTo(rings, { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 0.48, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0);
+        preludeTL.add(() => {
+          rings.forEach((rg, i) => {
+            preludeLoops.push(gsap.to(rg, {
+              scale: 1.09,
+              opacity: 0.22,
+              duration: 1.45 + i * 0.25,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut'
+            }));
+          });
+        }, 0.7);
+      } else if (cfg.mode === 'orbits') {
+        const els = preArt.querySelectorAll('.pre-orbit-el');
+        preludeTL.fromTo(els, { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 0.62, duration: 0.88, stagger: 0.06, ease: 'power3.out' }, 0);
+        preludeTL.add(() => {
+          const o1 = preArt.querySelector('.o1'), o2 = preArt.querySelector('.o2');
+          if (o1) preludeLoops.push(gsap.to(o1, { rotation: 6, scale: 1.04, duration: 5.5, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+          if (o2) preludeLoops.push(gsap.to(o2, { rotation: -6, scale: 0.96, duration: 6.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
+        }, 0.75);
+      }
+    }
+
+    function dismissPrelude() {
+      if (!preludeActive || preludeDismissing) return;
+      preludeDismissing = true;
+      preludeActive = false;
+      const curId = THEMES[current]?.id;
+      if (curId) seenPreludes.add(curId);
+
+      if (preludeTL) { preludeTL.kill(); preludeTL = null; }
+      killPreludeLoops();
+      app.classList.remove('is-prelude');
+      updateMusicFocusForSlide(current);
+      playSfx('revelacion', 0.34, { minGap: 90, key: 'pre_rev' });
+
+      const activeSlide = document.querySelector(`.slide[data-idx="${current}"]`);
+      const finish = () => {
+        preludeDismissing = false;
+        preludeLayer.classList.remove('is-open');
+        preludeLayer.setAttribute('aria-hidden', 'true');
+        preArt.innerHTML = '';
+      };
+
+      if (reduced) {
+        if (activeSlide) gsap.set(activeSlide, { x: 0, scale: 1, opacity: 1, clearProps: 'transform' });
+        if (slideTL) slideTL.play(0);
+        preludeTL = gsap.timeline({ onComplete: finish });
+        preludeTL.to(preludeLayer, { opacity: 0, duration: 0.22, ease: 'power2.out' }, 0);
+        return;
+      }
+
+      preludeTL = gsap.timeline({ onComplete: finish });
+      preludeTL
+        .to(['#pre-stage', preNextWrap], { y: -14, scale: 1.03, opacity: 0, duration: 0.24, ease: 'power3.in' }, 0)
+        .to(preArt, { scale: 1.12, opacity: 0, duration: 0.36, ease: 'power2.out' }, 0.04)
+        .add(() => {
+          if (slideTL) slideTL.play(0);
+          if (activeSlide) gsap.to(activeSlide, { x: 0, scale: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform' });
+        }, 0.10)
+        .to(preludeLayer, { opacity: 0, duration: 0.34, ease: 'power2.out' }, 0.12);
+    }
+
+    if (preNextBtn) {
+      const fineHovPre = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (fineHovPre) preNextBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'pre_hov' }));
+      preNextBtn.addEventListener('click', (e) => { e.stopPropagation(); dismissPrelude(); });
+    }
+    if (preludeLayer) {
+      preludeLayer.addEventListener('click', (e) => {
+        if (!preludeActive || e.target.closest('button, a')) return;
+        dismissPrelude();
+      });
     }
 
     function applyTheme(idx) {
@@ -5449,6 +6340,7 @@
       if (!DATA || nextIdx < 0 || nextIdx >= THEMES.length) return;
       if (nextIdx === current && wipeTarget === null && !instant) return;
       if (!instant && !bgmStarted && !muted && !gateOpen && nextIdx > 0) startAudio(nextIdx);
+      if (preludeActive || preludeDismissing) cancelPreludeInstant();
 
       const wipeLayer = document.getElementById('wipe-layer');
       const circle = document.getElementById('wipe-circle');
@@ -5479,6 +6371,9 @@
       const nextEl = document.querySelector(`.slide[data-idx="${nextIdx}"]`);
       if (!nextEl) return;
 
+      const nextId = THEMES[nextIdx]?.id;
+      const usePrelude = !instant && dir > 0 && Boolean(PRELUDES[nextId]) && !seenPreludes.has(nextId);
+
       const swap = (startPaused) => {
         if (prevEl && prevEl !== nextEl) {
           prevEl.classList.remove('is-active');
@@ -5486,27 +6381,36 @@
         }
         nextEl.classList.add('is-active');
         current = nextIdx;
+        if (usePrelude) preparePrelude(current);
         applyTheme(current);
-        if (!instant && !reduced) {
+        if (usePrelude && !reduced) {
+          gsap.set(nextEl, { x: 0, scale: 0.96, opacity: 1 });
+        } else if (!instant && !reduced) {
           gsap.set(nextEl, { x: dir * 56, scale: 0.955, opacity: 1 });
         } else {
           gsap.set(nextEl, { clearProps: 'transform,opacity' });
         }
-        enterSlide(current, startPaused);
+        enterSlide(current, startPaused || usePrelude);
       };
 
       const revealSlide = () => {
+        if (usePrelude) {
+          playPreludeEntrance(current);
+          return;
+        }
         if (slideTL) slideTL.play(0);
         gsap.to(nextEl, { x: 0, scale: 1, duration: 0.68, ease: 'power3.out', clearProps: 'transform' });
       };
 
       if (instant || reduced) {
         wipeLayer.style.visibility = 'hidden';
-        swap(false);
+        swap(usePrelude);
+        if (usePrelude) playPreludeEntrance(current);
         return;
       }
 
       const th = THEMES[nextIdx];
+      const preCfg = usePrelude ? PRELUDES[nextId] : null;
       wipeTarget = nextIdx;
       wipeLayer.style.visibility = 'visible';
       if (!silentSfx) {
@@ -5517,7 +6421,7 @@
       if (th.wipe === 'circle') {
         bandsWrap.style.display = 'none';
         circle.style.display = 'block';
-        circle.style.background = th.bg;
+        circle.style.background = usePrelude ? '#131316' : th.bg;
         circle.style.left = dir > 0 ? '82%' : '18%';
         circle.style.top = '50%';
         gsap.set(circle, { xPercent: -50, yPercent: -50, scale: 0.02, opacity: 1 });
@@ -5541,7 +6445,9 @@
       } else {
         circle.style.display = 'none';
         bandsWrap.style.display = 'flex';
-        bands.forEach((b, i) => { b.style.background = i % 2 === 0 ? th.bg : th.accent; });
+        bands.forEach((b, i) => {
+          b.style.background = usePrelude ? (i % 2 === 0 ? '#131316' : preCfg.tint) : (i % 2 === 0 ? th.bg : th.accent);
+        });
         const ordered = dir > 0 ? bands.slice().reverse() : bands;
         gsap.set(ordered, { yPercent: dir > 0 ? 112 : -112 });
 
@@ -5566,6 +6472,16 @@
 
     // ── Navigation (PC: edge chevrons + keyboard arrows; Mobile: touch swipe + edge taps) ──
     const stepBy = (delta) => {
+      if (preludeDismissing) return;
+      if (preludeActive) {
+        if (delta > 0) {
+          dismissPrelude();
+        } else if (delta < 0) {
+          cancelPreludeInstant();
+          goTo(current - 1);
+        }
+        return;
+      }
       const base = wipeTarget !== null ? wipeTarget : current;
       const target = base + delta;
       if (!bgmStarted && !muted && !gateOpen && target > 0 && target < THEMES.length) {
@@ -5717,6 +6633,7 @@
       if (window.GamepadLite28E) {
         window.GamepadLite28E.init({
           getPrompts: (g) => {
+            if (preludeActive) return [{ key: g.confirm, label: 'Siguiente' }, { key: g.l1r1, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
             const id = THEMES[current]?.id;
             if (id === 'cards') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Siguiente' }, { key: g.back, label: 'Salir' }];
             if (id === 'versus') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ronda' }, { key: g.back, label: 'Salir' }];
@@ -5727,26 +6644,28 @@
           },
           onAction: (action, api) => {
             const id = THEMES[current]?.id;
-            if (action === 'l1') { goTo(current - 1); api.pulse(20, 0.16, 0.08); }
-            else if (action === 'r1') { goTo(current + 1); api.pulse(20, 0.16, 0.08); }
+            if (action === 'l1') { stepBy(-1); api.pulse(20, 0.16, 0.08); }
+            else if (action === 'r1') { stepBy(1); api.pulse(20, 0.16, 0.08); }
             else if (action === 'alt1') { toggleMute(); api.pulse(22, 0.18, 0.08); }
             else if (action === 'confirm') {
+              if (preludeActive) { dismissPrelude(); api.pulse(26, 0.22, 0.1); return; }
               if (id === 'intro') { startAudio(1); goTo(1); }
               else if (id === 'cards') flipCard();
               else if (id === 'pulse') triggerPulseWave(true);
               else if (id === 'rituals') document.getElementById('rit-plaque')?.click();
-              else if (id === 'finale') goTo(0);
+              else if (id === 'finale') { seenPreludes.clear(); goTo(0); }
               api.pulse(28, 0.24, 0.12);
             } else if (action === 'back') { window.location.href = 'index.html'; }
           },
           onNav: (dx, _, api) => {
             if (dx === 0) return;
+            if (preludeActive) { stepBy(dx); api.pulse(20, 0.16, 0.08); return; }
             const id = THEMES[current]?.id;
             if (id === 'cards') { cycleCard(dx); api.pulse(18, 0.14, 0.08); }
             else if (id === 'versus') { selectVersusRound(vsIdx + dx, true); api.pulse(18, 0.14, 0.08); }
             else if (id === 'pulse') { selectPulseMode(plsIdx + dx, true); api.pulse(18, 0.14, 0.08); }
             else if (id === 'rituals') { selectRitual(ritIdx + dx, true); api.pulse(18, 0.14, 0.08); }
-            else { goTo(current + dx); api.pulse(20, 0.16, 0.08); }
+            else { stepBy(dx); api.pulse(20, 0.16, 0.08); }
           },
           onScroll: (vy) => {
             if (THEMES[current]?.id === 'receipt') {
