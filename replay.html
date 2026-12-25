@@ -1744,60 +1744,27 @@
       display: inline-block;
       will-change: transform, opacity;
     }
-    .fin-actions {
+    .fin-note {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      margin-top: 14px;
-    }
-    .fin-btn {
-      position: relative;
-      overflow: hidden;
-      height: 54px;
-      min-width: 196px;
-      padding: 0 28px;
-      border-radius: 8px;
-      font: 900 12px/1 var(--font-sans);
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 10px;
-      cursor: pointer;
-      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease;
+      margin-top: 12px;
+      max-width: 34ch;
     }
-    .fin-btn svg {
-      transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
-      flex-shrink: 0;
+    .fin-quote {
+      font: 600 clamp(1.02rem, 2.2vw, 1.32rem)/1.42 var(--font-sans);
+      letter-spacing: -0.02em;
+      color: rgba(244, 241, 234, 0.86);
+      text-wrap: balance;
+      will-change: transform, opacity;
     }
-    .fin-btn.primary {
-      background: #f4f1ea;
-      color: #0a0a0a;
-      border: 2px solid #0a0a0a;
-      box-shadow: 6px 6px 0 #1ed760;
-    }
-    .fin-btn.secondary {
-      background: #101014;
-      color: #f4f1ea;
-      border: 2px solid #f4f1ea;
-      box-shadow: 6px 6px 0 #ff6ad5;
-    }
-    .fin-btn-sheen {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 22%, rgba(30, 215, 96, 0.4) 50%, transparent 78%);
-      transform: translateX(-115%);
-      pointer-events: none;
-    }
-    .fin-btn.primary:active {
-      transform: translate(3px, 3px) scale(0.97);
-      box-shadow: 2px 2px 0 #1ed760;
-    }
-    .fin-btn.secondary:active {
-      transform: translate(3px, 3px) scale(0.97);
-      box-shadow: 2px 2px 0 #ff6ad5;
+    .fin-sig {
+      font: 500 clamp(0.95rem, 1.8vw, 1.12rem)/1 var(--font-serif);
+      font-style: italic;
+      color: #1ed760;
+      letter-spacing: 0.01em;
+      will-change: transform, opacity;
     }
 
     /* ── Minimal Bare Edge Chevrons (no heavy pills or boxes!) ── */
@@ -2627,10 +2594,6 @@
       .eco-tile:hover { transform: translate(-2px, -3px) rotate(0deg) scale(1.03); }
       .eco-track:hover { transform: translateX(6px); background-color: rgba(244, 241, 234, 0.045); }
       .eco-track:hover .eco-track-arrow { color: var(--tr-col, #1ed760); transform: translateX(3px); }
-      .fin-btn.primary:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1ed760; }
-      .fin-btn.primary:hover svg { transform: rotate(-180deg); }
-      .fin-btn.secondary:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #ff6ad5; }
-      .fin-btn.secondary:hover svg { transform: translateX(4px); }
     }
 
     @media (max-width: 720px) {
@@ -2686,8 +2649,7 @@
       .fin-spark.sp1 { top: 14%; left: 10%; }
       .fin-spark.sp2 { bottom: 20%; right: 10%; }
       .fin-spark.sp3, .fin-spark.sp4 { display: none; }
-      .fin-actions { gap: 14px; width: 100%; max-width: 300px; flex-direction: column; }
-      .fin-btn { width: 100%; min-width: 0; height: 50px; }
+      .fin-note { max-width: 28ch; margin-top: 8px; }
       .hof-wrap { grid-template-columns: 1fr; gap: 14px; }
       .hof-rail { flex-direction: row; overflow-x: auto; border-top: none; border-bottom: 1.5px solid #0a0a0a; scrollbar-width: none; }
       .hof-rail::-webkit-scrollbar { display: none; }
@@ -4606,16 +4568,9 @@
               <span class="fin-hl fin-highlight" id="fin-highlight">un 2026</span>
               <span class="k-mask"><span class="k-line" style="font-size:clamp(2.7rem,8.4vw,5.4rem);font-weight:900;letter-spacing:-0.055em;">inolvidable</span></span>
             </div>
-            <div class="fin-actions" id="fin-actions">
-              <button type="button" class="fin-btn primary" id="btn-restart">
-                <span class="fin-btn-sheen" id="fin-btn-sheen"></span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
-                Ver otra vez
-              </button>
-              <button type="button" class="fin-btn secondary" id="btn-exit-home">
-                Ir a 28E
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </button>
+            <div class="fin-note" id="fin-note">
+              <p class="fin-quote">${fmt(d.totals.messages)} mensajes después, lo mejor sigue siendo lo que viene.</p>
+              <span class="fin-sig">Charles &amp; Yaire · 28E</span>
             </div>
           </div>
         </section>
@@ -4710,19 +4665,6 @@
         e.stopPropagation();
         playSfx('slideralto', 0.34);
         playSprintSVG();
-      });
-      const restartBtn = document.getElementById('btn-restart');
-      const exitBtn = document.getElementById('btn-exit-home');
-      if (fineHover && restartBtn) restartBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'fin_hov' }));
-      if (fineHover && exitBtn) exitBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'fin_hov' }));
-      restartBtn.addEventListener('click', () => {
-        seenPreludes.clear();
-        playSfx('entry', 0.46);
-        goTo(0, false, true);
-      });
-      exitBtn.addEventListener('click', () => {
-        playSfx('sliderbajo', 0.4);
-        setTimeout(() => { window.location.href = 'index.html'; }, 120);
       });
 
       // Slide 15: Revive tu Replay bento hub events
@@ -5919,7 +5861,7 @@
         }
         if (id === 'finale') {
           gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50 });
-          gsap.set('#fin-highlight, #fin-actions button, .fin-spark', { opacity: 1 });
+          gsap.set('#fin-highlight, #fin-note .fin-quote, #fin-note .fin-sig, .fin-spark', { opacity: 1 });
         }
         return;
       }
@@ -6091,11 +6033,10 @@
         slideTL.fromTo('#fin-disc-2', { scale: 0.84, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.78, ease: 'power3.out' }, 0.1);
         slideTL.fromTo('#fin-highlight', { rotate: -9, scale: 0.88, y: 18, opacity: 0 }, { rotate: -2.5, scale: 1, y: 0, opacity: 1, duration: 0.66, ease: 'back.out(1.6)' }, 0.14);
         slideTL.fromTo(slide.querySelectorAll('.fin-spark'), { scale: 0.68, opacity: 0, rotate: -35 }, { scale: 1, opacity: 1, rotate: 0, duration: 0.62, stagger: 0.08, ease: 'back.out(1.65)' }, 0.24);
-        slideTL.fromTo(slide.querySelectorAll('#fin-actions .fin-btn'), { y: 22, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.52, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' }, 0.36);
+        slideTL.fromTo(slide.querySelectorAll('#fin-note .fin-quote, #fin-note .fin-sig'), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.56, stagger: 0.1, ease: 'power3.out' }, 0.36);
 
         ambientLoops.push(gsap.to('#fin-disc', { rotation: -360, duration: 36, ease: 'none', repeat: -1 }));
         ambientLoops.push(gsap.to('#fin-disc-2', { rotation: 360, duration: 24, ease: 'none', repeat: -1 }));
-        ambientLoops.push(gsap.to('#fin-btn-sheen', { xPercent: 240, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.4 }));
         slideTL.add(() => {
           ambientLoops.push(gsap.to('#fin-slab', { y: -12, rotation: 10.5, duration: 4.4, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
           ambientLoops.push(gsap.to('#fin-arc', { x: -16, y: 12, scale: 1.03, duration: 5.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
@@ -7014,7 +6955,7 @@
             if (id === 'versus') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ronda' }, { key: g.back, label: 'Salir' }];
             if (id === 'pulse') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Pulsar' }, { key: g.back, label: 'Salir' }];
             if (id === 'rituals') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ritual' }, { key: g.confirm, label: 'Celebrar' }, { key: g.back, label: 'Salir' }];
-            if (id === 'finale') return [{ key: g.confirm, label: 'Repetir' }, { key: g.dpadLR, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
+            if (id === 'finale') return [{ key: g.confirm, label: 'Siguiente' }, { key: g.dpadLR, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
             if (id === 'revive') return [{ key: g.dpadLR, label: 'Explorar' }, { key: g.confirm, label: 'Repetir' }, { key: g.l1r1, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
             return [{ key: g.dpadLR, label: 'Capítulo' }, { key: g.alt1, label: 'Audio' }, { key: g.back, label: 'Salir' }];
           },
@@ -7029,7 +6970,8 @@
               else if (id === 'cards') flipCard();
               else if (id === 'pulse') triggerPulseWave(true);
               else if (id === 'rituals') document.getElementById('rit-plaque')?.click();
-              else if (id === 'finale' || id === 'revive') { seenPreludes.clear(); goTo(0); }
+              else if (id === 'finale') { stepBy(1); }
+              else if (id === 'revive') { seenPreludes.clear(); goTo(0); }
               api.pulse(28, 0.24, 0.12);
             } else if (action === 'back') { window.location.href = 'index.html'; }
           },
