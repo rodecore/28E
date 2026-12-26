@@ -4480,6 +4480,8 @@
       colors: 'sounds/colors.wav',
       scroll: 'sounds/scroll.wav',
       flyin: 'sounds/flyin.wav',
+      flyout: 'sounds/flyout.wav',
+      navegarcarta: 'sounds/navegarcarta.mp3',
       launch: 'sounds/activity_launch.mp3'
     };
     const sfxBuffers = new Map();
@@ -6529,11 +6531,18 @@
         const isMob = window.innerWidth <= 720;
         const flipNorm = Math.max(0, Math.min(1, st.flip / 180));
         const arc = Math.sin(flipNorm * Math.PI);
-        const liftY = st.y - arc * 16 + (st.pressed ? 3 : 0);
+        const arcSq = arc * arc;
+        // Realistic physical wrist-flick arc: lifts off desk, banks diagonally mid-turn, settles flat
+        const liftY = st.y - arc * 26 + (st.pressed ? 3.5 : 0);
+        const liftZ = arc * 56;
+        const bankX = arc * 7.5 * (st.flipDir || 1);
+        const bankZ = arc * 4.8 * (st.idx === 0 ? -1 : 1) * (st.flipDir || 1);
+        const totalX = st.rx + bankX;
         const totalY = st.flip + st.ry;
+        const totalZ = st.rz + bankZ;
         const crispAtRest = settled && Math.abs(st.rx) < 0.04 && Math.abs(st.ry) < 0.04 && (Math.abs(st.flip) < 0.05 || Math.abs(st.flip - 180) < 0.05);
 
-        if (crispAtRest && !st.hovered) {
+        if (crispAtRest && !st.hovered && !st.pressed) {
           // Exact pixel-crisp resting transform (zero sub-pixel 3D perspective blur!)
           const restFan = (isMob || st.flipped) ? 0 : st.baseFan;
           if (st.flipped) {
@@ -6544,23 +6553,28 @@
           st.slot.classList.remove('is-moving');
         } else {
           st.slot.classList.add('is-moving');
+          const pressScale = st.pressed ? 0.986 : 1;
+          const scStr = pressScale < 1 ? ` scale(${pressScale})` : '';
           st.flipper.style.transform =
-            `perspective(1150px) translate3d(0px, ${liftY.toFixed(2)}px, 0px) rotateZ(${st.rz.toFixed(3)}deg) rotateX(${st.rx.toFixed(3)}deg) rotateY(${totalY.toFixed(3)}deg)`;
+            `perspective(1150px) translate3d(0px, ${liftY.toFixed(2)}px, ${liftZ.toFixed(1)}px) rotateZ(${totalZ.toFixed(3)}deg) rotateX(${totalX.toFixed(3)}deg) rotateY(${totalY.toFixed(3)}deg)${scStr}`;
         }
 
-        // Light-accurate glare (front normal, back X-mirrored so light tracks the actual cursor!)
-        st.flipper.style.setProperty('--mx', `${st.mx.toFixed(1)}%`);
+        // Light-accurate glare sweeping across the turning edge + mirrored on paper back
+        const sweepMx = st.mx + (flipNorm - 0.5) * arc * 42;
+        st.flipper.style.setProperty('--mx', `${Math.max(0, Math.min(100, sweepMx)).toFixed(1)}%`);
         st.flipper.style.setProperty('--my', `${st.my.toFixed(1)}%`);
-        st.flipper.style.setProperty('--bmx', `${(100 - st.mx).toFixed(1)}%`);
+        st.flipper.style.setProperty('--bmx', `${Math.max(0, Math.min(100, 100 - sweepMx)).toFixed(1)}%`);
         st.flipper.style.setProperty('--bmy', `${st.my.toFixed(1)}%`);
-        st.flipper.style.setProperty('--glare-op', (st.glare + arc * 0.35).toFixed(3));
+        st.flipper.style.setProperty('--glare-op', (st.glare + arc * 0.42).toFixed(3));
 
-        // Physically reactive directional cast shadow
+        // Physically reactive directional cast shadow (spreads & softens dramatically in mid-air)
         if (st.shadow) {
-          const sx = (-st.ry * 1.45).toFixed(1);
-          const sy = (18 + st.rx * 1.15 - liftY * 0.65).toFixed(1);
-          const op = Math.max(0.28, Math.min(0.78, 0.58 - liftY * 0.008 - arc * 0.14)).toFixed(3);
-          st.shadow.style.transform = `translate3d(${sx}px, ${sy}px, 0px)`;
+          const sx = (-st.ry * 1.45 - bankZ * 1.6).toFixed(1);
+          const sy = (18 + st.rx * 1.15 - liftY * 0.72 + arc * 14).toFixed(1);
+          const shScaleX = (1 - arcSq * 0.36).toFixed(3);
+          const shScaleY = (1 + arc * 0.08).toFixed(3);
+          const op = Math.max(0.22, Math.min(0.76, 0.58 - liftY * 0.006 - arc * 0.24)).toFixed(3);
+          st.shadow.style.transform = `translate3d(${sx}px, ${sy}px, 0px) scale(${shScaleX}, ${shScaleY})`;
           st.shadow.style.opacity = op;
         }
 
@@ -6583,7 +6597,7 @@
           [st.ry, st.vry] = stepSpring(st.ry, st.vry, st.try, 210, 21, dt);
           [st.rz, st.vrz] = stepSpring(st.rz, st.vrz, st.trz, 165, 19, dt);
           [st.y, st.vy] = stepSpring(st.y, st.vy, st.ty, 175, 19, dt);
-          [st.flip, st.vflip] = stepSpring(st.flip, st.vflip, st.tflip, 128, 17.5, dt);
+          [st.flip, st.vflip] = stepSpring(st.flip, st.vflip, st.tflip, 142, 18.8, dt);
           const lLerp = 1 - Math.exp(-dt * 14);
           st.mx += (st.tmx - st.mx) * lLerp;
           st.my += (st.tmy - st.my) * lLerp;
@@ -6641,7 +6655,7 @@
           ry: 0, vry: 0, try: 0,
           rz: baseFan, vrz: 0, trz: baseFan,
           y: 0, vy: 0, ty: 0,
-          flip: 0, vflip: 0, tflip: 0,
+          flip: 0, vflip: 0, tflip: 0, flipDir: 1,
           mx: 50, tmx: 50, my: 24, tmy: 24,
           glare: 0.28, tglare: 0.28
         };
@@ -6681,18 +6695,20 @@
 
         const toggleFlip = () => {
           st.flipped = !st.flipped;
+          st.flipDir = st.flipped ? 1 : -1;
           slot.classList.toggle('is-flipped', st.flipped);
           st.tflip = st.flipped ? 180 : 0;
           if (!st.hovered) {
             const isMob = window.innerWidth <= 720;
             st.trz = (isMob || st.flipped) ? 0 : st.baseFan;
           }
-          // Subtle physical impulse on flip launch
-          st.vflip += st.flipped ? 140 : -140;
-          playSfx('tarjetas', 0.4, { minGap: 60, rate: st.flipped ? (st.idx === 0 ? 1.08 : 0.96) : 0.88, key: 'tc_flp' + st.idx });
-          const r = slot.getBoundingClientRect();
-          const cols = st.idx === 0 ? ['#ff2e86', '#ffd400', '#ff6ad5', '#f4f1ea'] : ['#1ed760', '#c8ff2e', '#38bdf8', '#f4f1ea'];
-          spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.44, cols, 22);
+          // Tactile wrist-flick launch impulse (lift + gentle pitch kick, ZERO confetti)
+          st.vflip += st.flipped ? 210 : -210;
+          st.vy -= 55;
+          st.vrx += st.flipped ? 28 : -24;
+          // Clean layered physical card-turn sound (soft tactile click + silky air whoosh)
+          playSfx('navegarcarta', 0.24, { minGap: 50, rate: st.flipped ? 1.06 : 0.92, key: 'tc_tap' + st.idx });
+          playSfx(st.flipped ? 'flyin' : 'flyout', 0.32, { minGap: 60, rate: st.flipped ? 1.14 : 1.08, key: 'tc_whoosh' + st.idx });
           if (reduced) {
             st.flip = st.tflip;
             st.rz = st.trz;
