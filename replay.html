@@ -7023,8 +7023,8 @@
       if (tag) {
         const prefix = `${pad2(arcIdx + 1)}/${pad2(arcDays.length)}`;
         tag.textContent = arcFilter === 'all' && day.whoLabel
-          ? `${prefix} · ${day.whoLabel} · ${day.tag}`
-          : `${prefix} · ${day.tag}`;
+          ? `${prefix} · ${day.whoLabel}`
+          : prefix;
       }
       if (full) full.textContent = day.fullDate;
       if (title) title.textContent = day.title;
