@@ -66,7 +66,8 @@
     button, a, [role="button"], [role="tab"],
     .quiz-opt, .w-row, .rc-row, .rc-barcode,
     .clk-phase, .hof-tab, .vs-rnd, .pls-tab, .pls-btn,
-    .rit-plaque, .rit-tile, .rev-item, .c-card, .sp-leg-btn {
+    .rit-plaque, .rit-tile, .rev-item, .c-card, .sp-leg-btn,
+    .st-pill, .tc-card, .tc-mob-tab, .arc-tab, .clb-chip, .clb-medallion {
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
@@ -76,7 +77,8 @@
     .brand-link:active, .sp-leg-btn:active { opacity: 0.72; transform: scale(0.95); }
     .quiz-opt:active:not(.is-correct):not(.is-wrong),
     .w-row:active, .clk-phase:active, .hof-tab:active,
-    .vs-rnd:active, .pls-tab:active, .rit-tile:active { transform: scale(0.97); transition-duration: 110ms; }
+    .vs-rnd:active, .pls-tab:active, .rit-tile:active,
+    .st-pill:active, .tc-mob-tab:active, .arc-tab:active, .clb-chip:active { transform: scale(0.97); transition-duration: 110ms; }
     .rc-row:active, .rc-barcode:active { opacity: 0.76; }
 
     #app {
@@ -3299,6 +3301,723 @@
       .rev-cta { padding: 14px 24px; font-size: 14px; }
       .rev-cta-ghost { padding: 13px 16px; font-size: 13px; }
     }
+
+    /* ── Slide 10: Estado 2026 (Spotify Wrapped Sound Status) ── */
+    .st-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 56% 42% at 22% 84%, rgba(123, 97, 255, 0.34), transparent 70%),
+        radial-gradient(ellipse 52% 40% at 82% 20%, rgba(255, 106, 213, 0.28), transparent 68%),
+        radial-gradient(ellipse 46% 36% at 62% 86%, rgba(30, 215, 96, 0.24), transparent 70%);
+      filter: blur(44px);
+    }
+    .st-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .st-card {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      background: rgba(24, 24, 30, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: clamp(22px, 3.6vw, 34px) clamp(20px, 4vw, 36px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .st-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #1ed760, #7b61ff, #ff6ad5, #ffd400);
+    }
+    .st-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 800 10px/1 var(--font-mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c4b8ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(196, 184, 255, 0.1);
+      border: 1px solid rgba(196, 184, 255, 0.24);
+    }
+    .st-headline {
+      font: 900 clamp(2rem, 5.4vw, 3.4rem)/1.01 var(--font-sans);
+      letter-spacing: -0.048em;
+      color: #f4f1ea;
+      max-width: 16ch;
+    }
+    .st-headline em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: #b7a8ff;
+    }
+    .st-copy {
+      font: 500 clamp(0.9rem, 1.8vw, 1.04rem)/1.44 var(--font-sans);
+      color: rgba(244, 241, 234, 0.72);
+      max-width: 44ch;
+    }
+    .st-chem {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .st-chem-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font: 800 10.5px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.66);
+    }
+    .st-chem-top strong {
+      font: 900 1.05rem/1 var(--font-sans);
+      letter-spacing: -0.03em;
+      color: #a7f3be;
+    }
+    .st-chem-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .st-chem-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1ed760 0%, #7b61ff 55%, #ff6ad5 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .st-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+    .st-pill {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 13px 12px;
+      color: #f4f1ea;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+    .st-pill strong {
+      font: 900 clamp(1.18rem, 2.5vw, 1.52rem)/1 var(--font-sans);
+      letter-spacing: -0.04em;
+      color: var(--sp-col, #a7f3be);
+    }
+    .st-pill span {
+      font: 700 9.5px/1.2 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.62);
+    }
+    .st-pill.is-on {
+      background: color-mix(in srgb, var(--sp-col, #a7f3be) 14%, rgba(24, 24, 30, 0.9));
+      border-color: color-mix(in srgb, var(--sp-col, #a7f3be) 52%, transparent);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .st-pill:not(.is-on):hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+    }
+    .st-note {
+      font: 600 0.88rem/1.38 var(--font-sans);
+      color: rgba(244, 241, 234, 0.82);
+      min-height: 2.2em;
+      text-align: center;
+      max-width: 48ch;
+    }
+    .st-note strong { color: #f4f1ea; }
+
+    /* ── Slide 12: Trading Cards Holográficas 3D ── */
+    .tc-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 46% 48% at 24% 48%, rgba(255, 106, 213, 0.26), transparent 70%),
+        radial-gradient(ellipse 46% 48% at 76% 52%, rgba(30, 215, 96, 0.24), transparent 70%);
+      filter: blur(48px);
+    }
+    .tc-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .tc-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 3vw, 28px);
+      width: 100%;
+      max-width: 720px;
+      perspective: 1100px;
+    }
+    .tc-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      background: linear-gradient(155deg, rgba(30, 29, 38, 0.94) 0%, rgba(16, 16, 22, 0.98) 100%);
+      border: 1.5px solid color-mix(in srgb, var(--tc-c1) 44%, rgba(255, 255, 255, 0.14));
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      text-align: left;
+      color: #f4f1ea;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms ease, box-shadow 220ms ease;
+      --mx: 50%;
+      --my: 30%;
+      will-change: transform;
+    }
+    .tc-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 255, 255, 0.24), transparent 62%),
+        linear-gradient(125deg, transparent 15%, color-mix(in srgb, var(--tc-c1) 34%, transparent) 38%, color-mix(in srgb, var(--tc-c2) 34%, transparent) 62%, transparent 85%);
+      mix-blend-mode: screen;
+      opacity: 0.72;
+      transition: opacity 200ms ease;
+    }
+    .tc-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.12;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .tc-top, .tc-hero, .tc-stats, .tc-foot { position: relative; z-index: 2; }
+    .tc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tc-edition {
+      font: 800 9.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tc-tint);
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--tc-c1) 18%, rgba(16, 16, 22, 0.7));
+      border: 1px solid color-mix(in srgb, var(--tc-c1) 42%, transparent);
+    }
+    .tc-pwr {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tc-pwr small { font: 700 9px/1 var(--font-mono); opacity: 0.58; letter-spacing: 0.1em; }
+    .tc-pwr strong { font: 900 1.45rem/1 var(--font-sans); letter-spacing: -0.05em; color: var(--tc-tint); }
+    .tc-hero {
+      border-radius: 14px;
+      padding: 18px 14px;
+      background:
+        radial-gradient(ellipse 85% 90% at 80% 18%, color-mix(in srgb, var(--tc-c1) 36%, transparent), transparent 64%),
+        radial-gradient(ellipse 80% 80% at 15% 88%, color-mix(in srgb, var(--tc-c2) 32%, transparent), transparent 64%),
+        rgba(12, 12, 16, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tc-name-col { display: flex; flex-direction: column; gap: 4px; }
+    .tc-role {
+      font: 700 9.5px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tc-tint);
+      opacity: 0.9;
+    }
+    .tc-name {
+      font: 900 clamp(1.75rem, 3.4vw, 2.3rem)/0.95 var(--font-sans);
+      letter-spacing: -0.05em;
+      color: #f4f1ea;
+    }
+    .tc-glyph {
+      font-size: clamp(2.5rem, 4.6vw, 3.2rem);
+      line-height: 1;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+    .tc-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .tc-stat {
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .tc-stat strong {
+      font: 900 1.06rem/1 var(--font-sans);
+      letter-spacing: -0.03em;
+      color: #f4f1ea;
+      font-variant-numeric: tabular-nums;
+    }
+    .tc-stat span {
+      font: 700 8.5px/1.15 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.56);
+    }
+    .tc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      font: 700 10px/1.2 var(--font-mono);
+      letter-spacing: 0.05em;
+      color: var(--tc-tint);
+    }
+    .tc-foot small { opacity: 0.55; color: #f4f1ea; }
+    .tc-hint {
+      font: 700 10px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.44);
+    }
+    .tc-mob-tabs {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .tc-mob-tab {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: transparent;
+      color: rgba(244, 241, 234, 0.66);
+      font: 800 11.5px/1 var(--font-sans);
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .tc-mob-tab.is-on {
+      background: #f4f1ea;
+      color: #0a0a0a;
+    }
+
+    /* ── Slide 14: Tu Archivo 2026 (Spotify Listening Archive) ── */
+    .arc-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 56% 44% at 18% 22%, var(--ac1, #ff6ad5), transparent 70%),
+        radial-gradient(ellipse 54% 44% at 84% 82%, var(--ac2, #ff4632), transparent 72%);
+      opacity: 0.34;
+      filter: blur(50px);
+      transition: opacity 280ms ease;
+    }
+    .arc-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .arc-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x;
+      scrollbar-width: none;
+      padding: 2px 2px 4px;
+    }
+    .arc-tabs::-webkit-scrollbar { display: none; }
+    .arc-tab {
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      color: rgba(244, 241, 234, 0.72);
+      padding: 8px 14px;
+      font: 800 10.5px/1 var(--font-mono);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .arc-tab.is-on {
+      background: var(--arc-tint, #ff9de5);
+      color: #0a0a0a;
+      border-color: var(--arc-tint, #ff9de5);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .arc-tab:not(.is-on):hover { background: rgba(255, 255, 255, 0.11); color: #f4f1ea; }
+    }
+    .arc-card {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      background: rgba(22, 22, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: clamp(22px, 3.6vw, 34px) clamp(20px, 4vw, 34px);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.46);
+      will-change: transform, opacity;
+    }
+    .arc-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--ac1, #ff6ad5), var(--ac2, #ff4632));
+    }
+    .arc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .arc-tag {
+      font: 800 9.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--arc-tint, #ff9de5);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--arc-tint, #ff9de5) 14%, rgba(16, 16, 22, 0.7));
+      border: 1px solid color-mix(in srgb, var(--arc-tint, #ff9de5) 36%, transparent);
+    }
+    .arc-date-full {
+      font: 700 10.5px/1.2 var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.56);
+    }
+    .arc-title {
+      font: 900 clamp(1.75rem, 4.4vw, 2.85rem)/1.02 var(--font-sans);
+      letter-spacing: -0.045em;
+      color: var(--arc-tint, #ff9de5);
+    }
+    .arc-chronicle {
+      font: 500 clamp(0.92rem, 1.8vw, 1.06rem)/1.45 var(--font-sans);
+      color: rgba(244, 241, 234, 0.8);
+      max-width: 54ch;
+    }
+    .arc-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .arc-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .arc-stat strong {
+      font: 900 clamp(1.35rem, 3vw, 1.95rem)/1 var(--font-sans);
+      letter-spacing: -0.045em;
+      color: #f4f1ea;
+      font-variant-numeric: tabular-nums;
+    }
+    .arc-stat span {
+      font: 700 9.5px/1.2 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.56);
+    }
+
+    /* ── Slide 17: Su Club 2026 (Spotify Wrapped Clubs) ── */
+    .clb-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 52% 48% at 24% 44%, rgba(255, 106, 213, 0.28), transparent 70%),
+        radial-gradient(ellipse 50% 44% at 80% 78%, rgba(123, 97, 255, 0.28), transparent 70%),
+        radial-gradient(ellipse 38% 34% at 72% 18%, rgba(255, 212, 0, 0.16), transparent 68%);
+      filter: blur(48px);
+    }
+    .clb-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .clb-spread {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(22px, 4.5vw, 48px);
+      width: 100%;
+    }
+    .clb-medallion {
+      position: relative;
+      width: clamp(176px, 24vw, 240px);
+      height: clamp(176px, 24vw, 240px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 166, 232, 0.42);
+      background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 72% 78%, rgba(255, 106, 213, 0.34), transparent 55%),
+        radial-gradient(circle at 26% 80%, rgba(123, 97, 255, 0.34), transparent 55%),
+        #161520;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.56), 0 0 42px rgba(255, 106, 213, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+      will-change: transform;
+    }
+    .clb-medallion:active { transform: scale(0.94); }
+    @media (hover: hover) and (pointer: fine) {
+      .clb-medallion:hover { transform: scale(1.04); }
+    }
+    .clb-ring-svg {
+      position: absolute;
+      inset: 8px;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .clb-crest {
+      position: relative;
+      z-index: 2;
+      width: 44%;
+      height: 44%;
+      filter: drop-shadow(0 8px 22px rgba(255, 106, 213, 0.42));
+    }
+    .clb-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 10px;
+    }
+    .clb-kicker {
+      font: 800 9.5px/1 var(--font-mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f4a9e6;
+    }
+    .clb-name {
+      font: 900 clamp(2rem, 4.8vw, 3.3rem)/0.98 var(--font-sans);
+      letter-spacing: -0.048em;
+      color: #f4f1ea;
+    }
+    .clb-name em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: #f4a9e6;
+    }
+    .clb-desc {
+      font: 500 clamp(0.88rem, 1.7vw, 1rem)/1.42 var(--font-sans);
+      color: rgba(244, 241, 234, 0.74);
+      max-width: 44ch;
+    }
+    .clb-roles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin-top: 4px;
+    }
+    .clb-role-box {
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .clb-role-box small {
+      font: 800 9px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rl-col, #f4a9e6);
+    }
+    .clb-role-box strong {
+      font: 900 1rem/1.1 var(--font-sans);
+      letter-spacing: -0.025em;
+      color: #f4f1ea;
+    }
+    .clb-role-box span {
+      font: 600 10.5px/1.2 var(--font-sans);
+      color: rgba(244, 241, 234, 0.62);
+    }
+    .clb-clubs-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .clb-clubs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .clb-chip {
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(244, 241, 234, 0.68);
+      padding: 7px 13px;
+      font: 700 11px/1 var(--font-sans);
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .clb-chip.is-yours { border-color: rgba(244, 169, 230, 0.42); }
+    .clb-chip.is-on {
+      background: var(--cc-col, #f4a9e6);
+      color: #0a0a0a;
+      border-color: var(--cc-col, #f4a9e6);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .clb-chip:not(.is-on):hover { background: rgba(255, 255, 255, 0.1); color: #f4f1ea; }
+    }
+    .clb-note {
+      font: 600 0.84rem/1.36 var(--font-sans);
+      color: rgba(244, 241, 234, 0.78);
+      text-align: center;
+      min-height: 1.5em;
+      max-width: 56ch;
+    }
+
+    @media (max-width: 720px) {
+      .st-card { padding: 20px 16px; gap: 10px; border-radius: 18px; }
+      .st-headline { font-size: 1.85rem; }
+      .st-copy { font-size: 0.84rem; }
+      .st-pills { gap: 7px; }
+      .st-pill { padding: 10px 6px; text-align: center; align-items: center; }
+      .st-pill strong { font-size: 0.88rem; white-space: nowrap; }
+      .st-pill span { font-size: 8px; }
+      .st-note { font-size: 0.78rem; }
+
+      .tc-stage { grid-template-columns: 1fr; max-width: 332px; }
+      .tc-card { display: none; padding: 15px 15px 13px; gap: 10px; }
+      .tc-card.is-mob-on { display: flex; }
+      .tc-mob-tabs { display: inline-flex; }
+      .tc-hero { padding: 14px 13px; }
+      .tc-name { font-size: 1.72rem; }
+      .tc-glyph { font-size: 2.35rem; }
+      .tc-stat { padding: 8px 9px; }
+      .tc-stat strong { font-size: 0.96rem; }
+      .tc-hint { font-size: 9px; }
+
+      .arc-tabs { justify-content: flex-start; padding: 2px 4px 4px; }
+      .arc-tab { padding: 7px 12px; font-size: 10px; }
+      .arc-card { padding: 18px 16px; gap: 11px; border-radius: 18px; }
+      .arc-title { font-size: 1.58rem; }
+      .arc-chronicle { font-size: 0.84rem; line-height: 1.38; }
+      .arc-stats { gap: 8px; padding-top: 10px; }
+      .arc-stat strong { font-size: 1.24rem; }
+      .arc-stat span { font-size: 8px; }
+
+      .clb-shell { gap: 12px; }
+      .clb-spread { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
+      .clb-medallion { width: 132px; height: 132px; }
+      .clb-info { align-items: center; text-align: center; gap: 7px; }
+      .clb-name { font-size: 1.65rem; }
+      .clb-desc { font-size: 0.8rem; line-height: 1.34; }
+      .clb-roles { gap: 7px; }
+      .clb-role-box { padding: 8px 9px; text-align: left; }
+      .clb-role-box strong { font-size: 0.9rem; }
+      .clb-role-box span { font-size: 9.5px; }
+      .clb-clubs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: none; padding-bottom: 2px; }
+      .clb-clubs::-webkit-scrollbar { display: none; }
+      .clb-chip { flex: 0 0 auto; padding: 6px 11px; font-size: 10.5px; }
+      .clb-note { font-size: 0.76rem; }
+    }
   </style>
 </head>
 <body>
@@ -3326,7 +4045,7 @@
         <button type="button" class="brand-link" id="btn-home" aria-label="Volver a 28E">
           <b>28E</b><em>Replay</em>
         </button>
-        <div class="chapter-num" id="chapter-num"><b>01</b><span class="ch-sep">/</span><span class="ch-tot">16</span></div>
+        <div class="chapter-num" id="chapter-num"><b>01</b><span class="ch-sep">/</span><span class="ch-tot">20</span></div>
       </div>
     </header>
 
@@ -3411,10 +4130,14 @@
       { id: 'clock',   bg: '#0e081d', ink: '#f4f1ea', accent: '#ff6ad5', accent2: '#1ed760', light: false, wipe: 'bands'  },
       { id: 'words',   bg: '#ff4632', ink: '#0a0a0a', accent: '#f4f1ea', accent2: '#0a0a0a', light: true,  wipe: 'circle' },
       { id: 'emojis',  bg: '#ff6ad5', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ffd400', light: true,  wipe: 'bands'  },
-      { id: 'rituals', bg: '#0b1612', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'circle' },
+      { id: 'status',  bg: '#121218', ink: '#f4f1ea', accent: '#b7a8ff', accent2: '#1ed760', light: false, wipe: 'circle' },
+      { id: 'rituals', bg: '#0b1612', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'bands'  },
+      { id: 'trading', bg: '#121118', ink: '#f4f1ea', accent: '#ffe082', accent2: '#ff6ad5', light: false, wipe: 'circle' },
       { id: 'book',    bg: '#ffd400', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff4632', light: true,  wipe: 'bands'  },
-      { id: 'receipt', bg: '#ece8df', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'circle' },
-      { id: 'eco',     bg: '#0c1630', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ffd400', light: false, wipe: 'bands'  },
+      { id: 'archive', bg: '#131216', ink: '#f4f1ea', accent: '#ff9de5', accent2: '#ffd400', light: false, wipe: 'circle' },
+      { id: 'receipt', bg: '#ece8df', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'bands'  },
+      { id: 'eco',     bg: '#0c1630', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ffd400', light: false, wipe: 'circle' },
+      { id: 'club',    bg: '#131118', ink: '#f4f1ea', accent: '#f4a9e6', accent2: '#1ed760', light: false, wipe: 'bands'  },
       { id: 'finale',  bg: '#09090b', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' },
       { id: 'revive',  bg: '#0f0f12', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' }
     ];
@@ -4306,13 +5029,45 @@
           </div>
         </section>
 
-        <!-- 10: Rituales del año & #100,000 Monument -->
+        <!-- 10: Estado 2026 (Spotify Wrapped Sound Status) -->
         <section class="slide" data-idx="10">
+          <div class="st-glow" aria-hidden="true"></div>
+          <div class="st-shell">
+            <div class="eyebrow anim-el"><span class="chap-no">10</span><span class="chap-name">Estado 2026</span></div>
+            <div class="st-card anim-el" id="st-card">
+              <span class="st-kicker">★ ESTADO OFICIAL · QUÍMICA 2026</span>
+              <h2 class="st-headline">Inseparables.<br><em>Cero vistos largos.</em></h2>
+              <p class="st-copy">Respondieron en <strong>${cl.medianReplyMin} minuto</strong> de mediana durante <strong>${d.streak.days} días seguidos</strong>. A este punto ya no es chat, es telepatía.</p>
+              <div class="st-chem">
+                <div class="st-chem-top"><span>Compatibilidad del dúo</span><strong id="st-chem-val">99.8%</strong></div>
+                <div class="st-chem-track"><div class="st-chem-fill" id="st-chem-fill"></div></div>
+              </div>
+              <div class="st-pills" id="st-pills" role="tablist" aria-label="Pilares del estado">
+                <button type="button" class="st-pill is-on" data-st="0" style="--sp-col:#a7f3be;">
+                  <strong>${cl.medianReplyMin} min</strong>
+                  <span>Velocidad mediana</span>
+                </button>
+                <button type="button" class="st-pill" data-st="1" style="--sp-col:#ffe082;">
+                  <strong>${d.streak.days} días</strong>
+                  <span>Racha invicta</span>
+                </button>
+                <button type="button" class="st-pill" data-st="2" style="--sp-col:#f4a9e6;">
+                  <strong>${pY.pct}% / ${pC.pct}%</strong>
+                  <span>Equilibrio real</span>
+                </button>
+              </div>
+              <div class="st-note" id="st-note"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11: Rituales del año & #100,000 Monument -->
+        <section class="slide" data-idx="11">
           <div class="rit-art" aria-hidden="true">
             <div class="rit-glow" id="rit-glow"></div>
           </div>
           <div class="scene" style="gap:14px;max-width:860px;">
-            <div class="eyebrow anim-el"><span class="chap-no">10</span><span class="chap-name">Rituales</span></div>
+            <div class="eyebrow anim-el"><span class="chap-no">11</span><span class="chap-name">Rituales</span></div>
             <div class="rit-wrap anim-el">
               <button type="button" class="rit-plaque" id="rit-plaque" aria-label="Celebrar mensaje 100,000">
                 <span class="rit-sheen" id="rit-sheen" aria-hidden="true"></span>
@@ -4331,11 +5086,73 @@
           </div>
         </section>
 
-        <!-- 11: Collector Hardcover Book & Chapter Ledger -->
-        <section class="slide" data-idx="11">
+        <!-- 12: Trading Cards Holográficas 3D -->
+        <section class="slide" data-idx="12">
+          <div class="tc-glow" aria-hidden="true"></div>
+          <div class="tc-shell">
+            <div class="eyebrow anim-el"><span class="chap-no">12</span><span class="chap-name">Trading Cards</span></div>
+            <div class="tc-mob-tabs anim-el" id="tc-mob-tabs" role="tablist" aria-label="Elegir carta">
+              <button type="button" class="tc-mob-tab is-on" data-tc="0">Yaire · ${pY.power}</button>
+              <button type="button" class="tc-mob-tab" data-tc="1">Charles · ${pC.power}</button>
+            </div>
+            <div class="tc-stage" id="tc-stage">
+              <div class="tc-card is-mob-on" data-tc-idx="0" tabindex="0" role="button" aria-label="Carta coleccionable de Yaire" style="--tc-c1:#ff6ad5;--tc-c2:#ffd400;--tc-tint:#ffb3e8;">
+                <div class="tc-top">
+                  <span class="tc-edition">EDICIÓN 2026 · #01</span>
+                  <span class="tc-pwr"><small>PWR</small><strong>${pY.power}</strong></span>
+                </div>
+                <div class="tc-hero">
+                  <div class="tc-name-col">
+                    <span class="tc-role">LA CHISPA</span>
+                    <strong class="tc-name">${esc(pY.name)}</strong>
+                  </div>
+                  <span class="tc-glyph">${pY.topEmoji}</span>
+                </div>
+                <div class="tc-stats">
+                  <div class="tc-stat"><strong>${fmt(pY.count)}</strong><span>Mensajes (${pY.pct}%)</span></div>
+                  <div class="tc-stat"><strong>${fmt(pY.starters)}</strong><span>Inicios tras pausa</span></div>
+                  <div class="tc-stat"><strong>${fmt(pY.longMsgs)}</strong><span>Testamentos</span></div>
+                  <div class="tc-stat"><strong>${esc(pY.signatureWord.split(' / ')[0])}</strong><span>Palabra firma</span></div>
+                </div>
+                <div class="tc-foot">
+                  <span>★ Autora del #100,000</span>
+                  <small>HOLO · 28E</small>
+                </div>
+              </div>
+
+              <div class="tc-card" data-tc-idx="1" tabindex="0" role="button" aria-label="Carta coleccionable de Charles" style="--tc-c1:#1ed760;--tc-c2:#7b61ff;--tc-tint:#a7f3be;">
+                <div class="tc-top">
+                  <span class="tc-edition">EDICIÓN 2026 · #02</span>
+                  <span class="tc-pwr"><small>PWR</small><strong>${pC.power}</strong></span>
+                </div>
+                <div class="tc-hero">
+                  <div class="tc-name-col">
+                    <span class="tc-role">EL ROMÁNTICO</span>
+                    <strong class="tc-name">${esc(pC.name)}</strong>
+                  </div>
+                  <span class="tc-glyph">${pC.topEmoji}</span>
+                </div>
+                <div class="tc-stats">
+                  <div class="tc-stat"><strong>${fmt(pC.count)}</strong><span>Mensajes (${pC.pct}%)</span></div>
+                  <div class="tc-stat"><strong>2,419</strong><span>Veces «te amo» (×6)</span></div>
+                  <div class="tc-stat"><strong>${fmt(pC.starters)}</strong><span>Inicios tras pausa</span></div>
+                  <div class="tc-stat"><strong>${esc(pC.signatureWord.split(' / ')[0])}</strong><span>Palabra firma</span></div>
+                </div>
+                <div class="tc-foot">
+                  <span>★ Arquitecto de 28E</span>
+                  <small>HOLO · 28E</small>
+                </div>
+              </div>
+            </div>
+            <div class="tc-hint anim-el">inclina o toca las cartas</div>
+          </div>
+        </section>
+
+        <!-- 13: Collector Hardcover Book & Chapter Ledger -->
+        <section class="slide" data-idx="13">
           <div class="book-wedge" aria-hidden="true"></div>
           <div class="scene" style="gap:18px;max-width:840px;">
-            <div class="eyebrow anim-el"><span class="chap-no">11</span><span class="chap-name">Tu 2026 como libro</span></div>
+            <div class="eyebrow anim-el"><span class="chap-no">13</span><span class="chap-name">Tu 2026 como libro</span></div>
             <div class="book-grid">
               <div class="book-cover anim-el" id="book-cover">
                 <div class="book-cover-top">
@@ -4369,10 +5186,28 @@
           </div>
         </section>
 
-        <!-- 12: Wide Archival Thermal Ledger -->
-        <section class="slide" data-idx="12" id="slide-receipt">
+        <!-- 14: Tu Archivo 2026 (Spotify Listening Archive) -->
+        <section class="slide" data-idx="14" id="slide-archive">
+          <div class="arc-glow" id="arc-glow" aria-hidden="true"></div>
+          <div class="arc-shell">
+            <div class="eyebrow anim-el"><span class="chap-no">14</span><span class="chap-name">Tu Archivo 2026</span></div>
+            <div class="arc-tabs anim-el" id="arc-tabs" role="tablist" aria-label="Fechas inolvidables"></div>
+            <div class="arc-card anim-el" id="arc-card">
+              <div class="arc-meta">
+                <span class="arc-tag" id="arc-tag"></span>
+                <span class="arc-date-full" id="arc-date-full"></span>
+              </div>
+              <h2 class="arc-title" id="arc-title"></h2>
+              <p class="arc-chronicle" id="arc-chronicle"></p>
+              <div class="arc-stats" id="arc-stats"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15: Wide Archival Thermal Ledger -->
+        <section class="slide" data-idx="15" id="slide-receipt">
           <div class="scene" style="gap:0;max-width:780px;">
-            <div class="eyebrow anim-el" style="margin-bottom:14px;"><span class="chap-no">12</span><span class="chap-name">Archivo oficial</span></div>
+            <div class="eyebrow anim-el" style="margin-bottom:14px;"><span class="chap-no">15</span><span class="chap-name">Archivo oficial</span></div>
             <div class="rc-stage" id="rc-stage">
               <div class="rc-tilt" id="rc-tilt">
                 <div class="slot-bar anim-el">
@@ -4462,8 +5297,8 @@
           </div>
         </section>
 
-        <!-- 13: Ecosistema 28E 2026 -->
-        <section class="slide" data-idx="13">
+        <!-- 16: Ecosistema 28E 2026 -->
+        <section class="slide" data-idx="16">
           <div class="eco-art" aria-hidden="true">
             <div class="eco-slash" id="eco-slash"></div>
             <div class="eco-ghost">28E</div>
@@ -4471,7 +5306,7 @@
           <div class="scene" style="max-width:1020px;">
             <div class="eco-spread">
               <div class="eco-left">
-                <div class="eyebrow anim-el"><span class="chap-no">13</span><span class="chap-name">Ecosistema 28E</span></div>
+                <div class="eyebrow anim-el"><span class="chap-no">16</span><span class="chap-name">Ecosistema 28E</span></div>
                 <h2 class="hero-title" style="font-size:clamp(2.25rem,5.4vw,3.95rem);line-height:0.96;">
                   <span class="k-mask"><span class="k-line">Y además, nació</span></span>
                   <span class="k-mask"><span class="k-line" style="color:#1ed760;"><em>todo 28E.</em></span></span>
@@ -4511,8 +5346,61 @@
           </div>
         </section>
 
-        <!-- 14: Kinetic Finale / Closing -->
-        <section class="slide" data-idx="14">
+        <!-- 17: Su Club 2026 (Spotify Wrapped Clubs) -->
+        <section class="slide" data-idx="17">
+          <div class="clb-glow" aria-hidden="true"></div>
+          <div class="clb-shell">
+            <div class="eyebrow anim-el"><span class="chap-no">17</span><span class="chap-name">Su Club 2026</span></div>
+            <div class="clb-spread">
+              <button type="button" class="clb-medallion anim-el" id="clb-medallion" aria-label="Celebrar membresía del club">
+                <svg class="clb-ring-svg" id="clb-ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+                  <defs>
+                    <path id="clbTextPath" d="M 100,100 m -76,0 a 76,76 0 1,1 152,0 a 76,76 0 1,1 -152,0" />
+                  </defs>
+                  <text fill="rgba(244,241,234,0.74)" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700" letter-spacing="2.4" textLength="466" lengthAdjust="spacing">
+                    <textPath href="#clbTextPath" startOffset="0%">SOFT HEARTS · CLUB 11 PM · 28E 2026 · WRAPPED · </textPath>
+                  </text>
+                </svg>
+                <svg class="clb-crest" viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="clbCrestG" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ffd400"/>
+                      <stop offset="38%" stop-color="#ff6ad5"/>
+                      <stop offset="75%" stop-color="#7b61ff"/>
+                      <stop offset="100%" stop-color="#1ed760"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M60 102 C22 78 12 58 12 40 C12 24 25 14 39 14 C49 14 56 20 60 28 C64 20 71 14 81 14 C95 14 108 24 108 40 C108 58 98 78 60 102 Z" fill="url(#clbCrestG)" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+                  <path d="M64 36 C51 40 44 54 48 67 C52 79 66 85 78 78 C66 78 58 68 59 56 C59 48 62 41 64 36 Z" fill="#131118" opacity="0.82"/>
+                </svg>
+              </button>
+              <div class="clb-info">
+                <span class="clb-kicker anim-el">★ MEMBRESÍA OFICIAL · WRAPPED CLUBS</span>
+                <h2 class="clb-name anim-el">Soft Hearts<br><em>Club 11 PM.</em></h2>
+                <p class="clb-desc anim-el"><strong>${fmt(d.words[0].total)}</strong> veces «amor», <strong>${cl.eveningPct}%</strong> de sus noches juntos y pico imbatible a las <strong>${esc(cl.peakHourLabel)}</strong>. El club de quienes convierten cualquier noche en recuerdo.</p>
+                <div class="clb-roles anim-el">
+                  <div class="clb-role-box" style="--rl-col:#f4a9e6;">
+                    <small>SOCIA FUNDADORA</small>
+                    <strong>Yaire · La Chispa</strong>
+                    <span>${fmt(pY.starters)} inicios · Autora #100K</span>
+                  </div>
+                  <div class="clb-role-box" style="--rl-col:#a7f3be;">
+                    <small>SOCIO FUNDADOR</small>
+                    <strong>Charles · El Romántico</strong>
+                    <span>×6 «te amo» · Arquitecto 28E</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="clb-clubs-wrap anim-el">
+              <div class="clb-clubs" id="clb-clubs" role="tablist" aria-label="Clubes de Wrapped 2026"></div>
+              <div class="clb-note" id="clb-note"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 18: Kinetic Finale / Closing -->
+        <section class="slide" data-idx="18">
           <div class="fin-art" aria-hidden="true">
             <div class="fin-slab" id="fin-slab"></div>
             <div class="fin-arc" id="fin-arc"></div>
@@ -4537,8 +5425,8 @@
           </div>
         </section>
 
-        <!-- 15: Revive tu Replay (Spotify Wrapped Bento Hub) -->
-        <section class="slide slide-revive" data-idx="15">
+        <!-- 19: Revive tu Replay (Spotify Wrapped Bento Hub) -->
+        <section class="slide slide-revive" data-idx="19">
           <div class="rev-shell">
             <div class="rev-head">
               <h2 class="rev-title" id="rev-title">Revive tu Replay</h2>
@@ -4555,11 +5443,15 @@
                 { idx: 7,  no: '07', cap: 'El Reloj',        val: d.clock.peakHourLabel,  sub: 'su hora favorita',      tint: '#c7b6ff', c1: '#8b5cf6', c2: '#ff6ad5' },
                 { idx: 8,  no: '08', cap: 'Palabras',        val: d.words[0].label,       sub: fmt(d.words[0].total) + ' veces', tint: '#ff9e8f', c1: '#ff4632', c2: '#ffd400' },
                 { idx: 9,  no: '09', cap: 'Aura visual',     val: d.emojis.top.slice(0, 3).map((x) => x.emoji).join(' '), sub: fmt(d.totals.uniqueEmojis) + ' emojis', tint: '#f4a9e6', c1: '#ff6ad5', c2: '#7b61ff' },
-                { idx: 10, no: '10', cap: 'Rituales',        val: '#100,000',             sub: 'hitos y saludos',       tint: '#9df0c6', c1: '#1ed760', c2: '#ffd400' },
-                { idx: 11, no: '11', cap: 'El Libro',        val: fmt(d.totals.bookPages),sub: 'páginas escritas',      tint: '#ffe27a', c1: '#ffd400', c2: '#ff5e1a' },
-                { idx: 12, no: '12', cap: 'El Recibo',       val: 'Ticket 2026',          sub: 'impreso al detalle',    tint: '#e8e4da', c1: '#1ed760', c2: '#38bdf8' },
-                { idx: 13, no: '13', cap: 'Ecosistema 28E',  val: fmt(d.ecosystem.commits), sub: 'commits · universo',  tint: '#9ad4ff', c1: '#38bdf8', c2: '#1ed760' },
-                { idx: 14, no: '14', cap: 'Cierre 2026',     val: 'Gracias',              sub: '310 días activos',      tint: '#c4b8ff', c1: '#7b61ff', c2: '#ff6ad5' }
+                { idx: 10, no: '10', cap: 'Estado 2026',     val: '99.8%',                sub: 'Inseparables · 1 min',  tint: '#b7a8ff', c1: '#7b61ff', c2: '#1ed760' },
+                { idx: 11, no: '11', cap: 'Rituales',        val: '#100,000',             sub: 'hitos y saludos',       tint: '#9df0c6', c1: '#1ed760', c2: '#ffd400' },
+                { idx: 12, no: '12', cap: 'Trading Cards',   val: '999 · 996',            sub: 'Yaire & Charles holo',  tint: '#ffe082', c1: '#ff6ad5', c2: '#1ed760' },
+                { idx: 13, no: '13', cap: 'El Libro',        val: fmt(d.totals.bookPages),sub: 'páginas escritas',      tint: '#ffe27a', c1: '#ffd400', c2: '#ff5e1a' },
+                { idx: 14, no: '14', cap: 'Tu Archivo',      val: '5 días',               sub: 'fechas inolvidables',   tint: '#ff9de5', c1: '#ff6ad5', c2: '#38bdf8' },
+                { idx: 15, no: '15', cap: 'El Recibo',       val: 'Ticket 2026',          sub: 'impreso al detalle',    tint: '#e8e4da', c1: '#1ed760', c2: '#38bdf8' },
+                { idx: 16, no: '16', cap: 'Ecosistema 28E',  val: fmt(d.ecosystem.commits), sub: 'commits · universo',  tint: '#9ad4ff', c1: '#38bdf8', c2: '#1ed760' },
+                { idx: 17, no: '17', cap: 'Su Club 2026',    val: 'Soft Hearts',          sub: 'Club 11 PM · 28E',      tint: '#f4a9e6', c1: '#ff6ad5', c2: '#7b61ff' },
+                { idx: 18, no: '18', cap: 'Cierre 2026',     val: 'Gracias',              sub: '310 días activos',      tint: '#c4b8ff', c1: '#7b61ff', c2: '#ff6ad5' }
               ].map((card) => `
               <button type="button" class="rev-item rev-card rev-jump" data-jump="${card.idx}">
                 <div class="rev-frame">
@@ -4836,7 +5728,11 @@
       buildTradingDeck(d.tradingCards);
       initPulse(d);
       buildEmojiAura(d.emojis.top);
+      initStatus(d);
       initRituals(d);
+      initTrading(d);
+      initArchive(d);
+      initClub(d);
     }
 
     // ── Slide 03: Cara a cara (Full-Bleed Diagonal Split Versus Arena — 3 vs 3) ──
@@ -5218,6 +6114,273 @@
         if (withSfx && !reduced) gsap.fromTo(note, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power3.out', overwrite: true });
       }
       if (withSfx) playSfx('seleccionsi', 0.28, { minGap: 50, rate: 0.92 + ritIdx * 0.06, key: 'rit_sel' });
+    }
+
+    // ── Slide 10: Estado 2026 (Spotify Wrapped Sound Status) ──
+    let stNotes = [];
+    let stIdx = 0;
+
+    function initStatus(d) {
+      const cl = d.clock, pC = d.participants.charles, pY = d.participants.yaire;
+      stNotes = [
+        `<strong>${cl.medianReplyMin} minuto de mediana</strong> — ni el doble check azul alcanza a enfriarse antes de la respuesta.`,
+        `<strong>${d.streak.days} días seguidos</strong> — desde el ${esc(d.streak.start)} hasta el ${esc(d.streak.end)} sin dejar un solo día en blanco.`,
+        `<strong>${pY.pct}% Yaire · ${pC.pct}% Charles</strong> — casi un espejo perfecto sobre ${fmt(d.totals.messages)} mensajes reales.`
+      ];
+      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      document.querySelectorAll('#st-pills .st-pill').forEach((btn) => {
+        if (fineHover) btn.addEventListener('pointerenter', () => {
+          if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.06, { minGap: 75, key: 'st_hov' });
+        });
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectStatusPillar(Number(btn.dataset.st), true);
+        });
+      });
+      selectStatusPillar(0, false);
+    }
+
+    function selectStatusPillar(i, withSfx = false) {
+      if (!stNotes.length) return;
+      stIdx = ((i % stNotes.length) + stNotes.length) % stNotes.length;
+      document.querySelectorAll('#st-pills .st-pill').forEach((b, k) => b.classList.toggle('is-on', k === stIdx));
+      const note = document.getElementById('st-note');
+      if (note) {
+        note.innerHTML = stNotes[stIdx];
+        if (withSfx && !reduced) gsap.fromTo(note, { y: 6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: 'power3.out', overwrite: true });
+      }
+      if (withSfx) playSfx('toggle_on', 0.28, { minGap: 50, rate: 0.94 + stIdx * 0.09, key: 'st_sel' });
+    }
+
+    // ── Slide 12: Trading Cards Holográficas 3D ──
+    let tcMobIdx = 0;
+
+    function initTrading() {
+      const cards = Array.from(document.querySelectorAll('#tc-stage .tc-card'));
+      const tabs = Array.from(document.querySelectorAll('#tc-mob-tabs .tc-mob-tab'));
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectTradingMob(Number(tab.dataset.tc), true);
+        });
+      });
+      cards.forEach((card) => {
+        const resetTilt = () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+          card.style.setProperty('--mx', '50%');
+          card.style.setProperty('--my', '30%');
+        };
+        const updateTilt = (clientX, clientY) => {
+          if (reduced) return;
+          const r = card.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const nx = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+          const ny = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
+          const ry = ((nx - 0.5) * 20).toFixed(2);
+          const rx = ((0.5 - ny) * 18).toFixed(2);
+          card.style.setProperty('--rx', `${rx}deg`);
+          card.style.setProperty('--ry', `${ry}deg`);
+          card.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+        };
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch' && e.buttons === 0) return;
+          updateTilt(e.clientX, e.clientY);
+        }, { passive: true });
+        card.addEventListener('pointerleave', resetTilt, { passive: true });
+        card.addEventListener('pointercancel', resetTilt, { passive: true });
+        card.addEventListener('pointerup', (e) => {
+          if (e.pointerType === 'touch') resetTilt();
+        }, { passive: true });
+
+        const pulseCard = () => {
+          const idx = Number(card.dataset.tcIdx) || 0;
+          playSfx('tarjetas', 0.38, { minGap: 80, rate: idx === 0 ? 1.05 : 0.94, key: 'tc_tap' });
+          const r = card.getBoundingClientRect();
+          const cols = idx === 0 ? ['#ff6ad5', '#ffd400', '#f4f1ea'] : ['#1ed760', '#7b61ff', '#f4f1ea'];
+          spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.36, cols, 22);
+          if (!reduced) {
+            gsap.fromTo(card, { scale: 0.965 }, { scale: 1, duration: 0.34, ease: 'back.out(2)', clearProps: 'scale' });
+          }
+        };
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pulseCard();
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            e.stopPropagation();
+            pulseCard();
+          }
+        });
+      });
+      selectTradingMob(0, false);
+    }
+
+    function selectTradingMob(i, withSfx = false) {
+      tcMobIdx = ((i % 2) + 2) % 2;
+      document.querySelectorAll('#tc-mob-tabs .tc-mob-tab').forEach((t, k) => t.classList.toggle('is-on', k === tcMobIdx));
+      const cards = document.querySelectorAll('#tc-stage .tc-card');
+      cards.forEach((c, k) => c.classList.toggle('is-mob-on', k === tcMobIdx));
+      if (withSfx) {
+        playSfx('tarjetas', 0.34, { minGap: 60, rate: tcMobIdx === 0 ? 1.04 : 0.94, key: 'tc_sw' });
+        const active = cards[tcMobIdx];
+        if (active && !reduced) {
+          gsap.fromTo(active, { y: 12, opacity: 0.35, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' });
+        }
+      }
+    }
+
+    // ── Slide 14: Tu Archivo 2026 (Spotify Listening Archive) ──
+    let arcDays = [];
+    let arcIdx = 0;
+
+    function initArchive(d) {
+      arcDays = Array.isArray(d.archiveDays) ? d.archiveDays : [];
+      const tabsEl = document.getElementById('arc-tabs');
+      if (!tabsEl || !arcDays.length) return;
+      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      tabsEl.innerHTML = arcDays.map((day, i) => `
+        <button type="button" class="arc-tab ${i === 0 ? 'is-on' : ''}" data-ai="${i}" role="tab">
+          0${i + 1} · ${esc(day.shortDate)}
+        </button>
+      `).join('');
+      tabsEl.querySelectorAll('.arc-tab').forEach((btn) => {
+        if (fineHover) btn.addEventListener('pointerenter', () => {
+          if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.06, { minGap: 75, key: 'arc_hov' });
+        });
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectArchiveDay(Number(btn.dataset.ai), true);
+        });
+      });
+      selectArchiveDay(0, false);
+    }
+
+    function selectArchiveDay(i, withSfx = false) {
+      if (!arcDays.length) return;
+      const prev = arcIdx;
+      arcIdx = ((i % arcDays.length) + arcDays.length) % arcDays.length;
+      const dir = arcIdx >= prev ? 1 : -1;
+      const day = arcDays[arcIdx];
+
+      const slideEl = document.getElementById('slide-archive');
+      if (slideEl) {
+        slideEl.style.setProperty('--arc-tint', day.tint || '#ff9de5');
+        slideEl.style.setProperty('--ac1', day.c1 || '#ff6ad5');
+        slideEl.style.setProperty('--ac2', day.c2 || '#ff4632');
+      }
+      const tabs = document.querySelectorAll('#arc-tabs .arc-tab');
+      tabs.forEach((b, k) => {
+        const on = k === arcIdx;
+        b.classList.toggle('is-on', on);
+        if (on && withSfx && window.innerWidth <= 720) {
+          const wrap = b.parentElement;
+          if (wrap) {
+            const left = Math.max(0, b.offsetLeft - (wrap.clientWidth - b.offsetWidth) / 2);
+            wrap.scrollTo({ left, behavior: 'smooth' });
+          }
+        }
+      });
+
+      const tag = document.getElementById('arc-tag');
+      const full = document.getElementById('arc-date-full');
+      const title = document.getElementById('arc-title');
+      const chron = document.getElementById('arc-chronicle');
+      const stats = document.getElementById('arc-stats');
+      const card = document.getElementById('arc-card');
+
+      if (tag) tag.textContent = `ARCHIVO 0${arcIdx + 1}/0${arcDays.length} · ${day.tag}`;
+      if (full) full.textContent = day.fullDate;
+      if (title) title.textContent = day.title;
+      if (chron) chron.textContent = day.chronicle;
+      if (stats) {
+        stats.innerHTML = (day.stats || []).map((st) => `
+          <div class="arc-stat">
+            <strong>${esc(st.val)}</strong>
+            <span>${esc(st.lbl)}</span>
+          </div>
+        `).join('');
+      }
+      if (withSfx) {
+        playSfx('tarjetas', 0.34, { minGap: 65, rate: 0.92 + arcIdx * 0.055, key: 'arc_sel' });
+        if (card && !reduced) {
+          gsap.fromTo(card, { x: dir * 18, opacity: 0.35 }, { x: 0, opacity: 1, duration: 0.36, ease: 'power3.out', overwrite: true, clearProps: 'transform' });
+        }
+      }
+    }
+
+    // ── Slide 17: Su Club 2026 (Spotify Wrapped Clubs) ──
+    let clbList = [];
+    let clbIdx = 0;
+
+    function initClub(d) {
+      const cl = d.clock, t = d.totals;
+      clbList = [
+        { name: 'Soft Hearts ★', col: '#f4a9e6', yours: true,  note: `<strong>Su club oficial</strong> — ${fmt(d.words[0].total)} veces «amor», ${cl.eveningPct}% en horario nocturno y pico imbatible a las ${esc(cl.peakHourLabel)}.` },
+        { name: 'Club Serotonin', col: '#ffd400', yours: false, note: `<strong>Club Serotonin</strong> — energía alta y risas sin freno (${fmt(t.laughs)} risas este año, casi califican aquí).` },
+        { name: 'Cloud State',    col: '#9ad4ff', yours: false, note: `<strong>Cloud State</strong> — calma, mensajes largos y charlas lentas hasta quedarse dormidos.` },
+        { name: 'Full Charge',    col: '#1ed760', yours: false, note: `<strong>Full Charge</strong> — ráfagas de adrenalina como su domingo de ${fmt(d.peakDay.messages)} mensajes seguidos.` },
+        { name: 'Cosmic Stereo',  col: '#c4b8ff', yours: false, note: `<strong>Cosmic Stereo</strong> — su lado musical: ${fmt(d.ecosystem.songs)} canciones y ${fmt(d.ecosystem.radioTracks)} pistas en /radio.` },
+        { name: 'Grit Collective',col: '#ffb38a', yours: false, note: `<strong>Grit Collective</strong> — constancia pura: ${d.streak.days} días al hilo sin dejar caer la racha.` }
+      ];
+      const wrap = document.getElementById('clb-clubs');
+      if (!wrap) return;
+      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      wrap.innerHTML = clbList.map((c, i) => `
+        <button type="button" class="clb-chip ${c.yours ? 'is-yours' : ''} ${i === 0 ? 'is-on' : ''}" data-ci="${i}" style="--cc-col:${c.col};" role="tab">
+          ${esc(c.name)}
+        </button>
+      `).join('');
+      wrap.querySelectorAll('.clb-chip').forEach((btn) => {
+        if (fineHover) btn.addEventListener('pointerenter', () => {
+          if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.06, { minGap: 75, key: 'clb_hov' });
+        });
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectClub(Number(btn.dataset.ci), true);
+        });
+      });
+
+      const med = document.getElementById('clb-medallion');
+      if (med) {
+        med.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSfx('celebration', 0.46, { minGap: 180 });
+          const r = med.getBoundingClientRect();
+          spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.5, ['#f4a9e6', '#ffd400', '#7b61ff', '#1ed760', '#f4f1ea'], 38);
+          if (!reduced) {
+            gsap.fromTo(med, { scale: 0.92 }, { scale: 1, duration: 0.44, ease: 'back.out(2.1)', clearProps: 'transform' });
+          }
+        });
+      }
+      selectClub(0, false);
+    }
+
+    function selectClub(i, withSfx = false) {
+      if (!clbList.length) return;
+      clbIdx = ((i % clbList.length) + clbList.length) % clbList.length;
+      const c = clbList[clbIdx];
+      const chips = document.querySelectorAll('#clb-clubs .clb-chip');
+      chips.forEach((b, k) => {
+        const on = k === clbIdx;
+        b.classList.toggle('is-on', on);
+        if (on && withSfx && window.innerWidth <= 720) {
+          const wrap = b.parentElement;
+          if (wrap) {
+            const left = Math.max(0, b.offsetLeft - (wrap.clientWidth - b.offsetWidth) / 2);
+            wrap.scrollTo({ left, behavior: 'smooth' });
+          }
+        }
+      });
+      const note = document.getElementById('clb-note');
+      if (note) {
+        note.innerHTML = c.note;
+        if (withSfx && !reduced) gsap.fromTo(note, { y: 5, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: 'power3.out', overwrite: true });
+      }
+      if (withSfx) playSfx('seleccionsi', 0.28, { minGap: 55, rate: 0.94 + clbIdx * 0.045, key: 'clb_sel' });
     }
 
     // ── Editorial Full-Bleed Dual-Line SVG Sprint Chart (Interactive Scrub + Legend Solo) ──
@@ -5787,6 +6950,9 @@
       if (id === 'receipt') {
         gsap.set('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' });
       }
+      if (id === 'status') {
+        gsap.set('#st-chem-fill', { scaleX: 0 });
+      }
     }
 
     // ── Master GSAP Slide Enter Choreography (fluid, zero flash, interruption-safe) ──
@@ -5827,7 +6993,16 @@
         if (id === 'versus') selectVersusRound(0, false);
         if (id === 'pulse') selectPulseMode(0, false);
         if (id === 'clock') drawPolarClock(gsap.timeline());
+        if (id === 'status') {
+          selectStatusPillar(0, false);
+          gsap.set('#st-chem-fill', { scaleX: 0.998 });
+          const cv = document.getElementById('st-chem-val');
+          if (cv) cv.textContent = '99.8%';
+        }
         if (id === 'rituals') selectRitual(0, false);
+        if (id === 'trading') selectTradingMob(0, false);
+        if (id === 'archive') selectArchiveDay(0, false);
+        if (id === 'club') selectClub(0, false);
         if (id === 'eco') {
           document.getElementById('eco-commits').textContent = fmt(DATA.ecosystem.commits);
           document.getElementById('eco-songs').textContent = fmt(DATA.ecosystem.songs);
@@ -5937,6 +7112,24 @@
         slide.querySelectorAll('.em-blob').forEach((b, i) => {
           ambientLoops.push(gsap.to(b, { x: i % 2 === 0 ? 36 : -36, y: i === 1 ? -28 : 28, duration: 5.5 + i * 1.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         });
+      } else if (id === 'status') {
+        slideTL.add(() => selectStatusPillar(0, false), 0);
+        slideTL.fromTo('#st-card', { y: 26, scale: 0.96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.64, ease: 'power3.out', clearProps: 'transform' }, 0.05);
+        slideTL.add(() => playSfx('revelacion', 0.34, { minGap: 180 }), 0.08);
+        const chemObj = { v: 0 };
+        const chemEl = document.getElementById('st-chem-val');
+        slideTL.fromTo('#st-chem-fill', { scaleX: 0 }, { scaleX: 0.998, duration: 0.95, ease: 'power3.out' }, 0.22);
+        slideTL.to(chemObj, {
+          v: 99.8,
+          duration: 0.95,
+          ease: 'power3.out',
+          onUpdate: () => { if (chemEl) chemEl.textContent = `${chemObj.v.toFixed(1)}%`; },
+          onComplete: () => { if (chemEl) chemEl.textContent = '99.8%'; }
+        }, 0.22);
+        slideTL.fromTo(slide.querySelectorAll('#st-pills .st-pill'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.06, ease: 'power3.out', clearProps: 'transform' }, 0.32);
+        slide.querySelectorAll('#st-pills .st-pill').forEach((_, i) => {
+          slideTL.add(() => playSfx('toggle_on', 0.1, { minGap: 45, rate: 0.94 + i * 0.09, key: 'st_in' + i }), 0.34 + i * 0.06);
+        });
       } else if (id === 'rituals') {
         slideTL.add(() => selectRitual(0, false), 0);
         slideTL.fromTo('#rit-plaque', { y: -22, scale: 0.94, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.62, ease: 'back.out(1.45)', clearProps: 'transform' }, 0.06);
@@ -5947,6 +7140,15 @@
           countUp(el, tg, slideTL, 0.22 + i * 0.05, 0.78, { landSfx: 'toggle_on', landVol: 0.09, landRate: 0.9 + i * 0.07 });
         });
         ambientLoops.push(gsap.fromTo('#rit-sheen', { xPercent: -140 }, { xPercent: 320, duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.8 }));
+      } else if (id === 'trading') {
+        slideTL.add(() => selectTradingMob(0, false), 0);
+        slideTL.fromTo(slide.querySelectorAll('#tc-stage .tc-card'),
+          { y: 28, scale: 0.93, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.62, stagger: 0.11, ease: 'back.out(1.38)', clearProps: 'transform' },
+          0.08
+        );
+        slideTL.add(() => playSfx('tarjetas', 0.36, { minGap: 140, rate: 1.04 }), 0.1);
+        slideTL.add(() => playSfx('tarjetas', 0.28, { minGap: 90, rate: 0.94, key: 'tc_in2' }), 0.24);
       } else if (id === 'book') {
         slideTL.add(() => playSfx('revelacion', 0.3, { minGap: 180 }), 0.1);
         slideTL.fromTo('#book-cover', { rotate: -9, x: -34, opacity: 0 }, { rotate: -3, x: 0, opacity: 1, duration: 0.74, ease: 'back.out(1.35)' }, 0.06);
@@ -5959,6 +7161,11 @@
         slideTL.add(() => {
           ambientLoops.push(gsap.to('#book-cover', { y: -7, rotate: -1.8, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
         }, 0.85);
+      } else if (id === 'archive') {
+        slideTL.add(() => selectArchiveDay(0, false), 0);
+        slideTL.fromTo(slide.querySelectorAll('#arc-tabs .arc-tab'), { y: -12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, stagger: 0.045, ease: 'power3.out', clearProps: 'transform' }, 0.06);
+        slideTL.fromTo('#arc-card', { y: 24, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.58, ease: 'power3.out', clearProps: 'transform' }, 0.14);
+        slideTL.add(() => playSfx('revelacion', 0.32, { minGap: 180 }), 0.14);
       } else if (id === 'receipt') {
         slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0.06);
         slideTL.fromTo('#rc-sheet', { y: -16 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0.06);
@@ -5998,6 +7205,20 @@
         slideTL.fromTo(slide.querySelectorAll('.eco-track'), { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, stagger: 0.065, ease: 'power3.out', clearProps: 'transform' }, 0.2);
         slideTL.add(() => playSfx('colors', 0.28, { minGap: 180 }), 0.42);
         slideTL.fromTo(slide.querySelectorAll('.eco-track-bar'), { scaleY: 0 }, { scaleY: 1, duration: 0.42, stagger: 0.065, ease: 'power3.out' }, 0.24);
+      } else if (id === 'club') {
+        slideTL.add(() => selectClub(0, false), 0);
+        slideTL.fromTo('#clb-medallion', { scale: 0.78, rotate: -18, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.72, ease: 'back.out(1.55)', clearProps: 'transform' }, 0.06);
+        slideTL.fromTo(slide.querySelectorAll('.clb-role-box'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' }, 0.24);
+        slideTL.fromTo(slide.querySelectorAll('#clb-clubs .clb-chip'), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, stagger: 0.04, ease: 'power3.out', clearProps: 'transform' }, 0.3);
+        slideTL.add(() => {
+          playSfx('celebration', 0.38, { minGap: 200 });
+          const med = document.getElementById('clb-medallion');
+          if (med) {
+            const r = med.getBoundingClientRect();
+            spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.5, ['#f4a9e6', '#ffd400', '#7b61ff', '#1ed760'], 28);
+          }
+        }, 0.16);
+        ambientLoops.push(gsap.to('#clb-ring-svg', { rotation: '+=360', duration: 28, ease: 'none', repeat: -1 }));
       } else if (id === 'finale') {
         gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50, rotation: 0 });
         slideTL.add(() => playSfx('launch', 0.36, { minGap: 250 }), 0.02);
@@ -6112,12 +7333,19 @@
         sub: 'Unas pocas terminaron mandando.'
       },
       emojis: {
-        mode: 'charms',
-        set: 'chemistry',
-        tint: '#b3a5ff',
+        mode: 'ribbons',
+        tint: '#f4a9e6',
         c: ['#ff6ad5', '#7b61ff', '#1ed760', '#ffd400'],
         lines: ['Ustedes y sus emojis', 'tuvieron química.'],
         sub: 'Así se vio su aura visual en 2026.'
+      },
+      status: {
+        mode: 'charms',
+        set: 'chemistry',
+        tint: '#b7a8ff',
+        c: ['#7b61ff', '#ff6ad5', '#1ed760', '#ffd400'],
+        lines: ['A este ritmo ya es', 'telepatía.'],
+        sub: 'Su estado oficial de química en 2026.'
       },
       rituals: {
         mode: 'aurora',
@@ -6126,12 +7354,26 @@
         lines: ['Lo cotidiano también', 'hace historia.'],
         sub: 'Y un mensaje cruzó una marca única.'
       },
+      trading: {
+        mode: 'clash',
+        tint: '#ffe082',
+        c: ['#ff6ad5', '#1ed760', '#ffd400', '#7b61ff'],
+        lines: ['Dos protagonistas.', 'Dos cartas únicas.'],
+        sub: 'Edición holográfica oficial 2026.'
+      },
       book: {
         mode: 'ribbons',
         tint: '#ffe27a',
         c: ['#ffd400', '#ff5e1a', '#ff6ad5', '#1ed760'],
         lines: ['Si imprimieran todo', 'lo que hablaron…'],
         sub: 'Vayan haciendo espacio en la estantería.'
+      },
+      archive: {
+        mode: 'ribbons',
+        tint: '#ff9de5',
+        c: ['#ff6ad5', '#38bdf8', '#ffd400', '#7b61ff'],
+        lines: ['Cinco fechas que no', 'se repiten.'],
+        sub: 'Abrimos su archivo oficial del 2026.'
       },
       eco: {
         mode: 'charms',
@@ -6140,6 +7382,13 @@
         c: ['#38bdf8', '#1ed760', '#ffd400', '#a855f7'],
         lines: ['No fue solo una', 'conversación.'],
         sub: 'Construyeron un universo alrededor.'
+      },
+      club: {
+        mode: 'orbits',
+        tint: '#f4a9e6',
+        c: ['#ff6ad5', '#7b61ff', '#ffd400', '#1ed760'],
+        lines: ['Solo unos pocos entran', 'a este club.'],
+        sub: 'Descubran su membresía 2026.'
       },
       finale: {
         mode: 'aurora',
@@ -6800,7 +8049,7 @@
     let px = 0, py = 0, pOn = false, activePointerId = null;
     app.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch' || pOn) return;
-      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap, .rev-rail, .vs-dock, .pls-tabs, .pls-btn, .rit-plaque, .rit-grid, .topbar')) return;
+      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap, .rev-rail, .vs-dock, .pls-tabs, .pls-btn, .rit-plaque, .rit-grid, .st-pills, .tc-stage, .tc-mob-tabs, .arc-tabs, .arc-card, .clb-medallion, .clb-clubs, .topbar')) return;
       pOn = true;
       activePointerId = e.pointerId;
       px = e.clientX;
@@ -6938,7 +8187,7 @@
     // ── Boot ──
     async function boot() {
       try {
-        const r = await fetch('./assets/data/replay-2026.json?v=20261225v7', { cache: 'no-store' });
+        const r = await fetch('./assets/data/replay-2026.json?v=20261226v8', { cache: 'no-store' });
         DATA = await r.json();
       } catch (e) { console.error(e); return; }
 
@@ -6958,7 +8207,11 @@
             if (id === 'cards') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Siguiente' }, { key: g.back, label: 'Salir' }];
             if (id === 'versus') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ronda' }, { key: g.back, label: 'Salir' }];
             if (id === 'pulse') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Pulsar' }, { key: g.back, label: 'Salir' }];
+            if (id === 'status') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Pilar' }, { key: g.back, label: 'Salir' }];
             if (id === 'rituals') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ritual' }, { key: g.confirm, label: 'Celebrar' }, { key: g.back, label: 'Salir' }];
+            if (id === 'trading') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Carta' }, { key: g.confirm, label: 'Brillar' }, { key: g.back, label: 'Salir' }];
+            if (id === 'archive') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Fecha' }, { key: g.back, label: 'Salir' }];
+            if (id === 'club') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Club' }, { key: g.confirm, label: 'Medalla' }, { key: g.back, label: 'Salir' }];
             if (id === 'finale') return [{ key: g.confirm, label: 'Siguiente' }, { key: g.dpadLR, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
             if (id === 'revive') return [{ key: g.dpadLR, label: 'Explorar' }, { key: g.confirm, label: 'Repetir' }, { key: g.l1r1, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
             return [{ key: g.dpadLR, label: 'Capítulo' }, { key: g.alt1, label: 'Audio' }, { key: g.back, label: 'Salir' }];
@@ -6974,6 +8227,8 @@
               else if (id === 'cards') flipCard();
               else if (id === 'pulse') triggerPulseWave(true);
               else if (id === 'rituals') document.getElementById('rit-plaque')?.click();
+              else if (id === 'trading') document.querySelector(`#tc-stage .tc-card[data-tc-idx="${tcMobIdx}"]`)?.click();
+              else if (id === 'club') document.getElementById('clb-medallion')?.click();
               else if (id === 'finale') { stepBy(1); }
               else if (id === 'revive') { seenPreludes.clear(); goTo(0); }
               api.pulse(28, 0.24, 0.12);
@@ -6986,7 +8241,11 @@
             if (id === 'cards') { cycleCard(dx); api.pulse(18, 0.14, 0.08); }
             else if (id === 'versus') { selectVersusRound(vsIdx + dx, true); api.pulse(18, 0.14, 0.08); }
             else if (id === 'pulse') { selectPulseMode(plsIdx + dx, true); api.pulse(18, 0.14, 0.08); }
+            else if (id === 'status') { selectStatusPillar(stIdx + dx, true); api.pulse(18, 0.14, 0.08); }
             else if (id === 'rituals') { selectRitual(ritIdx + dx, true); api.pulse(18, 0.14, 0.08); }
+            else if (id === 'trading') { selectTradingMob(tcMobIdx + dx, true); api.pulse(18, 0.14, 0.08); }
+            else if (id === 'archive') { selectArchiveDay(arcIdx + dx, true); api.pulse(18, 0.14, 0.08); }
+            else if (id === 'club') { selectClub(clbIdx + dx, true); api.pulse(18, 0.14, 0.08); }
             else if (id === 'revive') { document.getElementById('rev-rail')?.scrollBy({ left: dx * 260, behavior: 'smooth' }); api.pulse(16, 0.12, 0.06); }
             else { stepBy(dx); api.pulse(20, 0.16, 0.08); }
           },
