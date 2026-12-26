@@ -68,7 +68,7 @@
     .quiz-opt, .w-row, .rc-row, .rc-barcode,
     .clk-phase, .hof-tab, .vs-rnd, .pls-tab, .pls-btn,
     .rit-plaque, .rit-tile, .rev-item, .c-card, .sp-leg-btn,
-    .st-pill, .tc-slot, .tc-flip-all, .tc-mob-tab, .arc-tab, .arc-filter, .arc-step, .clb-chip, .clb-medallion {
+    .st-pill, .tc-slot, .tc-flip-all, .tc-mob-tab, .arc-tab, .arc-filter, .clb-chip, .clb-medallion {
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
@@ -79,7 +79,7 @@
     .quiz-opt:active:not(.is-correct):not(.is-wrong),
     .w-row:active, .clk-phase:active, .hof-tab:active,
     .vs-rnd:active, .pls-tab:active, .rit-tile:active,
-    .st-pill:active, .tc-mob-tab:active, .arc-tab:active, .arc-filter:active, .arc-step:active, .clb-chip:active { transform: scale(0.97); transition-duration: 110ms; }
+    .st-pill:active, .tc-mob-tab:active, .arc-tab:active, .arc-filter:active, .clb-chip:active { transform: scale(0.97); transition-duration: 110ms; }
     .rc-row:active, .rc-barcode:active { opacity: 0.76; }
 
     #app {
@@ -3903,14 +3903,14 @@
       max-width: 780px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
     }
     .arc-filters {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 7px;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       touch-action: pan-x;
@@ -3924,7 +3924,7 @@
       border-radius: 999px;
       background: transparent;
       color: inherit;
-      padding: 6px 11px;
+      padding: 6px 12px;
       font: 700 10px/1 var(--font-mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -3941,41 +3941,6 @@
     }
     @media (hover: hover) and (pointer: fine) {
       .arc-filter:not(.is-on):hover { opacity: 1; border-color: currentColor; }
-    }
-    .arc-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex: 0 0 auto;
-    }
-    .arc-step {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      border: 1.5px solid color-mix(in srgb, currentColor 52%, transparent);
-      background: transparent;
-      color: inherit;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font: 800 14px/1 var(--font-sans);
-      cursor: pointer;
-      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 130ms ease;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .arc-step:hover {
-        background: var(--arc-ink, #f4f1ea);
-        color: var(--arc-bg, #e11d48);
-        border-color: var(--arc-ink, #f4f1ea);
-      }
-    }
-    .arc-count {
-      font: 800 11px/1 var(--font-mono);
-      letter-spacing: 0.08em;
-      font-variant-numeric: tabular-nums;
-      min-width: 48px;
-      text-align: center;
-      opacity: 0.86;
     }
     .arc-tabs {
       display: flex;
@@ -4032,21 +3997,6 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-    }
-    .arc-badges {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .arc-who {
-      font: 800 10px/1 var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: var(--arc-ink, #f4f1ea);
-      color: var(--arc-bg, #e11d48);
-      padding: 6px 10px;
-      border-radius: 2px;
     }
     .arc-tag {
       font: 800 10px/1 var(--font-mono);
@@ -4324,15 +4274,14 @@
       .tc-name { font-size: 2.6rem; }
       .tc-hint { font-size: 9px; }
 
-      .arc-shell { gap: 11px; }
-      .arc-controls { gap: 8px; }
-      .arc-filter { padding: 5px 8px; font-size: 9px; letter-spacing: 0.06em; }
-      .arc-step { width: 27px; height: 27px; font-size: 13px; }
-      .arc-count { font-size: 10px; min-width: 42px; }
+      .arc-shell { gap: 12px; }
+      .arc-controls { gap: 6px; }
+      .arc-filters { justify-content: flex-start; gap: 6px; }
+      .arc-filter { padding: 5px 9px; font-size: 9px; letter-spacing: 0.06em; }
       .arc-tabs { padding: 2px 2px 6px; gap: 6px; }
       .arc-tab { padding: 6px 9px; font-size: 9.5px; }
-      .arc-body { gap: 9px; }
-      .arc-who, .arc-tag { padding: 5px 8px; font-size: 9px; }
+      .arc-body { gap: 10px; }
+      .arc-tag { padding: 5px 8px; font-size: 9px; }
       .arc-date-full { font-size: 9.5px; }
       .arc-title { font-size: 1.72rem; line-height: 1.02; }
       .arc-chronicle { font-size: 0.84rem; line-height: 1.38; }
@@ -5626,18 +5575,10 @@
             <div class="eyebrow anim-el"><span class="chap-no">14</span><span class="chap-name">Tu Archivo 2026</span></div>
             <div class="arc-controls anim-el" id="arc-controls">
               <div class="arc-filters" id="arc-filters" role="group" aria-label="Filtrar logros por protagonista"></div>
-              <div class="arc-nav" aria-label="Navegar logros">
-                <button type="button" class="arc-step" id="arc-prev" aria-label="Logro anterior">&#8249;</button>
-                <span class="arc-count" id="arc-count">01 / 16</span>
-                <button type="button" class="arc-step" id="arc-next" aria-label="Siguiente logro">&#8250;</button>
-              </div>
             </div>
             <div class="arc-body anim-el" id="arc-body">
               <div class="arc-meta">
-                <div class="arc-badges">
-                  <span class="arc-who" id="arc-who">LOS DOS</span>
-                  <span class="arc-tag" id="arc-tag"></span>
-                </div>
+                <span class="arc-tag" id="arc-tag"></span>
                 <span class="arc-date-full" id="arc-date-full"></span>
               </div>
               <h2 class="arc-title" id="arc-title"></h2>
@@ -6900,8 +6841,7 @@
       if (!arcAllDays.length) return;
 
       const filtersEl = document.getElementById('arc-filters');
-      const prevBtn = document.getElementById('arc-prev');
-      const nextBtn = document.getElementById('arc-next');
+      const tabsEl = document.getElementById('arc-tabs');
       const counts = {
         all: arcAllDays.length,
         yaire: arcAllDays.filter((x) => x.who === 'yaire').length,
@@ -6925,17 +6865,15 @@
           });
         });
       }
-      if (prevBtn) {
-        prevBtn.addEventListener('click', (e) => {
+      if (tabsEl) {
+        tabsEl.addEventListener('wheel', (e) => {
+          if (tabsEl.scrollWidth <= tabsEl.clientWidth + 4) return;
+          const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+          if (!raw) return;
+          e.preventDefault();
           e.stopPropagation();
-          selectArchiveDay(arcIdx - 1, true);
-        });
-      }
-      if (nextBtn) {
-        nextBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          selectArchiveDay(arcIdx + 1, true);
-        });
+          tabsEl.scrollLeft += raw * 1.15;
+        }, { passive: false });
       }
       setArchiveFilter('all', false);
     }
@@ -7019,9 +6957,7 @@
       });
 
       const ghost = document.getElementById('arc-ghost');
-      const who = document.getElementById('arc-who');
       const tag = document.getElementById('arc-tag');
-      const count = document.getElementById('arc-count');
       const full = document.getElementById('arc-date-full');
       const title = document.getElementById('arc-title');
       const chron = document.getElementById('arc-chronicle');
@@ -7029,9 +6965,12 @@
       const body = document.getElementById('arc-body');
 
       if (ghost) ghost.textContent = day.shortDate;
-      if (who) who.textContent = day.whoLabel || '2026';
-      if (tag) tag.textContent = `${pad2(arcIdx + 1)}/${pad2(arcDays.length)} · ${day.tag}`;
-      if (count) count.textContent = `${pad2(arcIdx + 1)} / ${pad2(arcDays.length)}`;
+      if (tag) {
+        const prefix = `${pad2(arcIdx + 1)}/${pad2(arcDays.length)}`;
+        tag.textContent = arcFilter === 'all' && day.whoLabel
+          ? `${prefix} · ${day.whoLabel} · ${day.tag}`
+          : `${prefix} · ${day.tag}`;
+      }
       if (full) full.textContent = day.fullDate;
       if (title) title.textContent = day.title;
       if (chron) chron.textContent = day.chronicle;
