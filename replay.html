@@ -4057,7 +4057,14 @@
       opacity: 0.74;
     }
 
-    /* ── Slide 17: Su Club 2026 (Electric Wrapped Ultraviolet Poster) ── */
+    /* ── Slide 17: Su Club 2026 (Spotify Wrapped 2025 Tactile Editorial Club Pass) ── */
+    #slide-club {
+      transition: background-color 400ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms ease;
+    }
+    #slide-club .chap-no {
+      background: var(--clb-acc, #d81b5a);
+      color: var(--clb-acc-ink, #f4f1ea);
+    }
     .clb-art {
       position: absolute;
       inset: 0;
@@ -4065,190 +4072,214 @@
       overflow: hidden;
       z-index: 1;
     }
-    .clb-arc {
+    .clb-ghost {
       position: absolute;
-      top: -22vmax;
-      right: -18vmax;
-      width: 44vmax;
-      height: 44vmax;
-      border-radius: 50%;
-      background: #db2777;
-      opacity: 0.92;
-      will-change: transform;
-    }
-    .clb-wedge {
-      position: absolute;
-      bottom: -14%;
-      left: -10%;
-      width: 42vw;
-      height: 26vh;
-      background: #c8ff2e;
-      transform: rotate(11deg);
-      will-change: transform;
+      left: 50%;
+      bottom: -5vh;
+      transform: translateX(-50%);
+      font: 900 clamp(5.5rem, 17vw, 15.5rem)/0.82 var(--font-sans);
+      letter-spacing: -0.055em;
+      color: currentColor;
+      opacity: 0.048;
+      white-space: nowrap;
+      user-select: none;
+      will-change: transform, opacity;
     }
     .clb-shell {
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 920px;
+      max-width: 860px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 18px;
-      color: #f4f1ea;
     }
-    .clb-spread {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(24px, 5vw, 56px);
+    .clb-pass {
       width: 100%;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      border-radius: 16px;
+      background: var(--clb-card, #fbf6f7);
+      color: var(--clb-ink, #1f0b14);
+      border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+      box-shadow: 0 28px 60px -24px rgba(15, 8, 12, 0.22), 0 6px 18px -6px rgba(15, 8, 12, 0.09);
+      overflow: hidden;
+      transition: background-color 360ms ease, color 260ms ease, border-color 320ms ease;
+      will-change: transform, opacity;
+    }
+    .clb-emblem-zone {
+      position: relative;
+      background: var(--clb-plate, #efd1db);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px 22px;
+      border-right: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+      transition: background-color 360ms ease;
     }
     .clb-medallion {
       position: relative;
-      width: clamp(184px, 24vw, 248px);
-      height: clamp(184px, 24vw, 248px);
+      width: 186px;
+      height: 186px;
       border-radius: 50%;
-      border: 3px solid #ffd400;
-      background: #0a0a0a;
-      box-shadow: 10px 10px 0 #1ed760;
+      border: 1.5px solid color-mix(in srgb, currentColor 20%, transparent);
+      background: var(--clb-seal, #fbf6f7);
+      color: inherit;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 180ms ease;
+      box-shadow: 0 12px 28px -12px rgba(15, 8, 12, 0.22);
+      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), background-color 320ms ease, box-shadow 220ms ease;
       will-change: transform;
     }
-    .clb-medallion:active { transform: translate(3px, 3px) scale(0.95); box-shadow: 4px 4px 0 #1ed760; }
+    .clb-medallion:active { transform: scale(0.95); }
     @media (hover: hover) and (pointer: fine) {
-      .clb-medallion:hover { transform: translate(-2px, -2px) scale(1.03); }
+      .clb-medallion:hover { transform: scale(1.035); box-shadow: 0 18px 36px -14px rgba(15, 8, 12, 0.28); }
     }
     .clb-ring-svg {
       position: absolute;
-      inset: 8px;
-      width: calc(100% - 16px);
-      height: calc(100% - 16px);
+      inset: 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
       pointer-events: none;
       will-change: transform;
     }
     .clb-crest {
       position: relative;
       z-index: 2;
-      width: 44%;
-      height: 44%;
+      width: 48%;
+      height: 48%;
+      display: block;
     }
-    .clb-info {
+    .clb-emblem-cap {
+      font: 700 10px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.62;
+    }
+    .clb-dossier {
+      padding: 30px 34px 28px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      justify-content: space-between;
       text-align: left;
-      gap: 12px;
+      gap: 16px;
+      min-width: 0;
     }
-    .clb-title-row {
+    .clb-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .clb-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--clb-acc, #d81b5a);
+      color: var(--clb-acc-ink, #f4f1ea);
+      font: 800 10px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .clb-folio {
+      font: 700 10.5px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.56;
+    }
+    .clb-heading {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
+      gap: 4px;
     }
     .clb-name {
-      font: 900 clamp(2.5rem, 6vw, 4.2rem)/0.9 var(--font-sans);
-      letter-spacing: -0.055em;
-      color: #f4f1ea;
+      font: 900 clamp(2.15rem, 4.4vw, 3.25rem)/0.96 var(--font-sans);
+      letter-spacing: -0.04em;
+      color: inherit;
     }
-    .clb-sub-stamp {
-      display: inline-block;
-      font: 500 clamp(1.75rem, 4.2vw, 2.85rem)/0.95 var(--font-serif);
+    .clb-name em {
+      font-family: var(--font-serif);
+      font-weight: 400;
       font-style: italic;
-      color: #0a0a0a;
-      background: #ffd400;
-      padding: 0.06em 0.3em 0.12em;
-      transform: rotate(-2deg);
-      box-shadow: 6px 6px 0 #0a0a0a;
+      color: var(--clb-acc, #d81b5a);
+      letter-spacing: -0.01em;
     }
     .clb-desc {
-      font: 600 clamp(0.92rem, 1.8vw, 1.05rem)/1.42 var(--font-sans);
-      color: rgba(244, 241, 234, 0.88);
-      max-width: 44ch;
+      font: 500 clamp(0.92rem, 1.5vw, 1.02rem)/1.46 var(--font-sans);
+      opacity: 0.82;
+      max-width: 46ch;
     }
     .clb-roles {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       width: 100%;
-      margin-top: 2px;
-      border-top: 2px solid rgba(244, 241, 234, 0.32);
-      padding-top: 12px;
+      border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+      padding-top: 14px;
+      gap: 14px;
     }
     .clb-role-box {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      padding-right: 12px;
+      min-width: 0;
     }
     .clb-role-box + .clb-role-box {
-      border-left: 1.5px solid rgba(244, 241, 234, 0.28);
+      border-left: 1px solid color-mix(in srgb, currentColor 14%, transparent);
       padding-left: 14px;
-      padding-right: 0;
     }
     .clb-role-box small {
-      font: 800 9px/1 var(--font-mono);
-      letter-spacing: 0.14em;
+      font: 700 9.5px/1 var(--font-mono);
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--rl-col, #ffd400);
+      color: var(--clb-acc, #d81b5a);
     }
     .clb-role-box strong {
-      font: 900 1.05rem/1.1 var(--font-sans);
-      letter-spacing: -0.025em;
-      color: #f4f1ea;
+      font: 800 1.02rem/1.15 var(--font-sans);
+      letter-spacing: -0.02em;
+      color: inherit;
     }
     .clb-role-box span {
-      font: 600 11px/1.25 var(--font-sans);
-      color: rgba(244, 241, 234, 0.72);
-    }
-    .clb-clubs-wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 9px;
-      padding-top: 12px;
-      border-top: 2px solid rgba(244, 241, 234, 0.26);
+      font: 500 11.5px/1.28 var(--font-sans);
+      opacity: 0.68;
     }
     .clb-clubs {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       width: 100%;
       flex-wrap: wrap;
     }
     .clb-chip {
-      border: 1.5px solid rgba(244, 241, 234, 0.36);
-      border-radius: 4px;
-      background: rgba(10, 10, 10, 0.24);
-      color: #f4f1ea;
-      padding: 7px 12px;
-      font: 800 10.5px/1 var(--font-mono);
+      border: 1.5px solid color-mix(in srgb, currentColor 24%, transparent);
+      border-radius: 999px;
+      background: transparent;
+      color: inherit;
+      padding: 8px 15px;
+      font: 700 11px/1 var(--font-mono);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms ease;
+      white-space: nowrap;
+      opacity: 0.74;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 140ms ease;
     }
     .clb-chip.is-on {
-      background: var(--cc-col, #ffd400);
-      color: #0a0a0a;
-      border-color: #0a0a0a;
-      box-shadow: 3px 3px 0 #0a0a0a;
-      transform: translate(-1px, -1px);
+      background: var(--clb-ink, #1f0b14);
+      color: var(--clb-bg, #f4dde4);
+      border-color: var(--clb-ink, #1f0b14);
+      opacity: 1;
     }
     @media (hover: hover) and (pointer: fine) {
-      .clb-chip:not(.is-on):hover { background: rgba(10, 10, 10, 0.45); border-color: #f4f1ea; }
-    }
-    .clb-note {
-      font: 600 0.88rem/1.38 var(--font-sans);
-      color: rgba(244, 241, 234, 0.9);
-      text-align: center;
-      min-height: 1.5em;
-      max-width: 58ch;
+      .clb-chip:not(.is-on):hover { opacity: 1; border-color: color-mix(in srgb, currentColor 65%, transparent); }
     }
 
     @media (max-width: 720px) {
@@ -4290,24 +4321,25 @@
       .arc-stat strong { font-size: 0.98rem; letter-spacing: -0.03em; }
       .arc-stat span { font-size: 7.5px; letter-spacing: 0.06em; }
 
-      .clb-arc { width: 52vmax; height: 52vmax; top: -32vmax; right: -24vmax; }
-      .clb-wedge { width: 62vw; height: 14vh; bottom: -8%; }
-      .clb-shell { gap: 11px; }
-      .clb-spread { grid-template-columns: 1fr; justify-items: center; gap: 11px; }
-      .clb-medallion { width: 132px; height: 132px; box-shadow: 7px 7px 0 #1ed760; }
-      .clb-info { align-items: center; text-align: center; gap: 8px; }
-      .clb-title-row { align-items: center; gap: 5px; }
-      .clb-name { font-size: 2.05rem; }
-      .clb-sub-stamp { font-size: 1.4rem; box-shadow: 4px 4px 0 #0a0a0a; }
-      .clb-desc { font-size: 0.82rem; line-height: 1.34; }
-      .clb-roles { padding-top: 9px; text-align: left; }
-      .clb-role-box strong { font-size: 0.9rem; }
-      .clb-role-box span { font-size: 9.5px; }
-      .clb-clubs-wrap { padding-top: 9px; gap: 7px; }
-      .clb-clubs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: none; padding-bottom: 4px; }
+      .clb-shell { gap: 12px; }
+      .clb-pass { grid-template-columns: 1fr; border-radius: 14px; }
+      .clb-emblem-zone { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 14px 18px; border-right: none; border-bottom: 1px solid color-mix(in srgb, currentColor 11%, transparent); }
+      .clb-medallion { width: 88px; height: 88px; flex: 0 0 auto; }
+      .clb-ring-svg { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); }
+      .clb-emblem-cap { text-align: left; font-size: 9px; line-height: 1.35; }
+      .clb-dossier { padding: 16px 18px 16px; gap: 10px; }
+      .clb-status-pill { padding: 5px 9px; font-size: 9px; }
+      .clb-folio { font-size: 9.5px; }
+      .clb-name { font-size: 1.85rem; }
+      .clb-desc { font-size: 0.82rem; line-height: 1.38; }
+      .clb-roles { padding-top: 10px; gap: 10px; }
+      .clb-role-box + .clb-role-box { padding-left: 10px; }
+      .clb-role-box small { font-size: 8.5px; }
+      .clb-role-box strong { font-size: 0.88rem; }
+      .clb-role-box span { font-size: 10px; }
+      .clb-clubs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; scrollbar-width: none; padding: 2px 2px 4px; gap: 6px; }
       .clb-clubs::-webkit-scrollbar { display: none; }
-      .clb-chip { flex: 0 0 auto; padding: 6px 10px; font-size: 9.5px; }
-      .clb-note { font-size: 0.78rem; }
+      .clb-chip { flex: 0 0 auto; padding: 7px 12px; font-size: 10px; }
     }
   </style>
 </head>
@@ -4428,7 +4460,7 @@
       { id: 'archive', bg: '#e11d48', ink: '#f4f1ea', accent: '#ffd400', accent2: '#0a0a0a', light: false, wipe: 'circle' },
       { id: 'receipt', bg: '#e2ddd2', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'bands'  },
       { id: 'eco',     bg: '#0c1630', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ffd400', light: false, wipe: 'circle' },
-      { id: 'club',    bg: '#6b21ff', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'bands'  },
+      { id: 'club',    bg: '#f4dde4', ink: '#1f0b14', accent: '#d81b5a', accent2: '#1f0b14', light: true,  wipe: 'bands'  },
       { id: 'finale',  bg: '#09090b', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' },
       { id: 'revive',  bg: '#0f0f12', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' }
     ];
@@ -5739,53 +5771,41 @@
           </div>
         </section>
 
-        <!-- 17: Su Club 2026 (Electric Wrapped Ultraviolet Poster) -->
-        <section class="slide" data-idx="17">
+        <!-- 17: Su Club 2026 (Spotify Wrapped 2025 Tactile Editorial Club Pass) -->
+        <section class="slide" data-idx="17" id="slide-club">
           <div class="clb-art" aria-hidden="true">
-            <div class="clb-arc" id="clb-arc"></div>
-            <div class="clb-wedge" id="clb-wedge"></div>
+            <div class="clb-ghost" id="clb-ghost">SOFT HEARTS</div>
           </div>
           <div class="clb-shell">
             <div class="eyebrow anim-el"><span class="chap-no">17</span><span class="chap-name">Su Club 2026</span></div>
-            <div class="clb-spread">
-              <button type="button" class="clb-medallion anim-el" id="clb-medallion" aria-label="Celebrar membresía del club">
-                <svg class="clb-ring-svg" id="clb-ring-svg" viewBox="0 0 200 200" aria-hidden="true">
-                  <defs>
-                    <path id="clbTextPath" d="M 100,100 m -76,0 a 76,76 0 1,1 152,0 a 76,76 0 1,1 -152,0" />
-                  </defs>
-                  <text fill="#f4f1ea" font-family="Space Grotesk, Inter, sans-serif" font-size="9.8" font-weight="700" letter-spacing="2.6" textLength="466" lengthAdjust="spacing">
-                    <textPath href="#clbTextPath" startOffset="0%">SOFT HEARTS · CLUB 11 PM · 28E 2026 · WRAPPED · </textPath>
-                  </text>
-                </svg>
-                <svg class="clb-crest" viewBox="0 0 120 120" aria-hidden="true">
-                  <path d="M60 102 C22 78 12 58 12 40 C12 24 25 14 39 14 C49 14 56 20 60 28 C64 20 71 14 81 14 C95 14 108 24 108 40 C108 58 98 78 60 102 Z" fill="#ff6ad5" stroke="#ffd400" stroke-width="4"/>
-                  <path d="M64 36 C51 40 44 54 48 67 C52 79 66 85 78 78 C66 78 58 68 59 56 C59 48 62 41 64 36 Z" fill="#0a0a0a"/>
-                </svg>
-              </button>
-              <div class="clb-info">
-                <div class="clb-title-row">
-                  <span class="k-mask"><span class="k-line clb-name">Soft Hearts</span></span>
-                  <span class="clb-sub-stamp" id="clb-sub-stamp">Club 11 PM.</span>
+            <div class="clb-pass anim-el" id="clb-pass">
+              <div class="clb-emblem-zone">
+                <button type="button" class="clb-medallion" id="clb-medallion" aria-label="Sello oficial del club">
+                  <svg class="clb-ring-svg" id="clb-ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <defs>
+                      <path id="clbTextPath" d="M 100,100 m -76,0 a 76,76 0 1,1 152,0 a 76,76 0 1,1 -152,0" />
+                    </defs>
+                    <text fill="currentColor" opacity="0.62" font-family="Space Grotesk, Inter, sans-serif" font-size="9.4" font-weight="700" letter-spacing="2.4" textLength="464" lengthAdjust="spacing">
+                      <textPath id="clb-ring-text" href="#clbTextPath" startOffset="0%">SOFT HEARTS CLUB · 28E 2026 · MIEMBRO OFICIAL · </textPath>
+                    </text>
+                  </svg>
+                  <svg class="clb-crest" id="clb-crest" viewBox="0 0 120 120" aria-hidden="true"></svg>
+                </button>
+                <span class="clb-emblem-cap" id="clb-emblem-cap">CLUB 11 PM · 28E 2026</span>
+              </div>
+              <div class="clb-dossier" id="clb-dossier">
+                <div class="clb-top-meta">
+                  <span class="clb-status-pill" id="clb-status-pill">★ SU CLUB OFICIAL</span>
+                  <span class="clb-folio" id="clb-folio">NO. 28E-001</span>
                 </div>
-                <p class="clb-desc anim-el"><strong>${fmt(d.words[0].total)}</strong> veces «amor», <strong>${cl.eveningPct}%</strong> de sus noches juntos y pico imbatible a las <strong>${esc(cl.peakHourLabel)}</strong>.</p>
-                <div class="clb-roles anim-el">
-                  <div class="clb-role-box" style="--rl-col:#c8ff2e;">
-                    <small>SOCIA FUNDADORA</small>
-                    <strong>Yaire · La Chispa</strong>
-                    <span>${fmt(pY.starters)} inicios · Autora #100K</span>
-                  </div>
-                  <div class="clb-role-box" style="--rl-col:#ffd400;">
-                    <small>SOCIO FUNDADOR</small>
-                    <strong>Charles · El Romántico</strong>
-                    <span>×6 «te amo» · Arquitecto 28E</span>
-                  </div>
+                <div class="clb-heading">
+                  <h2 class="clb-name" id="clb-name">Soft Hearts <em>Club</em></h2>
                 </div>
+                <p class="clb-desc" id="clb-desc"></p>
+                <div class="clb-roles" id="clb-roles"></div>
               </div>
             </div>
-            <div class="clb-clubs-wrap anim-el">
-              <div class="clb-clubs" id="clb-clubs" role="tablist" aria-label="Clubes de Wrapped 2026"></div>
-              <div class="clb-note" id="clb-note"></div>
-            </div>
+            <div class="clb-clubs anim-el" id="clb-clubs" role="tablist" aria-label="Clubes de Wrapped 2026"></div>
           </div>
         </section>
 
@@ -5840,7 +5860,7 @@
                 { idx: 14, no: '14', cap: 'Tu Archivo',      val: '16 logros',            sub: 'Yaire, Charles y los dos', tint: '#ff9e8f', c1: '#e11d48', c2: '#ffd400' },
                 { idx: 15, no: '15', cap: 'El Recibo',       val: 'Ticket 2026',          sub: 'impreso al detalle',    tint: '#e8e4da', c1: '#1ed760', c2: '#38bdf8' },
                 { idx: 16, no: '16', cap: 'Ecosistema 28E',  val: fmt(d.ecosystem.commits), sub: 'commits · universo',  tint: '#9ad4ff', c1: '#38bdf8', c2: '#1ed760' },
-                { idx: 17, no: '17', cap: 'Su Club 2026',    val: 'Soft Hearts',          sub: 'Club 11 PM · 28E',      tint: '#ffd400', c1: '#6b21ff', c2: '#ff6ad5' },
+                { idx: 17, no: '17', cap: 'Su Club 2026',    val: 'Soft Hearts',          sub: 'Club 11 PM · 28E',      tint: '#f59eb8', c1: '#d81b5a', c2: '#f4dde4' },
                 { idx: 18, no: '18', cap: 'Cierre 2026',     val: 'Gracias',              sub: '310 días activos',      tint: '#c4b8ff', c1: '#7b61ff', c2: '#ff6ad5' }
               ].map((card) => `
               <button type="button" class="rev-item rev-card rev-jump" data-jump="${card.idx}">
@@ -7048,31 +7068,129 @@
       }
     }
 
-    // ── Slide 17: Su Club 2026 (Spotify Wrapped Clubs) ──
+    // ── Slide 17: Su Club 2026 (Spotify Wrapped 2025 Tactile Editorial Clubs) ──
     let clbList = [];
     let clbIdx = 0;
 
     function initClub(d) {
-      const cl = d.clock, t = d.totals;
+      const cl = d.clock, t = d.totals, pY = d.participants.yaire, pC = d.participants.charles;
+      const totalLong = (pY.longMsgs || 0) + (pC.longMsgs || 0);
       clbList = [
-        { name: 'Soft Hearts ★', col: '#f4a9e6', yours: true,  note: `<strong>Su club oficial</strong> — ${fmt(d.words[0].total)} veces «amor», ${cl.eveningPct}% en horario nocturno y pico imbatible a las ${esc(cl.peakHourLabel)}.` },
-        { name: 'Club Serotonin', col: '#ffd400', yours: false, note: `<strong>Club Serotonin</strong> — energía alta y risas sin freno (${fmt(t.laughs)} risas este año, casi califican aquí).` },
-        { name: 'Cloud State',    col: '#9ad4ff', yours: false, note: `<strong>Cloud State</strong> — calma, mensajes largos y charlas lentas hasta quedarse dormidos.` },
-        { name: 'Full Charge',    col: '#1ed760', yours: false, note: `<strong>Full Charge</strong> — ráfagas de adrenalina como su domingo de ${fmt(d.peakDay.messages)} mensajes seguidos.` },
-        { name: 'Cosmic Stereo',  col: '#c4b8ff', yours: false, note: `<strong>Cosmic Stereo</strong> — su lado musical: ${fmt(d.ecosystem.songs)} canciones y ${fmt(d.ecosystem.radioTracks)} pistas en /radio.` },
-        { name: 'Grit Collective',col: '#ffb38a', yours: false, note: `<strong>Grit Collective</strong> — constancia pura: ${d.streak.days} días al hilo sin dejar caer la racha.` }
+        {
+          chip: 'Soft Hearts ★',
+          ghost: 'SOFT HEARTS',
+          titleMain: 'Soft Hearts',
+          titleItalic: 'Club',
+          badge: '★ SU CLUB OFICIAL',
+          folio: 'NO. 28E-001',
+          cap: `CLUB ${cl.peakHourLabel} · MIEMBROS 2026`,
+          ring: 'SOFT HEARTS CLUB · 28E 2026 · MIEMBRO OFICIAL · ',
+          desc: `${fmt(d.words[0].total)} veces «amor», ${cl.eveningPct}% de sus conversaciones en horario nocturno y pico imbatible a las ${esc(cl.peakHourLabel)}.`,
+          bg: '#f4dde4', ink: '#1f0b14', card: '#fbf6f7', plate: '#edd0da', seal: '#fbf6f7', acc: '#d81b5a', accInk: '#f4f1ea', light: true,
+          svg: '<path d="M60 100 C24 77 14 58 14 41 C14 25 26 15 40 15 C49 15 56 21 60 29 C64 21 71 15 80 15 C94 15 106 25 106 41 C106 58 96 77 60 100 Z" fill="#d81b5a"/><path d="M64 36 C51 40 44 53 48 66 C52 78 65 83 76 77 C65 77 57 67 58 55 C58 47 61 41 64 36 Z" fill="#fbf6f7"/>',
+          roles: [
+            { k: 'SOCIA FUNDADORA', v: 'Yaire · La Chispa', s: `${fmt(pY.starters)} inicios · Autora #100K` },
+            { k: 'SOCIO FUNDADOR', v: 'Charles · El Romántico', s: '×6 «te amo» · Arquitecto 28E' }
+          ]
+        },
+        {
+          chip: 'Serotonin',
+          ghost: 'SEROTONIN',
+          titleMain: 'Club',
+          titleItalic: 'Serotonin',
+          badge: '02/06 · CLUB WRAPPED',
+          folio: 'NO. 28E-002',
+          cap: 'ENERGÍA ALTA · BUENAS VIBRAS',
+          ring: 'CLUB SEROTONIN · ENERGÍA ALTA · WRAPPED 2026 · ',
+          desc: `El club de las risas sin freno y el humor diario — sumaron ${fmt(t.laughs)} risas en el año y se quedaron a un paso de clasificar aquí.`,
+          bg: '#fbeaa6', ink: '#1f1404', card: '#fffbeb', plate: '#f4dd7d', seal: '#fffbeb', acc: '#e85d04', accInk: '#fffbeb', light: true,
+          svg: '<g fill="#e85d04"><circle cx="60" cy="60" r="21"/><rect x="56" y="10" width="8" height="20" rx="4"/><rect x="56" y="90" width="8" height="20" rx="4"/><rect x="10" y="56" width="20" height="8" rx="4"/><rect x="90" y="56" width="20" height="8" rx="4"/><rect x="56" y="10" width="8" height="20" rx="4" transform="rotate(45 60 60)"/><rect x="56" y="90" width="8" height="20" rx="4" transform="rotate(45 60 60)"/><rect x="56" y="10" width="8" height="20" rx="4" transform="rotate(135 60 60)"/><rect x="56" y="90" width="8" height="20" rx="4" transform="rotate(135 60 60)"/></g>',
+          roles: [
+            { k: 'SU MARCA 2026', v: `${fmt(t.laughs)} risas`, s: 'Comedia diaria sin filtro' },
+            { k: 'VEREDICTO', v: 'Mención honorífica', s: 'Segundo lugar en afinidad' }
+          ]
+        },
+        {
+          chip: 'Cloud State',
+          ghost: 'CLOUD STATE',
+          titleMain: 'Cloud State',
+          titleItalic: 'Society',
+          badge: '03/06 · CLUB WRAPPED',
+          folio: 'NO. 28E-003',
+          cap: 'CALMA · CHARLAS LARGAS',
+          ring: 'CLOUD STATE SOCIETY · CALMA & NOCHE · 2026 · ',
+          desc: `Para quienes prefieren bajar el ruido y quedarse escribiendo hasta tarde — ${fmt(totalLong)} cartas y testamentos largos en el año.`,
+          bg: '#dcecf8', ink: '#0c1b2e', card: '#f4f9fd', plate: '#c4e0f4', seal: '#f4f9fd', acc: '#0284c7', accInk: '#f4f9fd', light: true,
+          svg: '<g fill="none" stroke="#0284c7" stroke-width="5.5" stroke-linecap="round"><path d="M22 76 C22 60 35 48 51 48 C56 35 69 27 83 30 C96 33 104 45 102 58 C102 68 94 76 84 76 Z" fill="#0284c7" fill-opacity="0.16"/><line x1="28" y1="92" x2="92" y2="92"/><line x1="40" y1="104" x2="80" y2="104"/></g>',
+          roles: [
+            { k: 'TESTAMENTOS', v: `${fmt(totalLong)} mensajes largos`, s: 'Cartas sin prisa' },
+            { k: 'PALABRAS REALES', v: fmt(t.words), s: `Equivale a ${fmt(t.bookPages)} páginas` }
+          ]
+        },
+        {
+          chip: 'Full Charge',
+          ghost: 'FULL CHARGE',
+          titleMain: 'Full Charge',
+          titleItalic: 'Crew',
+          badge: '04/06 · CLUB WRAPPED',
+          folio: 'NO. 28E-004',
+          cap: 'ADRENALINA · DÍAS RÉCORD',
+          ring: 'FULL CHARGE CREW · RITMO IMPARABLE · 2026 · ',
+          desc: `Ráfagas de pura velocidad: ${fmt(d.peakDay.messages)} mensajes en su domingo pico y ${fmt(d.marathon.messages)} seguidos en su maratón continuo.`,
+          bg: '#e1f79c', ink: '#0d1606', card: '#f6fde0', plate: '#ccef6b', seal: '#f6fde0', acc: '#15803d', accInk: '#f6fde0', light: true,
+          svg: '<polygon points="68,12 24,66 56,66 48,108 96,52 64,52" fill="#15803d"/>',
+          roles: [
+            { k: 'DÍA RÉCORD', v: `${fmt(d.peakDay.messages)} msgs`, s: esc(d.peakDay.shortDate) },
+            { k: 'RESPUESTA MEDIANA', v: `${cl.medianReplyMin} min`, s: 'Velocidad casi instantánea' }
+          ]
+        },
+        {
+          chip: 'Cosmic Stereo',
+          ghost: 'COSMIC STEREO',
+          titleMain: 'Cosmic Stereo',
+          titleItalic: 'Club',
+          badge: '05/06 · CLUB WRAPPED',
+          folio: 'NO. 28E-005',
+          cap: 'MÚSICA · 28E RADIO 24/7',
+          ring: 'COSMIC STEREO CLUB · SONIDO 28E · WRAPPED 2026 · ',
+          desc: `Su lado sonoro y creativo: ${fmt(d.ecosystem.songs)} canciones, ${fmt(d.ecosystem.radioTracks)} pistas en 28E Radio y su propio single «Tulipanes pa' Yaire».`,
+          bg: '#161229', ink: '#f4f1ea', card: '#211c3a', plate: '#2b244c', seal: '#161229', acc: '#c4b8ff', accInk: '#161229', light: false,
+          svg: '<g fill="none" stroke="#c4b8ff" stroke-width="4.5"><circle cx="60" cy="60" r="36"/><circle cx="60" cy="60" r="14" fill="#c4b8ff" fill-opacity="0.22"/><ellipse cx="60" cy="60" rx="52" ry="18" transform="rotate(-24 60 60)"/><circle cx="60" cy="60" r="4" fill="#c4b8ff"/></g>',
+          roles: [
+            { k: 'CATÁLOGO 28E', v: `${fmt(d.ecosystem.songs)} canciones`, s: `${fmt(d.ecosystem.radioTracks)} pistas en /radio` },
+            { k: 'HIMNO ORIGINAL', v: "Tulipanes pa' Yaire", s: 'Estreno · 3 de abril' }
+          ]
+        },
+        {
+          chip: 'Grit Collective',
+          ghost: 'GRIT COLLECTIVE',
+          titleMain: 'Grit',
+          titleItalic: 'Collective',
+          badge: '06/06 · CLUB WRAPPED',
+          folio: 'NO. 28E-006',
+          cap: 'CONSTANCIA · 256 DÍAS SEGUIDOS',
+          ring: 'GRIT COLLECTIVE · CONSTANCIA PURA · 2026 · ',
+          desc: `Disciplina que no se rompe: ${d.streak.days} días al hilo sin dejar caer la racha y ${t.activeDays} de ${t.calendarDays} días activos en el año.`,
+          bg: '#e8e1d6', ink: '#171411', card: '#f7f3ec', plate: '#dad0c0', seal: '#f7f3ec', acc: '#c84b11', accInk: '#f7f3ec', light: true,
+          svg: '<g fill="#c84b11"><rect x="18" y="76" width="84" height="18" rx="3"/><rect x="28" y="51" width="64" height="18" rx="3"/><rect x="40" y="26" width="40" height="18" rx="3"/></g>',
+          roles: [
+            { k: 'RACHA INVICTA', v: `${d.streak.days} días`, s: `${esc(d.streak.start)} → ${esc(d.streak.end)}` },
+            { k: 'PRESENCIA 2026', v: `${t.activeDays} / ${t.calendarDays} días`, s: '97.5% del año presentes' }
+          ]
+        }
       ];
+
       const wrap = document.getElementById('clb-clubs');
       if (!wrap) return;
       const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       wrap.innerHTML = clbList.map((c, i) => `
-        <button type="button" class="clb-chip ${c.yours ? 'is-yours' : ''} ${i === 0 ? 'is-on' : ''}" data-ci="${i}" style="--cc-col:${c.col};" role="tab">
-          ${esc(c.name)}
+        <button type="button" class="clb-chip ${i === 0 ? 'is-on' : ''}" data-ci="${i}" role="tab">
+          ${esc(c.chip)}
         </button>
       `).join('');
       wrap.querySelectorAll('.clb-chip').forEach((btn) => {
         if (fineHover) btn.addEventListener('pointerenter', () => {
-          if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.06, { minGap: 75, key: 'clb_hov' });
+          if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.055, { minGap: 75, key: 'clb_hov' });
         });
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -7084,11 +7202,9 @@
       if (med) {
         med.addEventListener('click', (e) => {
           e.stopPropagation();
-          playSfx('celebration', 0.46, { minGap: 180 });
-          const r = med.getBoundingClientRect();
-          spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.5, ['#f4a9e6', '#ffd400', '#7b61ff', '#1ed760', '#f4f1ea'], 38);
+          playSfx('seleccionsi', 0.34, { minGap: 140, rate: 1.04 });
           if (!reduced) {
-            gsap.fromTo(med, { scale: 0.92 }, { scale: 1, duration: 0.44, ease: 'back.out(2.1)', clearProps: 'transform' });
+            gsap.fromTo(med, { scale: 0.93 }, { scale: 1, duration: 0.42, ease: 'back.out(2.2)', clearProps: 'transform' });
           }
         });
       }
@@ -7099,24 +7215,81 @@
       if (!clbList.length) return;
       clbIdx = ((i % clbList.length) + clbList.length) % clbList.length;
       const c = clbList[clbIdx];
+
+      const slideEl = document.getElementById('slide-club');
+      if (slideEl) {
+        slideEl.style.backgroundColor = c.bg;
+        slideEl.style.color = c.ink;
+        slideEl.style.setProperty('--clb-bg', c.bg);
+        slideEl.style.setProperty('--clb-ink', c.ink);
+        slideEl.style.setProperty('--clb-card', c.card);
+        slideEl.style.setProperty('--clb-plate', c.plate);
+        slideEl.style.setProperty('--clb-seal', c.seal);
+        slideEl.style.setProperty('--clb-acc', c.acc);
+        slideEl.style.setProperty('--clb-acc-ink', c.accInk);
+      }
+      if (THEMES[current]?.id === 'club') {
+        app.style.setProperty('--bg', c.bg);
+        app.style.setProperty('--ink', c.ink);
+        app.style.setProperty('--accent', c.acc);
+        app.classList.toggle('is-light', Boolean(c.light));
+        if (!preludeActive) {
+          const tc = document.getElementById('meta-theme-color');
+          if (tc) tc.setAttribute('content', c.bg);
+        }
+      }
+
       const chips = document.querySelectorAll('#clb-clubs .clb-chip');
       chips.forEach((b, k) => {
         const on = k === clbIdx;
         b.classList.toggle('is-on', on);
         if (on && withSfx && window.innerWidth <= 720) {
           const wrap = b.parentElement;
-          if (wrap) {
+          if (wrap && wrap.scrollWidth > wrap.clientWidth + 4) {
             const left = Math.max(0, b.offsetLeft - (wrap.clientWidth - b.offsetWidth) / 2);
             wrap.scrollTo({ left, behavior: 'smooth' });
           }
         }
       });
-      const note = document.getElementById('clb-note');
-      if (note) {
-        note.innerHTML = c.note;
-        if (withSfx && !reduced) gsap.fromTo(note, { y: 5, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: 'power3.out', overwrite: true });
+
+      const ghost = document.getElementById('clb-ghost');
+      const ringTxt = document.getElementById('clb-ring-text');
+      const crest = document.getElementById('clb-crest');
+      const cap = document.getElementById('clb-emblem-cap');
+      const pill = document.getElementById('clb-status-pill');
+      const folio = document.getElementById('clb-folio');
+      const name = document.getElementById('clb-name');
+      const desc = document.getElementById('clb-desc');
+      const roles = document.getElementById('clb-roles');
+      const dossier = document.getElementById('clb-dossier');
+
+      if (ghost) ghost.textContent = c.ghost;
+      if (ringTxt) ringTxt.textContent = c.ring;
+      if (crest) crest.innerHTML = c.svg;
+      if (cap) cap.textContent = c.cap;
+      if (pill) pill.textContent = c.badge;
+      if (folio) folio.textContent = c.folio;
+      if (name) name.innerHTML = `${esc(c.titleMain)} <em>${esc(c.titleItalic)}</em>`;
+      if (desc) desc.textContent = c.desc;
+      if (roles) {
+        roles.innerHTML = c.roles.map((r) => `
+          <div class="clb-role-box">
+            <small>${esc(r.k)}</small>
+            <strong>${esc(r.v)}</strong>
+            <span>${esc(r.s)}</span>
+          </div>
+        `).join('');
       }
-      if (withSfx) playSfx('seleccionsi', 0.28, { minGap: 55, rate: 0.94 + clbIdx * 0.045, key: 'clb_sel' });
+
+      if (withSfx) {
+        playSfx('navegarcarta', 0.28, { minGap: 60, rate: 0.94 + clbIdx * 0.04, key: 'clb_sel' });
+        if (dossier && !reduced) {
+          gsap.fromTo(dossier, { y: 8, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.32, ease: 'power3.out', overwrite: true, clearProps: 'transform' });
+        }
+        if (crest && !reduced) {
+          gsap.fromTo(crest, { scale: 0.84, rotate: -10, opacity: 0.4 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.38, ease: 'back.out(1.7)', overwrite: true, clearProps: 'transform' });
+        }
+      }
     }
 
     // ── Editorial Full-Bleed Dual-Line SVG Sprint Chart (Interactive Scrub + Legend Solo) ──
@@ -7955,21 +8128,12 @@
         slideTL.fromTo(slide.querySelectorAll('.eco-track-bar'), { scaleY: 0 }, { scaleY: 1, duration: 0.42, stagger: 0.065, ease: 'power3.out' }, 0.24);
       } else if (id === 'club') {
         slideTL.add(() => selectClub(0, false), 0);
-        slideTL.fromTo('#clb-arc', { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 0.9, duration: 0.86, ease: 'back.out(1.2)' }, 0);
-        slideTL.fromTo('#clb-wedge', { xPercent: -48, yPercent: 30, rotate: 18 }, { xPercent: 0, yPercent: 0, rotate: 11, duration: 0.82, ease: 'power4.out' }, 0.04);
-        slideTL.fromTo('#clb-medallion', { scale: 0.78, rotate: -18, opacity: 0 }, { scale: 1, rotate: 0, opacity: 1, duration: 0.72, ease: 'back.out(1.55)', clearProps: 'transform' }, 0.06);
-        slideTL.fromTo('#clb-sub-stamp', { rotate: -8, scale: 0.86, y: 14, opacity: 0 }, { rotate: -2, scale: 1, y: 0, opacity: 1, duration: 0.62, ease: 'back.out(1.65)' }, 0.14);
-        slideTL.fromTo(slide.querySelectorAll('.clb-role-box'), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.44, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' }, 0.24);
-        slideTL.fromTo(slide.querySelectorAll('#clb-clubs .clb-chip'), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, stagger: 0.04, ease: 'power3.out', clearProps: 'transform' }, 0.3);
-        slideTL.add(() => {
-          playSfx('celebration', 0.38, { minGap: 200 });
-          const med = document.getElementById('clb-medallion');
-          if (med) {
-            const r = med.getBoundingClientRect();
-            spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.5, ['#ffd400', '#ff6ad5', '#1ed760', '#c8ff2e'], 28);
-          }
-        }, 0.16);
-        ambientLoops.push(gsap.to('#clb-ring-svg', { rotation: '+=360', duration: 28, ease: 'none', repeat: -1 }));
+        slideTL.fromTo('#clb-ghost', { y: 24, opacity: 0 }, { y: 0, opacity: 0.048, duration: 0.72, ease: 'power3.out' }, 0.04);
+        slideTL.fromTo('#clb-pass', { y: 28, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.64, ease: 'power4.out', clearProps: 'transform' }, 0.06);
+        slideTL.fromTo('#clb-medallion', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.58, ease: 'back.out(1.4)', clearProps: 'transform' }, 0.14);
+        slideTL.fromTo(slide.querySelectorAll('#clb-clubs .clb-chip'), { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, stagger: 0.04, ease: 'power3.out', clearProps: 'transform' }, 0.26);
+        slideTL.add(() => playSfx('revelacion', 0.34, { minGap: 200 }), 0.12);
+        ambientLoops.push(gsap.to('#clb-ring-svg', { rotation: '+=360', duration: 36, ease: 'none', repeat: -1 }));
       } else if (id === 'finale') {
         gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50, rotation: 0 });
         slideTL.add(() => playSfx('launch', 0.36, { minGap: 250 }), 0.02);
@@ -8800,7 +8964,7 @@
     let px = 0, py = 0, pOn = false, activePointerId = null;
     app.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'touch' || pOn) return;
-      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap, .rev-rail, .vs-dock, .pls-tabs, .pls-btn, .rit-plaque, .rit-grid, .st-pills, .tc-stage, .tc-mob-tabs, .arc-controls, .arc-tabs, .clb-medallion, .clb-clubs, .topbar')) return;
+      if (e.target.closest('button, a, .c-card, .quiz-opt, .w-row, .receipt-view, .hof-rail, .clk-dial, .sprint-svg-wrap, .rev-rail, .vs-dock, .pls-tabs, .pls-btn, .rit-plaque, .rit-grid, .st-pills, .tc-stage, .tc-mob-tabs, .arc-controls, .arc-tabs, .clb-pass, .clb-clubs, .topbar')) return;
       pOn = true;
       activePointerId = e.pointerId;
       px = e.clientX;
