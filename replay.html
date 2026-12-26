@@ -67,7 +67,7 @@
     .quiz-opt, .w-row, .rc-row, .rc-barcode,
     .clk-phase, .hof-tab, .vs-rnd, .pls-tab, .pls-btn,
     .rit-plaque, .rit-tile, .rev-item, .c-card, .sp-leg-btn,
-    .st-pill, .tc-card, .tc-mob-tab, .arc-tab, .clb-chip, .clb-medallion {
+    .st-pill, .tc-slot, .tc-flip-all, .tc-mob-tab, .arc-tab, .clb-chip, .clb-medallion {
       touch-action: manipulation;
       user-select: none;
       -webkit-user-select: none;
@@ -3464,7 +3464,7 @@
     }
     .st-note strong { color: #0a0a0a; font-weight: 900; }
 
-    /* ── Slide 12: Trading Cards (Printed Collector Cards on Warm Gallery Cream) ── */
+    /* ── Slide 12: Trading Cards (Immersive 3D Flippable Holo Collector Vault) ── */
     .tc-art {
       position: absolute;
       inset: 0;
@@ -3472,15 +3472,46 @@
       overflow: hidden;
       z-index: 1;
     }
-    .tc-wedge {
+    .tc-band-1 {
       position: absolute;
-      top: -12%;
-      right: -14%;
+      bottom: -16%;
+      left: -10%;
       width: 44vw;
-      height: 130%;
-      background: #ffd400;
-      transform: rotate(14deg);
-      opacity: 0.55;
+      height: 28vh;
+      background: #ff2e93;
+      transform: rotate(12deg);
+      will-change: transform;
+    }
+    .tc-band-2 {
+      position: absolute;
+      bottom: -20%;
+      right: -10%;
+      width: 40vw;
+      height: 26vh;
+      background: #1ed760;
+      transform: rotate(-11deg);
+      will-change: transform;
+    }
+    .tc-orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(680px, 92vw);
+      height: min(680px, 92vw);
+      border-radius: 50%;
+      border: 1.5px dashed rgba(244, 241, 234, 0.14);
+      will-change: transform;
+    }
+    .tc-orbit-2 {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(510px, 72vw);
+      height: min(510px, 72vw);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 212, 0, 0.18);
+      border-top-color: #ff2e93;
+      border-bottom-color: #1ed760;
       will-change: transform;
     }
     .tc-shell {
@@ -3492,150 +3523,418 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      color: #0a0a0a;
+      color: #f4f1ea;
     }
     .tc-stage {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(18px, 3.4vw, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(26px, 5vw, 56px);
       width: 100%;
-      max-width: 730px;
-      perspective: 1100px;
+      perspective: 1400px;
+      padding: 6px 0;
     }
-    .tc-card {
+    .tc-slot {
       position: relative;
-      border-radius: 10px;
-      padding: 20px 20px 18px;
-      background: var(--tc-face, #ff6ad5);
-      border: 2.5px solid #0a0a0a;
-      box-shadow: 9px 9px 0 #0a0a0a;
-      text-align: left;
-      color: #0a0a0a;
+      width: 282px;
+      height: 408px;
+      flex: 0 0 auto;
       cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transform: rotateZ(var(--fan, 0deg));
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+      will-change: transform, opacity;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .tc-slot:hover {
+        transform: rotateZ(0deg) translateY(-8px) scale(1.03);
+        z-index: 6;
+      }
+    }
+    .tc-tilter {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      --mx: 50%;
+      --my: 26%;
+      --hx: 0%;
+      will-change: transform;
+    }
+    .tc-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .tc-slot.is-flipped .tc-flipper {
+      transform: rotateY(180deg);
+    }
+    .tc-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      border: 2.5px solid var(--tc-rim, #ffd400);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+    }
+    .tc-front {
+      background: #0a0a0e;
+      display: flex;
+      flex-direction: column;
+      padding: 8px;
+      transform: rotateY(0deg);
+    }
+    .tc-front-inner {
+      position: relative;
+      flex: 1;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      transform-style: preserve-3d;
-      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms ease;
-      --mx: 50%;
-      --my: 28%;
-      will-change: transform;
+      background: #0d0d13;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
     }
-    .tc-card::before {
-      content: '';
+    .tc-art-win {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: var(--tc-grad);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 13px 11px;
+    }
+    .tc-art-svg {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      background:
-        radial-gradient(circle 200px at var(--mx) var(--my), rgba(255, 255, 255, 0.48), transparent 60%),
-        linear-gradient(122deg, transparent 22%, rgba(255, 255, 255, 0.28) 46%, rgba(255, 212, 0, 0.22) 56%, transparent 78%);
-      mix-blend-mode: overlay;
-      opacity: 0.85;
     }
-    .tc-top, .tc-hero, .tc-stats, .tc-foot { position: relative; z-index: 2; }
-    .tc-top {
+    .tc-emblem {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 126px;
+      height: 126px;
+      transform: translate(-50%, -50%) translateZ(24px);
+      pointer-events: none;
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.38));
+    }
+    .tc-serial-v {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      transform-origin: center;
+      font: 800 8.5px/1 var(--font-mono);
+      letter-spacing: 0.22em;
+      color: rgba(10, 10, 10, 0.52);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .tc-top-bar {
+      position: relative;
+      z-index: 3;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #0a0a0a;
+      gap: 6px;
     }
-    .tc-edition {
-      font: 800 9.5px/1 var(--font-mono);
+    .tc-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .tc-ed {
+      font: 800 8.5px/1 var(--font-mono);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--tc-face, #ff6ad5);
       background: #0a0a0a;
-      padding: 5px 9px;
+      color: #f4f1ea;
+      padding: 4px 7px;
       border-radius: 2px;
     }
+    .tc-ssr {
+      font: 900 8.5px/1 var(--font-mono);
+      letter-spacing: 0.16em;
+      background: #ffd400;
+      color: #0a0a0a;
+      padding: 3px 6px;
+      border-radius: 2px;
+      border: 1.5px solid #0a0a0a;
+    }
     .tc-pwr {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1;
+      color: #0a0a0a;
       font-variant-numeric: tabular-nums;
     }
-    .tc-pwr small { font: 800 9.5px/1 var(--font-mono); letter-spacing: 0.1em; opacity: 0.72; }
-    .tc-pwr strong { font: 900 1.65rem/0.9 var(--font-sans); letter-spacing: -0.055em; }
-    .tc-hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 4px 0;
+    .tc-pwr small {
+      font: 800 8px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      opacity: 0.72;
     }
-    .tc-name-col { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+    .tc-pwr strong {
+      font: 900 1.8rem/0.88 var(--font-sans);
+      letter-spacing: -0.06em;
+    }
+    .tc-nameplate {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      transform: translateZ(18px);
+    }
     .tc-role {
-      font: 800 9.5px/1 var(--font-mono);
+      font: 800 8.5px/1 var(--font-mono);
       letter-spacing: 0.14em;
       text-transform: uppercase;
       background: var(--tc-tag, #ffd400);
       color: #0a0a0a;
       border: 1.5px solid #0a0a0a;
-      padding: 4px 8px;
+      padding: 3px 7px;
       transform: rotate(-2deg);
-      display: inline-block;
     }
     .tc-name {
-      font: 900 clamp(2.1rem, 4.2vw, 2.85rem)/0.92 var(--font-sans);
+      font: 900 2.35rem/0.9 var(--font-sans);
       letter-spacing: -0.055em;
       color: #0a0a0a;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.28);
     }
-    .tc-glyph {
-      font-size: clamp(2.6rem, 4.8vw, 3.4rem);
-      line-height: 1;
-      filter: drop-shadow(3px 4px 0 rgba(10, 10, 10, 0.28));
-    }
-    .tc-stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .tc-front-stats {
+      background: #0a0a0e;
+      color: #f4f1ea;
+      padding: 11px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
       border-top: 2px solid #0a0a0a;
-      border-bottom: 2px solid #0a0a0a;
     }
-    .tc-stat {
-      padding: 10px 8px 10px 0;
+    .tc-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tc-st-cell {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      text-align: left;
     }
-    .tc-stat:nth-child(even) {
-      border-left: 1.5px solid rgba(10, 10, 10, 0.32);
-      padding-left: 12px;
-      padding-right: 0;
+    .tc-st-cell + .tc-st-cell {
+      border-left: 1px solid rgba(244, 241, 234, 0.16);
+      padding-left: 8px;
     }
-    .tc-stat:nth-child(n+3) {
-      border-top: 1.5px solid rgba(10, 10, 10, 0.32);
-    }
-    .tc-stat strong {
-      font: 900 1.18rem/1.05 var(--font-sans);
-      letter-spacing: -0.035em;
-      color: #0a0a0a;
+    .tc-st-cell strong {
+      font: 900 1rem/1 var(--font-sans);
+      letter-spacing: -0.03em;
+      color: var(--tc-rim, #ffd400);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    .tc-stat span {
-      font: 800 8.5px/1.15 var(--font-mono);
+    .tc-st-cell span {
+      font: 700 7.5px/1.15 var(--font-mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      opacity: 0.7;
+      color: rgba(244, 241, 234, 0.56);
     }
-    .tc-foot {
+    .tc-front-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font: 800 10px/1.2 var(--font-mono);
-      letter-spacing: 0.06em;
+      padding-top: 7px;
+      border-top: 1px solid rgba(244, 241, 234, 0.12);
+      font: 800 8.5px/1 var(--font-mono);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.84);
     }
-    .tc-foot small { opacity: 0.65; }
-    .tc-hint {
-      font: 800 10px/1 var(--font-mono);
+    .tc-flip-cue {
+      color: var(--tc-rim, #ffd400);
+      font-weight: 800;
+    }
+    .tc-holo {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      background:
+        radial-gradient(circle 190px at var(--mx) var(--my), rgba(255, 255, 255, 0.34), transparent 58%),
+        repeating-linear-gradient(
+          118deg,
+          rgba(255, 106, 213, 0.14) 0%,
+          rgba(255, 212, 0, 0.14) 16%,
+          rgba(30, 215, 96, 0.14) 32%,
+          rgba(56, 189, 248, 0.14) 48%,
+          rgba(123, 97, 255, 0.14) 64%,
+          rgba(255, 106, 213, 0.14) 80%
+        );
+      background-size: 100% 100%, 220% 220%;
+      background-position: 0 0, var(--hx, 0%) var(--hx, 0%);
+      mix-blend-mode: color-dodge;
+      opacity: 0.72;
+    }
+    .tc-glint {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      width: 55%;
+      background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, 0.34) 50%, transparent 85%);
+      transform: translateX(-160%);
+    }
+
+    /* Card Back (3D Flipped Official Scouting Report) */
+    .tc-back {
+      background: #0b0b12;
+      color: #f4f1ea;
+      transform: rotateY(180deg);
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .tc-back-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid color-mix(in srgb, var(--tc-rim) 42%, transparent);
+      font: 800 9px/1 var(--font-mono);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(10, 10, 10, 0.56);
+      color: var(--tc-rim);
+    }
+    .tc-back-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 8px;
+    }
+    .tc-back-head small {
+      font: 800 8.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.56;
+    }
+    .tc-back-head strong {
+      font: 900 1.65rem/0.96 var(--font-sans);
+      letter-spacing: -0.045em;
+    }
+    .tc-back-head em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--tc-rim);
+    }
+    .tc-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 10px 0;
+    }
+    .tc-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tc-bar-lbl {
+      display: flex;
+      justify-content: space-between;
+      font: 800 8.5px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.72);
+    }
+    .tc-bar-lbl b { color: #f4f1ea; font-variant-numeric: tabular-nums; }
+    .tc-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(244, 241, 234, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .tc-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--tc-rim);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+    }
+    .tc-slot.is-flipped .tc-bar-fill {
+      transform: scaleX(var(--bw, 0.96));
+    }
+    .tc-back-sig {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border: 1px solid rgba(244, 241, 234, 0.14);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .tc-back-sig small {
+      font: 800 8px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+    .tc-back-sig span { font-size: 1.15rem; letter-spacing: 0.14em; }
+    .tc-back-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(244, 241, 234, 0.12);
+      font: 800 8.5px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tc-rim);
+    }
+    .tc-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .tc-flip-all {
+      border: 1.5px solid rgba(244, 241, 234, 0.32);
+      background: rgba(244, 241, 234, 0.06);
+      color: #f4f1ea;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font: 800 10px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .tc-flip-all:active { transform: scale(0.95); }
+    @media (hover: hover) and (pointer: fine) {
+      .tc-flip-all:hover { background: #ffd400; color: #0a0a0a; border-color: #ffd400; }
+    }
+    .tc-hint {
+      font: 800 9.5px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.54);
     }
     .tc-mob-tabs {
       display: none;
@@ -3643,21 +3942,22 @@
       gap: 8px;
     }
     .tc-mob-tab {
-      border: 2px solid #0a0a0a;
+      border: 1.5px solid rgba(244, 241, 234, 0.32);
       border-radius: 4px;
-      padding: 8px 15px;
-      background: transparent;
-      color: #0a0a0a;
-      font: 800 11px/1 var(--font-mono);
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(244, 241, 234, 0.78);
+      font: 800 10.5px/1 var(--font-mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background-color 160ms ease, color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms ease;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms ease;
     }
     .tc-mob-tab.is-on {
-      background: #0a0a0a;
-      color: #ffd400;
-      box-shadow: 4px 4px 0 #ff6ad5;
+      background: #ffd400;
+      color: #0a0a0a;
+      border-color: #0a0a0a;
+      box-shadow: 4px 4px 0 #ff2e93;
       transform: translate(-1px, -1px);
     }
 
@@ -4012,16 +4312,17 @@
       .st-pill span { font-size: 7.5px; }
       .st-note { font-size: 0.82rem; }
 
-      .tc-stage { grid-template-columns: 1fr; max-width: 336px; }
-      .tc-card { display: none; padding: 16px 16px 14px; gap: 11px; box-shadow: 7px 7px 0 #0a0a0a; }
-      .tc-card.is-mob-on { display: flex; }
+      .tc-band-1 { width: 58vw; height: 15vh; bottom: -8%; }
+      .tc-band-2 { width: 52vw; height: 14vh; bottom: -10%; }
+      .tc-shell { gap: 10px; }
+      .tc-stage { padding: 2px 0; }
+      .tc-slot { display: none; width: 266px; height: 386px; transform: rotateZ(0deg); }
+      .tc-slot.is-mob-on { display: block; }
       .tc-mob-tabs { display: inline-flex; }
-      .tc-name { font-size: 2rem; }
-      .tc-glyph { font-size: 2.4rem; }
-      .tc-stat { padding: 8px 6px 8px 0; }
-      .tc-stat:nth-child(even) { padding-left: 10px; }
-      .tc-stat strong { font-size: 1rem; }
-      .tc-hint { font-size: 9px; }
+      .tc-emblem { width: 112px; height: 112px; }
+      .tc-name { font-size: 2.15rem; }
+      .tc-flip-all { display: none; }
+      .tc-hint { font-size: 8.5px; }
 
       .arc-shell { gap: 13px; }
       .arc-tabs { justify-content: flex-start; padding: 2px 4px 6px; }
@@ -4167,7 +4468,7 @@
       { id: 'emojis',  bg: '#ff6ad5', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ffd400', light: true,  wipe: 'bands'  },
       { id: 'status',  bg: '#c8ff2e', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#7c3aed', light: true,  wipe: 'circle' },
       { id: 'rituals', bg: '#0b1612', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'bands'  },
-      { id: 'trading', bg: '#f4f1ea', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff6ad5', light: true,  wipe: 'circle' },
+      { id: 'trading', bg: '#0b0e20', ink: '#f4f1ea', accent: '#ffd400', accent2: '#ff2e93', light: false, wipe: 'circle' },
       { id: 'book',    bg: '#ffd400', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff4632', light: true,  wipe: 'bands'  },
       { id: 'archive', bg: '#e11d48', ink: '#f4f1ea', accent: '#ffd400', accent2: '#0a0a0a', light: false, wipe: 'circle' },
       { id: 'receipt', bg: '#ece8df', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'bands'  },
@@ -5124,67 +5425,205 @@
           </div>
         </section>
 
-        <!-- 12: Trading Cards (Printed Collector Foil Cards on Warm Cream) -->
+        <!-- 12: Trading Cards (Immersive 3D Flippable Holo Collector Vault) -->
         <section class="slide" data-idx="12">
           <div class="tc-art" aria-hidden="true">
-            <div class="tc-wedge" id="tc-wedge"></div>
+            <div class="tc-band-1" id="tc-band-1"></div>
+            <div class="tc-band-2" id="tc-band-2"></div>
+            <div class="tc-orbit" id="tc-orbit"></div>
+            <div class="tc-orbit-2" id="tc-orbit-2"></div>
           </div>
           <div class="tc-shell">
             <div class="eyebrow anim-el"><span class="chap-no">12</span><span class="chap-name">Trading Cards</span></div>
             <div class="tc-mob-tabs anim-el" id="tc-mob-tabs" role="tablist" aria-label="Elegir carta">
-              <button type="button" class="tc-mob-tab is-on" data-tc="0">Yaire · ${pY.power}</button>
-              <button type="button" class="tc-mob-tab" data-tc="1">Charles · ${pC.power}</button>
+              <button type="button" class="tc-mob-tab is-on" data-tc="0">#01 Yaire · ${pY.power}</button>
+              <button type="button" class="tc-mob-tab" data-tc="1">#02 Charles · ${pC.power}</button>
             </div>
             <div class="tc-stage" id="tc-stage">
-              <div class="tc-card is-mob-on" data-tc-idx="0" tabindex="0" role="button" aria-label="Carta coleccionable de Yaire" style="--tc-face:#ff6ad5;--tc-tag:#ffd400;">
-                <div class="tc-top">
-                  <span class="tc-edition">EDICIÓN 2026 · #01</span>
-                  <span class="tc-pwr"><small>PWR</small><strong>${pY.power}</strong></span>
-                </div>
-                <div class="tc-hero">
-                  <div class="tc-name-col">
-                    <span class="tc-role">LA CHISPA</span>
-                    <strong class="tc-name">${esc(pY.name)}</strong>
+              <!-- Card #01: Yaire -->
+              <div class="tc-slot is-mob-on" data-tc-idx="0" tabindex="0" role="button" aria-label="Carta coleccionable de Yaire — toca para girar" style="--fan:-3.2deg;--tc-rim:#ff6ad5;--tc-tag:#ffd400;--tc-grad:linear-gradient(155deg,#ff2e93 0%,#ff6ad5 46%,#ffd400 100%);">
+                <div class="tc-tilter">
+                  <div class="tc-flipper">
+                    <div class="tc-face tc-front">
+                      <div class="tc-front-inner">
+                        <div class="tc-art-win">
+                          <svg class="tc-art-svg" viewBox="0 0 280 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <g stroke="#0a0a0a" stroke-opacity="0.16" fill="none">
+                              <circle cx="140" cy="122" r="148" stroke-width="1.5"/>
+                              <circle cx="140" cy="122" r="112" stroke-width="1.5" stroke-dasharray="6 5"/>
+                              <circle cx="140" cy="122" r="76" stroke-width="2"/>
+                              <line x1="0" y1="122" x2="280" y2="122" stroke-width="1"/>
+                              <line x1="140" y1="0" x2="140" y2="260" stroke-width="1"/>
+                            </g>
+                            <polygon points="0,210 280,150 280,260 0,260" fill="#0a0a0a" opacity="0.09"/>
+                          </svg>
+                          <svg class="tc-emblem" viewBox="0 0 120 120" aria-hidden="true">
+                            <path d="M60 6 L72 44 L110 56 L72 68 L60 106 L48 68 L10 56 L48 44 Z" fill="#0a0a0a"/>
+                            <path d="M60 16 L69 47 L100 56 L69 65 L60 96 L51 65 L20 56 L51 47 Z" fill="#ffd400"/>
+                            <path d="M60 76 C44 65 39 56 39 48 C39 41 45 36 51 36 C55 36 58 39 60 42 C62 39 65 36 69 36 C75 36 81 41 81 48 C81 56 76 65 60 76 Z" fill="#ff2e93" stroke="#0a0a0a" stroke-width="3"/>
+                          </svg>
+                          <span class="tc-serial-v">28E-2026 · SSR-01</span>
+                          <div class="tc-top-bar">
+                            <div class="tc-badges">
+                              <span class="tc-ed">ED. 2026 · #01</span>
+                              <span class="tc-ssr">★ SSR HOLO</span>
+                            </div>
+                            <div class="tc-pwr"><small>PWR</small><strong>${pY.power}</strong></div>
+                          </div>
+                          <div class="tc-nameplate">
+                            <span class="tc-role">LA CHISPA</span>
+                            <strong class="tc-name">${esc(pY.name)}</strong>
+                          </div>
+                        </div>
+                        <div class="tc-front-stats">
+                          <div class="tc-stat-row">
+                            <div class="tc-st-cell"><strong>${fmt(pY.count)}</strong><span>Msgs (${pY.pct}%)</span></div>
+                            <div class="tc-st-cell"><strong>${fmt(pY.starters)}</strong><span>Inicios</span></div>
+                            <div class="tc-st-cell"><strong>${esc(pY.signatureWord.split(' / ')[0])}</strong><span>Firma</span></div>
+                          </div>
+                          <div class="tc-front-foot">
+                            <span>★ Autora #100K</span>
+                            <span class="tc-flip-cue">GIRAR ↻</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tc-holo" aria-hidden="true"></div>
+                      <div class="tc-glint" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="tc-face tc-back">
+                      <div>
+                        <div class="tc-back-top"><span>FICHA OFICIAL · 2026</span><span>#01 / 02</span></div>
+                        <div class="tc-back-head">
+                          <small>ARQUETIPO COLECCIONABLE</small>
+                          <strong>${esc(pY.name)} · <em>La Chispa</em></strong>
+                        </div>
+                      </div>
+                      <div class="tc-bars">
+                        <div class="tc-bar-item">
+                          <div class="tc-bar-lbl"><span>Volumen total</span><b>99 / 100</b></div>
+                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.99;"></div></div>
+                        </div>
+                        <div class="tc-bar-item">
+                          <div class="tc-bar-lbl"><span>Iniciativa (${fmt(pY.starters)}x)</span><b>98 / 100</b></div>
+                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.98;"></div></div>
+                        </div>
+                        <div class="tc-bar-item">
+                          <div class="tc-bar-lbl"><span>Testamentos (${fmt(pY.longMsgs)})</span><b>96 / 100</b></div>
+                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.96;"></div></div>
+                        </div>
+                        <div class="tc-bar-item">
+                          <div class="tc-bar-lbl"><span>Química 2026</span><b>100 / 100</b></div>
+                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:1;"></div></div>
+                        </div>
+                      </div>
+                      <div class="tc-back-sig">
+                        <small>HUELLA EMOJI</small>
+                        <span>${pY.signatureEmojis.slice(0, 3).join(' ')}</span>
+                      </div>
+                      <div class="tc-back-foot">
+                        <span>★ AUTORA DEL #100,000</span>
+                        <span>↺ FRENTE</span>
+                      </div>
+                    </div>
                   </div>
-                  <span class="tc-glyph">${pY.topEmoji}</span>
-                </div>
-                <div class="tc-stats">
-                  <div class="tc-stat"><strong>${fmt(pY.count)}</strong><span>Mensajes (${pY.pct}%)</span></div>
-                  <div class="tc-stat"><strong>${fmt(pY.starters)}</strong><span>Inicios tras pausa</span></div>
-                  <div class="tc-stat"><strong>${fmt(pY.longMsgs)}</strong><span>Testamentos</span></div>
-                  <div class="tc-stat"><strong>${esc(pY.signatureWord.split(' / ')[0])}</strong><span>Palabra firma</span></div>
-                </div>
-                <div class="tc-foot">
-                  <span>★ Autora del #100,000</span>
-                  <small>HOLO · 28E</small>
                 </div>
               </div>
 
-              <div class="tc-card" data-tc-idx="1" tabindex="0" role="button" aria-label="Carta coleccionable de Charles" style="--tc-face:#1ed760;--tc-tag:#f4f1ea;">
-                <div class="tc-top">
-                  <span class="tc-edition">EDICIÓN 2026 · #02</span>
-                  <span class="tc-pwr"><small>PWR</small><strong>${pC.power}</strong></span>
-                </div>
-                <div class="tc-hero">
-                  <div class="tc-name-col">
-                    <span class="tc-role">EL ROMÁNTICO</span>
-                    <strong class="tc-name">${esc(pC.name)}</strong>
+              <!-- Card #02: Charles -->
+              <div class="tc-slot" data-tc-idx="1" tabindex="0" role="button" aria-label="Carta coleccionable de Charles — toca para girar" style="--fan:3.2deg;--tc-rim:#1ed760;--tc-tag:#c8ff2e;--tc-grad:linear-gradient(155deg,#1ed760 0%,#00d4aa 54%,#38bdf8 100%);">
+                <div class="tc-tilter">
+                  <div class="tc-flipper">
+                    <div class="tc-face tc-front">
+                      <div class="tc-front-inner">
+                        <div class="tc-art-win">
+                          <svg class="tc-art-svg" viewBox="0 0 280 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <g stroke="#0a0a0a" stroke-opacity="0.16" fill="none">
+                              <rect x="24" y="24" width="232" height="196" stroke-width="1.5" stroke-dasharray="8 6"/>
+                              <circle cx="140" cy="122" r="108" stroke-width="2"/>
+                              <circle cx="140" cy="122" r="68" stroke-width="1.5"/>
+                              <line x1="0" y1="220" x2="280" y2="20" stroke-width="1.5"/>
+                            </g>
+                            <polygon points="0,150 280,210 280,260 0,260" fill="#0a0a0a" opacity="0.09"/>
+                          </svg>
+                          <svg class="tc-emblem" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle cx="60" cy="60" r="46" fill="#0a0a0a"/>
+                            <circle cx="60" cy="60" r="36" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-dasharray="10 6"/>
+                            <path d="M68 32 C50 35 40 53 45 70 C50 86 68 94 84 84 C68 85 57 72 58 56 C59 46 63 38 68 32 Z" fill="#1ed760" stroke="#f4f1ea" stroke-width="2.5"/>
+                            <path d="M77 36 L80 45 L89 48 L80 51 L77 60 L74 51 L65 48 L74 45 Z" fill="#ffd400"/>
+                          </svg>
+                          <span class="tc-serial-v">28E-2026 · SSR-02</span>
+                          <div class="tc-top-bar">
+                            <div class="tc-badges">
+                              <span class="tc-ed">ED. 2026 · #02</span>
+                              <span class="tc-ssr">★ SSR HOLO</span>
+                            </div>
+                            <div class="tc-pwr"><small>PWR</small><strong>${pC.power}</strong></div>
+                          </div>
+                          <div class="tc-nameplate">
+                            <span class="tc-role">EL ROMÁNTICO</span>
+                            <strong class="tc-name">${esc(pC.name)}</strong>
+                          </div>
+                        </div>
+                        <div class="tc-front-stats">
+                          <div class="tc-stat-row">
+                            <div class="tc-st-cell"><strong>${fmt(pC.count)}</strong><span>Msgs (${pC.pct}%)</span></div>
+                            <div class="tc-st-cell"><strong>2,419</strong><span>«Te amo»</span></div>
+                            <div class="tc-st-cell"><strong>${esc(pC.signatureWord.split(' / ')[0])}</strong><span>Firma</span></div>
+                          </div>
+                          <div class="tc-front-foot">
+                            <span>★ Arquitecto 28E</span>
+                            <span class="tc-flip-cue">GIRAR ↻</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="tc-holo" aria-hidden="true"></div>
+                      <div class="tc-glint" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="tc-face tc-back">
+                      <div>
+                        <div class="tc-back-top"><span>FICHA OFICIAL · 2026</span><span>#02 / 02</span></div>
+                        <div class="tc-back-head">
+                          <small>ARQUETIPO COLECCIONABLE</small>
+                          <strong>${esc(pC.name)} · <em>El Romántico</em></strong>
+                        </div>
+                      </div>
+                      <div class="tc-bars">
+                        <div class="tc-bar-item">
+                          <div class="tc-bar-lbl"><span>«Te amo» (×6 más)</span><b>100 / 100</b></div>
+                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:1;"></div></div>
+                        </div>
+                        <div class="tc-bar-item">
+                          <div class="tc-bar-lbl"><span>Arquitectura 28E</span><b>99 / 100</b></div>
+                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.99;"></div></div>
+                        </div>
+                        <div class="tc-bar-item">
+                          <div class="tc-bar-lbl"><span>Constancia (${d.streak.days}d)</span><b>97 / 100</b></div>
+                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.97;"></div></div>
+                        </div>
+                        <div class="tc-bar-item">
+                          <div class="tc-bar-lbl"><span>Química 2026</span><b>100 / 100</b></div>
+                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:1;"></div></div>
+                        </div>
+                      </div>
+                      <div class="tc-back-sig">
+                        <small>HUELLA EMOJI</small>
+                        <span>${pC.signatureEmojis.slice(0, 3).join(' ')}</span>
+                      </div>
+                      <div class="tc-back-foot">
+                        <span>★ ARQUITECTO DE 28E</span>
+                        <span>↺ FRENTE</span>
+                      </div>
+                    </div>
                   </div>
-                  <span class="tc-glyph">${pC.topEmoji}</span>
-                </div>
-                <div class="tc-stats">
-                  <div class="tc-stat"><strong>${fmt(pC.count)}</strong><span>Mensajes (${pC.pct}%)</span></div>
-                  <div class="tc-stat"><strong>2,419</strong><span>Veces «te amo» (×6)</span></div>
-                  <div class="tc-stat"><strong>${fmt(pC.starters)}</strong><span>Inicios tras pausa</span></div>
-                  <div class="tc-stat"><strong>${esc(pC.signatureWord.split(' / ')[0])}</strong><span>Palabra firma</span></div>
-                </div>
-                <div class="tc-foot">
-                  <span>★ Arquitecto de 28E</span>
-                  <small>HOLO · 28E</small>
                 </div>
               </div>
             </div>
-            <div class="tc-hint anim-el">inclina o toca las cartas</div>
+            <div class="tc-controls anim-el">
+              <button type="button" class="tc-flip-all" id="tc-flip-all">Girar ambas ↺</button>
+              <span class="tc-hint">toca una carta para girar · inclina para brillo holo</span>
+            </div>
           </div>
         </section>
 
@@ -6191,83 +6630,105 @@
       if (withSfx) playSfx('toggle_on', 0.28, { minGap: 50, rate: 0.94 + stIdx * 0.09, key: 'st_sel' });
     }
 
-    // ── Slide 12: Trading Cards Holográficas 3D ──
+    // ── Slide 12: Trading Cards (Immersive 3D Flippable Holo Collector Vault) ──
     let tcMobIdx = 0;
 
     function initTrading() {
-      const cards = Array.from(document.querySelectorAll('#tc-stage .tc-card'));
+      const slots = Array.from(document.querySelectorAll('#tc-stage .tc-slot'));
       const tabs = Array.from(document.querySelectorAll('#tc-mob-tabs .tc-mob-tab'));
+      const flipAllBtn = document.getElementById('tc-flip-all');
+
       tabs.forEach((tab) => {
         tab.addEventListener('click', (e) => {
           e.stopPropagation();
           selectTradingMob(Number(tab.dataset.tc), true);
         });
       });
-      cards.forEach((card) => {
+
+      const toggleFlipSlot = (slot, withBurst = true) => {
+        const idx = Number(slot.dataset.tcIdx) || 0;
+        const flipped = slot.classList.toggle('is-flipped');
+        playSfx('tarjetas', 0.4, { minGap: 60, rate: flipped ? (idx === 0 ? 1.08 : 0.96) : 0.88, key: 'tc_flp' + idx });
+        if (withBurst) {
+          const r = slot.getBoundingClientRect();
+          const cols = idx === 0 ? ['#ff2e93', '#ffd400', '#ff6ad5', '#f4f1ea'] : ['#1ed760', '#c8ff2e', '#38bdf8', '#f4f1ea'];
+          spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.42, cols, 26);
+        }
+      };
+
+      slots.forEach((slot) => {
+        const tilter = slot.querySelector('.tc-tilter');
         const resetTilt = () => {
-          card.style.setProperty('--rx', '0deg');
-          card.style.setProperty('--ry', '0deg');
-          card.style.setProperty('--mx', '50%');
-          card.style.setProperty('--my', '30%');
+          if (!tilter) return;
+          tilter.style.setProperty('--rx', '0deg');
+          tilter.style.setProperty('--ry', '0deg');
+          tilter.style.setProperty('--mx', '50%');
+          tilter.style.setProperty('--my', '26%');
+          tilter.style.setProperty('--hx', '0%');
         };
         const updateTilt = (clientX, clientY) => {
-          if (reduced) return;
-          const r = card.getBoundingClientRect();
+          if (reduced || !tilter) return;
+          const r = slot.getBoundingClientRect();
           if (!r.width || !r.height) return;
           const nx = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
           const ny = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
-          const ry = ((nx - 0.5) * 20).toFixed(2);
-          const rx = ((0.5 - ny) * 18).toFixed(2);
-          card.style.setProperty('--rx', `${rx}deg`);
-          card.style.setProperty('--ry', `${ry}deg`);
-          card.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
-          card.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+          const ry = ((nx - 0.5) * 24).toFixed(2);
+          const rx = ((0.5 - ny) * 20).toFixed(2);
+          tilter.style.setProperty('--rx', `${rx}deg`);
+          tilter.style.setProperty('--ry', `${ry}deg`);
+          tilter.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+          tilter.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+          tilter.style.setProperty('--hx', `${((nx - 0.5) * 60).toFixed(1)}%`);
         };
-        card.addEventListener('pointermove', (e) => {
+        slot.addEventListener('pointermove', (e) => {
           if (e.pointerType === 'touch' && e.buttons === 0) return;
           updateTilt(e.clientX, e.clientY);
         }, { passive: true });
-        card.addEventListener('pointerleave', resetTilt, { passive: true });
-        card.addEventListener('pointercancel', resetTilt, { passive: true });
-        card.addEventListener('pointerup', (e) => {
+        slot.addEventListener('pointerleave', resetTilt, { passive: true });
+        slot.addEventListener('pointercancel', resetTilt, { passive: true });
+        slot.addEventListener('pointerup', (e) => {
           if (e.pointerType === 'touch') resetTilt();
         }, { passive: true });
 
-        const pulseCard = () => {
-          const idx = Number(card.dataset.tcIdx) || 0;
-          playSfx('tarjetas', 0.38, { minGap: 80, rate: idx === 0 ? 1.05 : 0.94, key: 'tc_tap' });
-          const r = card.getBoundingClientRect();
-          const cols = idx === 0 ? ['#ff6ad5', '#ffd400', '#f4f1ea'] : ['#1ed760', '#7b61ff', '#f4f1ea'];
-          spawnBurst(r.left + r.width * 0.5, r.top + r.height * 0.36, cols, 22);
-          if (!reduced) {
-            gsap.fromTo(card, { scale: 0.965 }, { scale: 1, duration: 0.34, ease: 'back.out(2)', clearProps: 'scale' });
-          }
-        };
-        card.addEventListener('click', (e) => {
+        slot.addEventListener('click', (e) => {
           e.stopPropagation();
-          pulseCard();
+          toggleFlipSlot(slot, true);
         });
-        card.addEventListener('keydown', (e) => {
+        slot.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             e.stopPropagation();
-            pulseCard();
+            toggleFlipSlot(slot, true);
           }
         });
       });
+
+      if (flipAllBtn) {
+        flipAllBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const anyUnflipped = slots.some((s) => !s.classList.contains('is-flipped'));
+          slots.forEach((s, i) => {
+            setTimeout(() => {
+              const shouldFlip = anyUnflipped ? !s.classList.contains('is-flipped') : s.classList.contains('is-flipped');
+              if (shouldFlip) toggleFlipSlot(s, i === 0);
+            }, i * 110);
+          });
+        });
+      }
+
       selectTradingMob(0, false);
     }
 
     function selectTradingMob(i, withSfx = false) {
       tcMobIdx = ((i % 2) + 2) % 2;
       document.querySelectorAll('#tc-mob-tabs .tc-mob-tab').forEach((t, k) => t.classList.toggle('is-on', k === tcMobIdx));
-      const cards = document.querySelectorAll('#tc-stage .tc-card');
-      cards.forEach((c, k) => c.classList.toggle('is-mob-on', k === tcMobIdx));
+      const slots = document.querySelectorAll('#tc-stage .tc-slot');
+      slots.forEach((s, k) => s.classList.toggle('is-mob-on', k === tcMobIdx));
       if (withSfx) {
         playSfx('tarjetas', 0.34, { minGap: 60, rate: tcMobIdx === 0 ? 1.04 : 0.94, key: 'tc_sw' });
-        const active = cards[tcMobIdx];
+        const active = slots[tcMobIdx];
         if (active && !reduced) {
-          gsap.fromTo(active, { y: 12, opacity: 0.35, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' });
+          gsap.fromTo(active, { y: 14, opacity: 0.3, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: 'power3.out', clearProps: 'transform,opacity' });
         }
       }
     }
@@ -7061,7 +7522,10 @@
           if (cv) cv.textContent = '99.8%';
         }
         if (id === 'rituals') selectRitual(0, false);
-        if (id === 'trading') selectTradingMob(0, false);
+        if (id === 'trading') {
+          gsap.set('#tc-orbit, #tc-orbit-2', { xPercent: -50, yPercent: -50 });
+          selectTradingMob(0, false);
+        }
         if (id === 'archive') selectArchiveDay(0, false);
         if (id === 'club') selectClub(0, false);
         if (id === 'eco') {
@@ -7204,15 +7668,24 @@
         });
         ambientLoops.push(gsap.fromTo('#rit-sheen', { xPercent: -140 }, { xPercent: 320, duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.8 }));
       } else if (id === 'trading') {
+        gsap.set('#tc-orbit, #tc-orbit-2', { xPercent: -50, yPercent: -50 });
+        document.querySelectorAll('#tc-stage .tc-slot').forEach((s) => s.classList.remove('is-flipped'));
         slideTL.add(() => selectTradingMob(0, false), 0);
-        slideTL.fromTo('#tc-wedge', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 0.55, duration: 0.78, ease: 'power4.out' }, 0);
-        slideTL.fromTo(slide.querySelectorAll('#tc-stage .tc-card'),
-          { y: 28, scale: 0.93, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.62, stagger: 0.11, ease: 'back.out(1.38)', clearProps: 'transform' },
-          0.08
+        slideTL.fromTo('#tc-band-1', { xPercent: -48, yPercent: 36 }, { xPercent: 0, yPercent: 0, duration: 0.82, ease: 'power4.out' }, 0);
+        slideTL.fromTo('#tc-band-2', { xPercent: 48, yPercent: 36 }, { xPercent: 0, yPercent: 0, duration: 0.82, ease: 'power4.out' }, 0.04);
+        slideTL.fromTo('#tc-orbit, #tc-orbit-2', { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.84, stagger: 0.08, ease: 'power3.out' }, 0.04);
+        slideTL.fromTo(slide.querySelectorAll('#tc-stage .tc-slot'),
+          { y: 42, scale: 0.88, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.7, stagger: 0.14, ease: 'back.out(1.42)', clearProps: 'transform' },
+          0.1
         );
-        slideTL.add(() => playSfx('tarjetas', 0.36, { minGap: 140, rate: 1.04 }), 0.1);
-        slideTL.add(() => playSfx('tarjetas', 0.28, { minGap: 90, rate: 0.94, key: 'tc_in2' }), 0.24);
+        slideTL.add(() => playSfx('tarjetas', 0.4, { minGap: 140, rate: 1.06 }), 0.12);
+        slideTL.add(() => playSfx('tarjetas', 0.32, { minGap: 90, rate: 0.94, key: 'tc_in2' }), 0.26);
+        ambientLoops.push(gsap.to('#tc-orbit', { rotation: 360, duration: 44, ease: 'none', repeat: -1 }));
+        ambientLoops.push(gsap.to('#tc-orbit-2', { rotation: -360, duration: 28, ease: 'none', repeat: -1 }));
+        slide.querySelectorAll('.tc-glint').forEach((gl, i) => {
+          ambientLoops.push(gsap.fromTo(gl, { xPercent: -160 }, { xPercent: 340, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 3.1, delay: 0.9 + i * 1.4 }));
+        });
       } else if (id === 'book') {
         slideTL.add(() => playSfx('revelacion', 0.3, { minGap: 180 }), 0.1);
         slideTL.fromTo('#book-cover', { rotate: -9, x: -34, opacity: 0 }, { rotate: -3, x: 0, opacity: 1, duration: 0.74, ease: 'back.out(1.35)' }, 0.06);
@@ -8277,7 +8750,7 @@
             if (id === 'pulse') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Récord' }, { key: g.confirm, label: 'Pulsar' }, { key: g.back, label: 'Salir' }];
             if (id === 'status') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Pilar' }, { key: g.back, label: 'Salir' }];
             if (id === 'rituals') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Ritual' }, { key: g.confirm, label: 'Celebrar' }, { key: g.back, label: 'Salir' }];
-            if (id === 'trading') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Carta' }, { key: g.confirm, label: 'Brillar' }, { key: g.back, label: 'Salir' }];
+            if (id === 'trading') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Carta' }, { key: g.confirm, label: 'Girar' }, { key: g.back, label: 'Salir' }];
             if (id === 'archive') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Fecha' }, { key: g.back, label: 'Salir' }];
             if (id === 'club') return [{ key: g.l1r1, label: 'Capítulo' }, { key: g.dpadLR, label: 'Club' }, { key: g.confirm, label: 'Medalla' }, { key: g.back, label: 'Salir' }];
             if (id === 'finale') return [{ key: g.confirm, label: 'Siguiente' }, { key: g.dpadLR, label: 'Capítulo' }, { key: g.back, label: 'Salir' }];
@@ -8295,7 +8768,7 @@
               else if (id === 'cards') flipCard();
               else if (id === 'pulse') triggerPulseWave(true);
               else if (id === 'rituals') document.getElementById('rit-plaque')?.click();
-              else if (id === 'trading') document.querySelector(`#tc-stage .tc-card[data-tc-idx="${tcMobIdx}"]`)?.click();
+              else if (id === 'trading') document.querySelector(`#tc-stage .tc-slot[data-tc-idx="${tcMobIdx}"]`)?.click();
               else if (id === 'club') document.getElementById('clb-medallion')?.click();
               else if (id === 'finale') { stepBy(1); }
               else if (id === 'revive') { seenPreludes.clear(); goTo(0); }
