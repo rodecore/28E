@@ -6833,13 +6833,60 @@
     let arcDays = [];
     let arcFilter = 'all';
     let arcIdx = 0;
+    let arcScrollRaf = 0;
+    let arcScrollPos = 0;
+    let arcScrollTarget = 0;
+    let arcScrollLastTs = 0;
 
     function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function stopArcGlide() {
+      if (arcScrollRaf) {
+        cancelAnimationFrame(arcScrollRaf);
+        arcScrollRaf = 0;
+      }
+    }
+
+    function glideArcTo(delta) {
+      const tabsEl = document.getElementById('arc-tabs');
+      if (!tabsEl) return;
+      const maxScroll = tabsEl.scrollWidth - tabsEl.clientWidth;
+      if (maxScroll <= 0) return;
+      if (reduced) {
+        stopArcGlide();
+        tabsEl.scrollLeft = Math.max(0, Math.min(maxScroll, tabsEl.scrollLeft + delta));
+        return;
+      }
+      if (!arcScrollRaf) {
+        arcScrollPos = tabsEl.scrollLeft;
+        arcScrollTarget = tabsEl.scrollLeft;
+      }
+      arcScrollTarget = Math.max(0, Math.min(maxScroll, arcScrollTarget + delta));
+      if (!arcScrollRaf) {
+        arcScrollLastTs = performance.now();
+        const tick = (now) => {
+          const dt = Math.min(48, Math.max(4, now - arcScrollLastTs));
+          arcScrollLastTs = now;
+          const diff = arcScrollTarget - arcScrollPos;
+          if (Math.abs(diff) < 0.45) {
+            arcScrollPos = arcScrollTarget;
+            tabsEl.scrollLeft = arcScrollPos;
+            arcScrollRaf = 0;
+            return;
+          }
+          arcScrollPos += diff * (1 - Math.exp(-dt * 0.011));
+          tabsEl.scrollLeft = arcScrollPos;
+          arcScrollRaf = requestAnimationFrame(tick);
+        };
+        arcScrollRaf = requestAnimationFrame(tick);
+      }
+    }
 
     function initArchive(d) {
       arcAllDays = Array.isArray(d.archiveDays) ? d.archiveDays : [];
       if (!arcAllDays.length) return;
 
+      const slideEl = document.getElementById('slide-archive');
       const filtersEl = document.getElementById('arc-filters');
       const tabsEl = document.getElementById('arc-tabs');
       const counts = {
@@ -6866,19 +6913,25 @@
         });
       }
       if (tabsEl) {
-        tabsEl.addEventListener('wheel', (e) => {
+        tabsEl.addEventListener('pointerdown', stopArcGlide, { passive: true });
+      }
+      if (slideEl && tabsEl) {
+        slideEl.addEventListener('wheel', (e) => {
+          if (THEMES[current]?.id !== 'archive' || preludeActive) return;
           if (tabsEl.scrollWidth <= tabsEl.clientWidth + 4) return;
           const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
           if (!raw) return;
           e.preventDefault();
           e.stopPropagation();
-          tabsEl.scrollLeft += raw * 1.15;
+          const scale = e.deltaMode === 1 ? 28 : (e.deltaMode === 2 ? 320 : 1);
+          glideArcTo(raw * scale * 1.4);
         }, { passive: false });
       }
       setArchiveFilter('all', false);
     }
 
     function setArchiveFilter(key, withSfx = false) {
+      stopArcGlide();
       arcFilter = key || 'all';
       arcDays = arcFilter === 'all'
         ? arcAllDays.slice()
@@ -6903,6 +6956,7 @@
           });
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            stopArcGlide();
             selectArchiveDay(Number(btn.dataset.ai), true);
           });
         });
@@ -6915,6 +6969,7 @@
 
     function selectArchiveDay(i, withSfx = false) {
       if (!arcDays.length) return;
+      stopArcGlide();
       const prev = arcIdx;
       arcIdx = ((i % arcDays.length) + arcDays.length) % arcDays.length;
       const dir = arcIdx >= prev ? 1 : -1;
