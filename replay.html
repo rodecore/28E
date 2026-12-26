@@ -64,7 +64,7 @@
     }
 
     button, a, [role="button"], [role="tab"],
-    .prog-seg, .quiz-opt, .w-row, .rc-row, .rc-barcode,
+    .quiz-opt, .w-row, .rc-row, .rc-barcode,
     .clk-phase, .hof-tab, .vs-rnd, .pls-tab, .pls-btn,
     .rit-plaque, .rit-tile, .rev-item, .c-card, .sp-leg-btn {
       touch-action: manipulation;
@@ -73,7 +73,7 @@
       -webkit-touch-callout: none;
     }
 
-    .brand-link:active, .sp-leg-btn:active, .prog-seg:active { opacity: 0.72; transform: scale(0.95); }
+    .brand-link:active, .sp-leg-btn:active { opacity: 0.72; transform: scale(0.95); }
     .quiz-opt:active:not(.is-correct):not(.is-wrong),
     .w-row:active, .clk-phase:active, .hof-tab:active,
     .vs-rnd:active, .pls-tab:active, .rit-tile:active { transform: scale(0.97); transition-duration: 110ms; }
@@ -152,16 +152,38 @@
       transition: color 320ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .topbar-inner {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 16px;
       width: 100%;
       max-width: 1220px;
       margin: 0 auto;
     }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 75;
+      pointer-events: none;
+      background: color-mix(in srgb, var(--ink) 14%, transparent);
+      transition: background-color 280ms ease;
+    }
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform: scaleX(0.0625);
+      background: var(--accent);
+      transition: transform 420ms cubic-bezier(0.23, 1, 0.32, 1), background-color 280ms ease;
+      will-change: transform;
+    }
+    #app:not(.is-light) .progress-fill {
+      box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 58%, transparent);
+    }
     .brand-link {
-      justify-self: start;
       pointer-events: auto;
       border: none;
       background: transparent;
@@ -184,41 +206,7 @@
       letter-spacing: -0.015em;
       opacity: 0.86;
     }
-    .progress-rail {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      pointer-events: auto;
-    }
-    .prog-seg {
-      position: relative;
-      border: none;
-      background: transparent;
-      padding: 12px 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .prog-seg::before {
-      content: '';
-      display: block;
-      width: 5px;
-      height: 5px;
-      border-radius: 99px;
-      background: var(--ink);
-      opacity: 0.24;
-      transition: width 320ms cubic-bezier(0.23, 1, 0.32, 1), opacity 240ms ease, background-color 280ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .prog-seg.is-done::before { opacity: 0.62; }
-    .prog-seg.is-current::before {
-      width: 26px;
-      background: var(--accent);
-      opacity: 1;
-    }
     .chapter-num {
-      justify-self: end;
       display: inline-flex;
       align-items: baseline;
       gap: 4px;
@@ -2594,7 +2582,6 @@
       .gate-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 #1ed760; }
       .gate-btn:hover svg { transform: translateX(-3px); }
       .brand-link:hover { opacity: 1; }
-      .prog-seg:not(.is-current):hover::before { opacity: 0.85; transform: scale(1.35); }
       .clk-phase:not(.is-on):hover { background-color: rgba(255, 255, 255, 0.045); padding-left: 8px; }
       .rc-feed-btn:hover { color: #1ed760; }
       .rc-row:not(.is-marked):hover { background-color: rgba(255, 212, 0, 0.14); }
@@ -2627,15 +2614,11 @@
       .sprint-head { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 9px; }
       .sprint-peak-readout { font-size: 10px; letter-spacing: 0.06em; }
       .sprint-svg-wrap { height: clamp(180px, 29dvh, 232px); }
-      .topbar-inner { grid-template-columns: 1fr auto; gap: 4px 12px; }
       .gate-slab { width: 82vw; height: 32dvh; }
       .gate-grid { grid-template-columns: repeat(2, minmax(112px, 136px)); gap: 12px; }
       .gate-cell { padding: 14px 8px 12px; }
       .gate-cell strong { font-size: 2.3rem; }
       .gate-date-slab { box-shadow: 6px 6px 0 #ff6ad5; }
-      .progress-rail { grid-column: 1 / -1; order: 3; gap: 0; margin-top: 2px; }
-      .prog-seg { padding: 11px 3.5px; }
-      .prog-seg.is-current::before { width: 20px; }
       .brand-link b { font-size: 14px; }
       .brand-link em { font-size: 15.5px; }
       .em-layout { grid-template-columns: 1fr; gap: 14px; text-align: center; }
@@ -2776,8 +2759,8 @@
 
     /* ── Spotify Wrapped Chapter Prelude Overlay (Setup -> Reveal) ── */
     #app.is-prelude .topbar { color: #f4f1ea; }
-    #app.is-prelude .prog-seg::before { background: #f4f1ea; }
-    #app.is-prelude .prog-seg.is-current::before { background: var(--pre-accent, #a7f3be); }
+    #app.is-prelude .progress-bar { background: rgba(244, 241, 234, 0.14); }
+    #app.is-prelude .progress-fill { background: var(--pre-accent, #a7f3be); box-shadow: 0 0 10px var(--pre-accent, #a7f3be); }
     #app.is-prelude .edge-nav.prev { z-index: 48; color: #f4f1ea; }
     #app.is-prelude .edge-nav.next,
     #app.is-prelude .nav-whisper { opacity: 0 !important; pointer-events: none !important; }
@@ -3361,14 +3344,14 @@
 
     <canvas id="burst-canvas" aria-hidden="true"></canvas>
 
-    <!-- Editorial top bar: brand mark · expanding dot scrubber · pagination -->
+    <!-- Editorial top bar: 2.5px top hairline progress · brand mark · pagination -->
+    <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
     <header class="topbar">
       <div class="topbar-inner">
         <button type="button" class="brand-link" id="btn-home" aria-label="Volver a 28E">
           <b>28E</b><em>Replay</em>
         </button>
-        <div class="progress-rail" id="progress-rail" role="tablist" aria-label="Capítulos"></div>
-        <div class="chapter-num" id="chapter-num"><b>01</b><span class="ch-sep">/</span><span class="ch-tot">12</span></div>
+        <div class="chapter-num" id="chapter-num"><b>01</b><span class="ch-sep">/</span><span class="ch-tot">16</span></div>
       </div>
     </header>
 
@@ -3478,7 +3461,7 @@
 
     const app = document.getElementById('app');
     const deck = document.getElementById('deck');
-    const rail = document.getElementById('progress-rail');
+    const progressFill = document.getElementById('progress-fill');
     const chNum = document.getElementById('chapter-num');
     const audioEl = document.getElementById('bg-audio');
     const gateAudioEl = document.getElementById('gate-audio');
@@ -4633,27 +4616,8 @@
         </section>
       `;
 
-      // Progress Rail
-      const fineHov = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      rail.innerHTML = THEMES.map((_, i) => `<button type="button" class="prog-seg" data-go="${i}" role="tab" aria-label="Capítulo ${i + 1}"></button>`).join('');
-      rail.querySelectorAll('.prog-seg').forEach((seg) => {
-        if (fineHov) seg.addEventListener('pointerenter', () => {
-          if (!seg.classList.contains('is-current')) playSfx('toggle_on', 0.06, { minGap: 75, key: 'rail_hov' });
-        });
-        seg.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const target = Number(seg.dataset.go);
-          if (target === current && preludeActive) {
-            dismissPrelude();
-            return;
-          }
-          if (!bgmStarted && !muted && !gateOpen && target !== 0) startAudio(target);
-          goTo(target);
-        });
-      });
-
       // Events
-      const fineHover = fineHov;
+      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const startBtn = document.getElementById('btn-start');
       if (fineHover && startBtn) startBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'cta_hov' }));
       startBtn.addEventListener('click', () => {
@@ -6685,12 +6649,10 @@
       app.style.setProperty('--ink', th.ink);
       app.style.setProperty('--accent', th.accent);
       app.style.setProperty('--accent2', th.accent2);
+      app.classList.toggle('is-light', Boolean(th.light));
       syncStatusBarColor(idx);
       chNum.innerHTML = `<b>${String(idx + 1).padStart(2, '0')}</b><span class="ch-sep">/</span><span class="ch-tot">${String(THEMES.length).padStart(2, '0')}</span>`;
-      rail.querySelectorAll('.prog-seg').forEach((s, i) => {
-        s.classList.toggle('is-done', i < idx);
-        s.classList.toggle('is-current', i === idx);
-      });
+      if (progressFill) progressFill.style.transform = `scaleX(${((idx + 1) / THEMES.length).toFixed(4)})`;
       const ep = document.getElementById('edge-prev');
       const en = document.getElementById('edge-next');
       const wh = document.getElementById('nav-whisper');
