@@ -8530,8 +8530,8 @@
           { y: 0, opacity: 1, duration: 0.68, stagger: 0.14, ease: 'power4.out', clearProps: 'transform' },
           0.08
         );
-        slideTL.add(() => playSfx('tarjetas', 0.38, { minGap: 140, rate: 1.05 }), 0.1);
-        slideTL.add(() => playSfx('tarjetas', 0.3, { minGap: 90, rate: 0.94, key: 'tc_in2' }), 0.24);
+        slideTL.add(() => playSfx('flyin', 0.28, { minGap: 90, rate: 0.96, key: 'tc_in1' }), 0.09);
+        slideTL.add(() => playSfx('flyin', 0.24, { minGap: 90, rate: 1.08, key: 'tc_in2' }), 0.23);
         slide.querySelectorAll('.tc-glint').forEach((gl, i) => {
           ambientLoops.push(gsap.fromTo(gl, { xPercent: -110 }, { xPercent: 110, duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 3.4, delay: 1.0 + i * 1.5 }));
         });
