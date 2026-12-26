@@ -3464,7 +3464,7 @@
     }
     .st-note strong { color: #0a0a0a; font-weight: 900; }
 
-    /* ── Slide 12: Trading Cards (Immersive 3D Flippable Holo Collector Vault) ── */
+    /* ── Slide 12: Trading Cards (Minimal Editorial Collector Sleeves · Gloss Front / Paper Back) ── */
     .tc-art {
       position: absolute;
       inset: 0;
@@ -3472,83 +3472,49 @@
       overflow: hidden;
       z-index: 1;
     }
-    .tc-band-1 {
+    .tc-wash {
       position: absolute;
-      bottom: -16%;
-      left: -10%;
-      width: 44vw;
-      height: 28vh;
-      background: #ff2e93;
-      transform: rotate(12deg);
-      will-change: transform;
-    }
-    .tc-band-2 {
-      position: absolute;
-      bottom: -20%;
-      right: -10%;
-      width: 40vw;
-      height: 26vh;
-      background: #1ed760;
-      transform: rotate(-11deg);
-      will-change: transform;
-    }
-    .tc-orbit {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(680px, 92vw);
-      height: min(680px, 92vw);
-      border-radius: 50%;
-      border: 1.5px dashed rgba(244, 241, 234, 0.14);
-      will-change: transform;
-    }
-    .tc-orbit-2 {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(510px, 72vw);
-      height: min(510px, 72vw);
-      border-radius: 50%;
-      border: 1px solid rgba(255, 212, 0, 0.18);
-      border-top-color: #ff2e93;
-      border-bottom-color: #1ed760;
-      will-change: transform;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 42% 46% at 32% 52%, rgba(255, 46, 147, 0.16), transparent 72%),
+        radial-gradient(ellipse 42% 46% at 68% 52%, rgba(30, 215, 96, 0.14), transparent 72%);
+      pointer-events: none;
     }
     .tc-shell {
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 820px;
+      max-width: 780px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       color: #f4f1ea;
     }
     .tc-stage {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(26px, 5vw, 56px);
+      gap: clamp(24px, 4.6vw, 48px);
       width: 100%;
-      perspective: 1400px;
-      padding: 6px 0;
+      perspective: 1500px;
+      padding: 4px 0;
     }
     .tc-slot {
       position: relative;
-      width: 282px;
-      height: 408px;
+      width: 288px;
+      height: 406px;
       flex: 0 0 auto;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       transform: rotateZ(var(--fan, 0deg));
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
     @media (hover: hover) and (pointer: fine) {
       .tc-slot:hover {
-        transform: rotateZ(0deg) translateY(-8px) scale(1.03);
+        transform: rotateZ(0deg) translateY(-10px) scale(1.025);
         z-index: 6;
       }
     }
@@ -3558,10 +3524,9 @@
       height: 100%;
       transform-style: preserve-3d;
       transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
       --mx: 50%;
-      --my: 26%;
-      --hx: 0%;
+      --my: 24%;
       will-change: transform;
     }
     .tc-flipper {
@@ -3569,7 +3534,7 @@
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
-      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
     .tc-slot.is-flipped .tc-flipper {
@@ -3578,387 +3543,231 @@
     .tc-face {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
+      border-radius: 20px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       overflow: hidden;
-      border: 2.5px solid var(--tc-rim, #ffd400);
-      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58);
     }
+
+    /* Front: Full-Bleed Glossy Spotify Wrapped Editorial Sleeve */
     .tc-front {
-      background: #0a0a0e;
-      display: flex;
-      flex-direction: column;
-      padding: 8px;
-      transform: rotateY(0deg);
-    }
-    .tc-front-inner {
-      position: relative;
-      flex: 1;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      background: #0d0d13;
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
-    }
-    .tc-art-win {
-      position: relative;
-      flex: 1;
-      overflow: hidden;
-      background: var(--tc-grad);
+      background: var(--tc-base, #ff2e86);
+      color: var(--tc-ink, #0a0a0a);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 12px 13px 11px;
+      padding: 22px 22px 20px;
+      transform: rotateY(0deg);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
-    .tc-art-svg {
+    .tc-wave-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
     }
-    .tc-emblem {
+    .tc-mono-bg {
       position: absolute;
-      left: 50%;
-      top: 46%;
-      width: 126px;
-      height: 126px;
-      transform: translate(-50%, -50%) translateZ(24px);
-      pointer-events: none;
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.38));
-    }
-    .tc-serial-v {
-      position: absolute;
-      right: 8px;
+      right: -12px;
       top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      transform-origin: center;
-      font: 800 8.5px/1 var(--font-mono);
-      letter-spacing: 0.22em;
-      color: rgba(10, 10, 10, 0.52);
-      white-space: nowrap;
+      transform: translateY(-54%) translateZ(16px);
+      font: 500 15.5rem/0.8 var(--font-serif);
+      font-style: italic;
+      color: currentColor;
+      opacity: 0.13;
       pointer-events: none;
+      user-select: none;
     }
-    .tc-top-bar {
+    .tc-top-row {
       position: relative;
       z-index: 3;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .tc-badges {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-    }
-    .tc-ed {
-      font: 800 8.5px/1 var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: #0a0a0a;
-      color: #f4f1ea;
-      padding: 4px 7px;
-      border-radius: 2px;
-    }
-    .tc-ssr {
-      font: 900 8.5px/1 var(--font-mono);
-      letter-spacing: 0.16em;
-      background: #ffd400;
-      color: #0a0a0a;
-      padding: 3px 6px;
-      border-radius: 2px;
-      border: 1.5px solid #0a0a0a;
-    }
-    .tc-pwr {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      line-height: 1;
-      color: #0a0a0a;
-      font-variant-numeric: tabular-nums;
-    }
-    .tc-pwr small {
-      font: 800 8px/1 var(--font-mono);
-      letter-spacing: 0.14em;
-      opacity: 0.72;
-    }
-    .tc-pwr strong {
-      font: 900 1.8rem/0.88 var(--font-sans);
-      letter-spacing: -0.06em;
-    }
-    .tc-nameplate {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      transform: translateZ(18px);
-    }
-    .tc-role {
-      font: 800 8.5px/1 var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      background: var(--tc-tag, #ffd400);
-      color: #0a0a0a;
-      border: 1.5px solid #0a0a0a;
-      padding: 3px 7px;
-      transform: rotate(-2deg);
-    }
-    .tc-name {
-      font: 900 2.35rem/0.9 var(--font-sans);
-      letter-spacing: -0.055em;
-      color: #0a0a0a;
-      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.28);
-    }
-    .tc-front-stats {
-      background: #0a0a0e;
-      color: #f4f1ea;
-      padding: 11px 12px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      border-top: 2px solid #0a0a0a;
-    }
-    .tc-stat-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .tc-st-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      text-align: left;
-    }
-    .tc-st-cell + .tc-st-cell {
-      border-left: 1px solid rgba(244, 241, 234, 0.16);
-      padding-left: 8px;
-    }
-    .tc-st-cell strong {
-      font: 900 1rem/1 var(--font-sans);
-      letter-spacing: -0.03em;
-      color: var(--tc-rim, #ffd400);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .tc-st-cell span {
-      font: 700 7.5px/1.15 var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.56);
-    }
-    .tc-front-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 7px;
-      border-top: 1px solid rgba(244, 241, 234, 0.12);
-      font: 800 8.5px/1 var(--font-mono);
+      font: 800 10px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+    .tc-bottom-block {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 2px;
+      transform: translateZ(20px);
+    }
+    .tc-arch {
+      font: 500 1.25rem/1.05 var(--font-serif);
+      font-style: italic;
+      opacity: 0.86;
+    }
+    .tc-name {
+      font: 900 3rem/0.9 var(--font-sans);
+      letter-spacing: -0.055em;
+      margin-bottom: 12px;
+    }
+    .tc-hero-foot {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tc-hero-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .tc-hero-stat strong {
+      font: 900 1.25rem/1 var(--font-sans);
+      letter-spacing: -0.04em;
+    }
+    .tc-hero-stat span {
+      font: 700 9.5px/1 var(--font-mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.84);
+      opacity: 0.72;
     }
-    .tc-flip-cue {
-      color: var(--tc-rim, #ffd400);
-      font-weight: 800;
+    .tc-turn-ico {
+      font: 700 13px/1 var(--font-mono);
+      opacity: 0.65;
     }
-    .tc-holo {
+    .tc-specular {
       position: absolute;
       inset: 0;
-      z-index: 6;
+      z-index: 5;
       pointer-events: none;
       background:
-        radial-gradient(circle 190px at var(--mx) var(--my), rgba(255, 255, 255, 0.34), transparent 58%),
-        repeating-linear-gradient(
-          118deg,
-          rgba(255, 106, 213, 0.14) 0%,
-          rgba(255, 212, 0, 0.14) 16%,
-          rgba(30, 215, 96, 0.14) 32%,
-          rgba(56, 189, 248, 0.14) 48%,
-          rgba(123, 97, 255, 0.14) 64%,
-          rgba(255, 106, 213, 0.14) 80%
-        );
-      background-size: 100% 100%, 220% 220%;
-      background-position: 0 0, var(--hx, 0%) var(--hx, 0%);
-      mix-blend-mode: color-dodge;
-      opacity: 0.72;
+        radial-gradient(circle 220px at var(--mx) var(--my), rgba(255, 255, 255, 0.34), transparent 62%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 45%, rgba(0, 0, 0, 0.1) 100%);
+      mix-blend-mode: soft-light;
     }
     .tc-glint {
       position: absolute;
       inset: 0;
-      z-index: 7;
+      z-index: 6;
       pointer-events: none;
-      width: 55%;
-      background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, 0.34) 50%, transparent 85%);
+      width: 48%;
+      background: linear-gradient(108deg, transparent 15%, rgba(255, 255, 255, 0.26) 50%, transparent 85%);
       transform: translateX(-160%);
     }
 
-    /* Card Back (3D Flipped Official Scouting Report) */
+    /* Back: Tactile Archival Cream Paper Liner Notes */
     .tc-back {
-      background: #0b0b12;
-      color: #f4f1ea;
+      background: #f4f1ea;
+      color: #0a0a0a;
       transform: rotateY(180deg);
-      padding: 16px 16px 14px;
+      padding: 22px 22px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
+      border: 1px solid rgba(10, 10, 10, 0.12);
     }
     .tc-back-top {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1.5px solid color-mix(in srgb, var(--tc-rim) 42%, transparent);
-      font: 800 9px/1 var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tc-rim);
+      padding-bottom: 12px;
+      border-bottom: 2px solid #0a0a0a;
     }
-    .tc-back-head {
+    .tc-back-title {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      margin-top: 8px;
     }
-    .tc-back-head small {
-      font: 800 8.5px/1 var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      opacity: 0.56;
+    .tc-back-title strong {
+      font: 900 1.6rem/0.94 var(--font-sans);
+      letter-spacing: -0.05em;
     }
-    .tc-back-head strong {
-      font: 900 1.65rem/0.96 var(--font-sans);
-      letter-spacing: -0.045em;
-    }
-    .tc-back-head em {
-      font-family: var(--font-serif);
+    .tc-back-title em {
+      font: 500 1.05rem/1 var(--font-serif);
       font-style: italic;
-      font-weight: 500;
-      color: var(--tc-rim);
+      color: var(--tc-accent, #e11d48);
     }
-    .tc-bars {
+    .tc-back-no {
+      font: 800 11px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      opacity: 0.5;
+    }
+    .tc-ledger {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin: 10px 0;
+      margin: 8px 0;
     }
-    .tc-bar-item {
+    .tc-led-row {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .tc-bar-lbl {
-      display: flex;
+      align-items: baseline;
       justify-content: space-between;
-      font: 800 8.5px/1 var(--font-mono);
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(10, 10, 10, 0.14);
+    }
+    .tc-led-row:last-child { border-bottom: none; }
+    .tc-led-row span {
+      font: 700 9.5px/1 var(--font-mono);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.72);
+      opacity: 0.58;
     }
-    .tc-bar-lbl b { color: #f4f1ea; font-variant-numeric: tabular-nums; }
-    .tc-bar-track {
-      width: 100%;
-      height: 6px;
-      background: rgba(244, 241, 234, 0.1);
-      border-radius: 2px;
-      overflow: hidden;
+    .tc-led-row strong {
+      font: 900 1.08rem/1 var(--font-sans);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
     }
-    .tc-bar-fill {
-      width: 100%;
-      height: 100%;
-      background: var(--tc-rim);
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
-    }
-    .tc-slot.is-flipped .tc-bar-fill {
-      transform: scaleX(var(--bw, 0.96));
-    }
-    .tc-back-sig {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 10px;
-      border: 1px solid rgba(244, 241, 234, 0.14);
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .tc-back-sig small {
-      font: 800 8px/1 var(--font-mono);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.6;
-    }
-    .tc-back-sig span { font-size: 1.15rem; letter-spacing: 0.14em; }
     .tc-back-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid rgba(244, 241, 234, 0.12);
-      font: 800 8.5px/1 var(--font-mono);
-      letter-spacing: 0.1em;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 2px solid #0a0a0a;
+      font: 800 9.5px/1.2 var(--font-mono);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--tc-rim);
     }
-    .tc-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .tc-flip-all {
-      border: 1.5px solid rgba(244, 241, 234, 0.32);
-      background: rgba(244, 241, 234, 0.06);
-      color: #f4f1ea;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font: 800 10px/1 var(--font-mono);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .tc-flip-all:active { transform: scale(0.95); }
-    @media (hover: hover) and (pointer: fine) {
-      .tc-flip-all:hover { background: #ffd400; color: #0a0a0a; border-color: #ffd400; }
+    .tc-back-foot em {
+      font-style: normal;
+      color: var(--tc-accent, #e11d48);
     }
     .tc-hint {
-      font: 800 9.5px/1 var(--font-mono);
-      letter-spacing: 0.12em;
+      font: 700 10px/1 var(--font-mono);
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.54);
+      color: rgba(244, 241, 234, 0.44);
     }
     .tc-mob-tabs {
       display: none;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .tc-mob-tab {
-      border: 1.5px solid rgba(244, 241, 234, 0.32);
-      border-radius: 4px;
-      padding: 8px 14px;
-      background: rgba(255, 255, 255, 0.04);
-      color: rgba(244, 241, 234, 0.78);
-      font: 800 10.5px/1 var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      background: transparent;
+      color: rgba(244, 241, 234, 0.68);
+      font: 800 11.5px/1 var(--font-sans);
+      letter-spacing: -0.01em;
       cursor: pointer;
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms ease;
+      transition: background-color 160ms ease, color 160ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .tc-mob-tab.is-on {
-      background: #ffd400;
+      background: #f4f1ea;
       color: #0a0a0a;
-      border-color: #0a0a0a;
-      box-shadow: 4px 4px 0 #ff2e93;
-      transform: translate(-1px, -1px);
     }
 
     /* ── Slide 14: Tu Archivo 2026 (Full-Bleed Color-Shifting Editorial Chronicles) ── */
@@ -4312,17 +4121,14 @@
       .st-pill span { font-size: 7.5px; }
       .st-note { font-size: 0.82rem; }
 
-      .tc-band-1 { width: 58vw; height: 15vh; bottom: -8%; }
-      .tc-band-2 { width: 52vw; height: 14vh; bottom: -10%; }
-      .tc-shell { gap: 10px; }
+      .tc-shell { gap: 12px; }
       .tc-stage { padding: 2px 0; }
-      .tc-slot { display: none; width: 266px; height: 386px; transform: rotateZ(0deg); }
+      .tc-slot { display: none; width: 274px; height: 386px; transform: rotateZ(0deg); }
       .tc-slot.is-mob-on { display: block; }
       .tc-mob-tabs { display: inline-flex; }
-      .tc-emblem { width: 112px; height: 112px; }
-      .tc-name { font-size: 2.15rem; }
-      .tc-flip-all { display: none; }
-      .tc-hint { font-size: 8.5px; }
+      .tc-mono-bg { font-size: 13.5rem; }
+      .tc-name { font-size: 2.6rem; }
+      .tc-hint { font-size: 9px; }
 
       .arc-shell { gap: 13px; }
       .arc-tabs { justify-content: flex-start; padding: 2px 4px 6px; }
@@ -4468,7 +4274,7 @@
       { id: 'emojis',  bg: '#ff6ad5', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ffd400', light: true,  wipe: 'bands'  },
       { id: 'status',  bg: '#c8ff2e', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#7c3aed', light: true,  wipe: 'circle' },
       { id: 'rituals', bg: '#0b1612', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'bands'  },
-      { id: 'trading', bg: '#0b0e20', ink: '#f4f1ea', accent: '#ffd400', accent2: '#ff2e93', light: false, wipe: 'circle' },
+      { id: 'trading', bg: '#0a0a0c', ink: '#f4f1ea', accent: '#f4f1ea', accent2: '#ff2e86', light: false, wipe: 'circle' },
       { id: 'book',    bg: '#ffd400', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff4632', light: true,  wipe: 'bands'  },
       { id: 'archive', bg: '#e11d48', ink: '#f4f1ea', accent: '#ffd400', accent2: '#0a0a0a', light: false, wipe: 'circle' },
       { id: 'receipt', bg: '#ece8df', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'bands'  },
@@ -5425,205 +5231,149 @@
           </div>
         </section>
 
-        <!-- 12: Trading Cards (Immersive 3D Flippable Holo Collector Vault) -->
+        <!-- 12: Trading Cards (Minimal Editorial Collector Sleeves) -->
         <section class="slide" data-idx="12">
           <div class="tc-art" aria-hidden="true">
-            <div class="tc-band-1" id="tc-band-1"></div>
-            <div class="tc-band-2" id="tc-band-2"></div>
-            <div class="tc-orbit" id="tc-orbit"></div>
-            <div class="tc-orbit-2" id="tc-orbit-2"></div>
+            <div class="tc-wash"></div>
           </div>
           <div class="tc-shell">
             <div class="eyebrow anim-el"><span class="chap-no">12</span><span class="chap-name">Trading Cards</span></div>
             <div class="tc-mob-tabs anim-el" id="tc-mob-tabs" role="tablist" aria-label="Elegir carta">
-              <button type="button" class="tc-mob-tab is-on" data-tc="0">#01 Yaire · ${pY.power}</button>
-              <button type="button" class="tc-mob-tab" data-tc="1">#02 Charles · ${pC.power}</button>
+              <button type="button" class="tc-mob-tab is-on" data-tc="0">${esc(pY.name)}</button>
+              <button type="button" class="tc-mob-tab" data-tc="1">${esc(pC.name)}</button>
             </div>
             <div class="tc-stage" id="tc-stage">
-              <!-- Card #01: Yaire -->
-              <div class="tc-slot is-mob-on" data-tc-idx="0" tabindex="0" role="button" aria-label="Carta coleccionable de Yaire — toca para girar" style="--fan:-3.2deg;--tc-rim:#ff6ad5;--tc-tag:#ffd400;--tc-grad:linear-gradient(155deg,#ff2e93 0%,#ff6ad5 46%,#ffd400 100%);">
+              <!-- Card 01: Yaire -->
+              <div class="tc-slot is-mob-on" data-tc-idx="0" tabindex="0" role="button" aria-label="Carta de Yaire — toca para voltear" style="--fan:-2.4deg;--tc-base:#ff2e86;--tc-ink:#0a0a0a;--tc-accent:#e11d48;">
                 <div class="tc-tilter">
                   <div class="tc-flipper">
                     <div class="tc-face tc-front">
-                      <div class="tc-front-inner">
-                        <div class="tc-art-win">
-                          <svg class="tc-art-svg" viewBox="0 0 280 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                            <g stroke="#0a0a0a" stroke-opacity="0.16" fill="none">
-                              <circle cx="140" cy="122" r="148" stroke-width="1.5"/>
-                              <circle cx="140" cy="122" r="112" stroke-width="1.5" stroke-dasharray="6 5"/>
-                              <circle cx="140" cy="122" r="76" stroke-width="2"/>
-                              <line x1="0" y1="122" x2="280" y2="122" stroke-width="1"/>
-                              <line x1="140" y1="0" x2="140" y2="260" stroke-width="1"/>
-                            </g>
-                            <polygon points="0,210 280,150 280,260 0,260" fill="#0a0a0a" opacity="0.09"/>
-                          </svg>
-                          <svg class="tc-emblem" viewBox="0 0 120 120" aria-hidden="true">
-                            <path d="M60 6 L72 44 L110 56 L72 68 L60 106 L48 68 L10 56 L48 44 Z" fill="#0a0a0a"/>
-                            <path d="M60 16 L69 47 L100 56 L69 65 L60 96 L51 65 L20 56 L51 47 Z" fill="#ffd400"/>
-                            <path d="M60 76 C44 65 39 56 39 48 C39 41 45 36 51 36 C55 36 58 39 60 42 C62 39 65 36 69 36 C75 36 81 41 81 48 C81 56 76 65 60 76 Z" fill="#ff2e93" stroke="#0a0a0a" stroke-width="3"/>
-                          </svg>
-                          <span class="tc-serial-v">28E-2026 · SSR-01</span>
-                          <div class="tc-top-bar">
-                            <div class="tc-badges">
-                              <span class="tc-ed">ED. 2026 · #01</span>
-                              <span class="tc-ssr">★ SSR HOLO</span>
-                            </div>
-                            <div class="tc-pwr"><small>PWR</small><strong>${pY.power}</strong></div>
+                      <svg class="tc-wave-svg" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="tcY1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff6ad5"/>
+                            <stop offset="55%" stop-color="#ff2e86"/>
+                            <stop offset="100%" stop-color="#ffb800"/>
+                          </linearGradient>
+                          <linearGradient id="tcY2" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ffd400" stop-opacity="0.92"/>
+                            <stop offset="100%" stop-color="#ff6ad5" stop-opacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="300" height="420" fill="url(#tcY1)"/>
+                        <path d="M -30 90 C 90 10, 210 175, 340 60 L 340 215 C 200 315, 95 165, -30 250 Z" fill="url(#tcY2)"/>
+                        <path d="M -20 310 C 110 230, 215 360, 330 260 L 330 430 L -20 430 Z" fill="#0a0a0a" opacity="0.1"/>
+                      </svg>
+                      <span class="tc-mono-bg" aria-hidden="true">Y</span>
+                      <div class="tc-top-row">
+                        <span>01</span>
+                        <span>28E · 2026</span>
+                      </div>
+                      <div class="tc-bottom-block">
+                        <span class="tc-arch">La Chispa</span>
+                        <strong class="tc-name">${esc(pY.name)}</strong>
+                        <div class="tc-hero-foot">
+                          <div class="tc-hero-stat">
+                            <strong>${fmt(pY.count)}</strong>
+                            <span>msgs · ${pY.pct}%</span>
                           </div>
-                          <div class="tc-nameplate">
-                            <span class="tc-role">LA CHISPA</span>
-                            <strong class="tc-name">${esc(pY.name)}</strong>
-                          </div>
-                        </div>
-                        <div class="tc-front-stats">
-                          <div class="tc-stat-row">
-                            <div class="tc-st-cell"><strong>${fmt(pY.count)}</strong><span>Msgs (${pY.pct}%)</span></div>
-                            <div class="tc-st-cell"><strong>${fmt(pY.starters)}</strong><span>Inicios</span></div>
-                            <div class="tc-st-cell"><strong>${esc(pY.signatureWord.split(' / ')[0])}</strong><span>Firma</span></div>
-                          </div>
-                          <div class="tc-front-foot">
-                            <span>★ Autora #100K</span>
-                            <span class="tc-flip-cue">GIRAR ↻</span>
-                          </div>
+                          <span class="tc-turn-ico" aria-hidden="true">↻</span>
                         </div>
                       </div>
-                      <div class="tc-holo" aria-hidden="true"></div>
+                      <div class="tc-specular" aria-hidden="true"></div>
                       <div class="tc-glint" aria-hidden="true"></div>
                     </div>
 
                     <div class="tc-face tc-back">
-                      <div>
-                        <div class="tc-back-top"><span>FICHA OFICIAL · 2026</span><span>#01 / 02</span></div>
-                        <div class="tc-back-head">
-                          <small>ARQUETIPO COLECCIONABLE</small>
-                          <strong>${esc(pY.name)} · <em>La Chispa</em></strong>
+                      <div class="tc-back-top">
+                        <div class="tc-back-title">
+                          <strong>${esc(pY.name)}</strong>
+                          <em>La Chispa</em>
                         </div>
+                        <span class="tc-back-no">01 / 02</span>
                       </div>
-                      <div class="tc-bars">
-                        <div class="tc-bar-item">
-                          <div class="tc-bar-lbl"><span>Volumen total</span><b>99 / 100</b></div>
-                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.99;"></div></div>
-                        </div>
-                        <div class="tc-bar-item">
-                          <div class="tc-bar-lbl"><span>Iniciativa (${fmt(pY.starters)}x)</span><b>98 / 100</b></div>
-                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.98;"></div></div>
-                        </div>
-                        <div class="tc-bar-item">
-                          <div class="tc-bar-lbl"><span>Testamentos (${fmt(pY.longMsgs)})</span><b>96 / 100</b></div>
-                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.96;"></div></div>
-                        </div>
-                        <div class="tc-bar-item">
-                          <div class="tc-bar-lbl"><span>Química 2026</span><b>100 / 100</b></div>
-                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:1;"></div></div>
-                        </div>
-                      </div>
-                      <div class="tc-back-sig">
-                        <small>HUELLA EMOJI</small>
-                        <span>${pY.signatureEmojis.slice(0, 3).join(' ')}</span>
+                      <div class="tc-ledger">
+                        <div class="tc-led-row"><span>Mensajes</span><strong>${fmt(pY.count)} (${pY.pct}%)</strong></div>
+                        <div class="tc-led-row"><span>Inicios tras pausa</span><strong>${fmt(pY.starters)}</strong></div>
+                        <div class="tc-led-row"><span>Testamentos</span><strong>${fmt(pY.longMsgs)}</strong></div>
+                        <div class="tc-led-row"><span>Palabra firma</span><strong>${esc(pY.signatureWord.split(' / ')[0])}</strong></div>
+                        <div class="tc-led-row"><span>Emojis</span><strong>${pY.signatureEmojis.slice(0, 3).join(' ')}</strong></div>
                       </div>
                       <div class="tc-back-foot">
-                        <span>★ AUTORA DEL #100,000</span>
-                        <span>↺ FRENTE</span>
+                        <em>Autora del #100,000</em>
+                        <span>↺</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Card #02: Charles -->
-              <div class="tc-slot" data-tc-idx="1" tabindex="0" role="button" aria-label="Carta coleccionable de Charles — toca para girar" style="--fan:3.2deg;--tc-rim:#1ed760;--tc-tag:#c8ff2e;--tc-grad:linear-gradient(155deg,#1ed760 0%,#00d4aa 54%,#38bdf8 100%);">
+              <!-- Card 02: Charles -->
+              <div class="tc-slot" data-tc-idx="1" tabindex="0" role="button" aria-label="Carta de Charles — toca para voltear" style="--fan:2.4deg;--tc-base:#1ed760;--tc-ink:#0a0a0a;--tc-accent:#0b8a3a;">
                 <div class="tc-tilter">
                   <div class="tc-flipper">
                     <div class="tc-face tc-front">
-                      <div class="tc-front-inner">
-                        <div class="tc-art-win">
-                          <svg class="tc-art-svg" viewBox="0 0 280 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                            <g stroke="#0a0a0a" stroke-opacity="0.16" fill="none">
-                              <rect x="24" y="24" width="232" height="196" stroke-width="1.5" stroke-dasharray="8 6"/>
-                              <circle cx="140" cy="122" r="108" stroke-width="2"/>
-                              <circle cx="140" cy="122" r="68" stroke-width="1.5"/>
-                              <line x1="0" y1="220" x2="280" y2="20" stroke-width="1.5"/>
-                            </g>
-                            <polygon points="0,150 280,210 280,260 0,260" fill="#0a0a0a" opacity="0.09"/>
-                          </svg>
-                          <svg class="tc-emblem" viewBox="0 0 120 120" aria-hidden="true">
-                            <circle cx="60" cy="60" r="46" fill="#0a0a0a"/>
-                            <circle cx="60" cy="60" r="36" fill="none" stroke="#c8ff2e" stroke-width="3" stroke-dasharray="10 6"/>
-                            <path d="M68 32 C50 35 40 53 45 70 C50 86 68 94 84 84 C68 85 57 72 58 56 C59 46 63 38 68 32 Z" fill="#1ed760" stroke="#f4f1ea" stroke-width="2.5"/>
-                            <path d="M77 36 L80 45 L89 48 L80 51 L77 60 L74 51 L65 48 L74 45 Z" fill="#ffd400"/>
-                          </svg>
-                          <span class="tc-serial-v">28E-2026 · SSR-02</span>
-                          <div class="tc-top-bar">
-                            <div class="tc-badges">
-                              <span class="tc-ed">ED. 2026 · #02</span>
-                              <span class="tc-ssr">★ SSR HOLO</span>
-                            </div>
-                            <div class="tc-pwr"><small>PWR</small><strong>${pC.power}</strong></div>
+                      <svg class="tc-wave-svg" viewBox="0 0 300 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="tcC1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#c8ff2e"/>
+                            <stop offset="52%" stop-color="#1ed760"/>
+                            <stop offset="100%" stop-color="#0ea5e9"/>
+                          </linearGradient>
+                          <linearGradient id="tcC2" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+                            <stop offset="100%" stop-color="#1ed760" stop-opacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <rect width="300" height="420" fill="url(#tcC1)"/>
+                        <path d="M -30 220 C 85 110, 210 270, 340 130 L 340 290 C 200 390, 95 250, -30 350 Z" fill="url(#tcC2)"/>
+                        <path d="M -20 310 C 110 230, 215 360, 330 260 L 330 430 L -20 430 Z" fill="#0a0a0a" opacity="0.1"/>
+                      </svg>
+                      <span class="tc-mono-bg" aria-hidden="true">C</span>
+                      <div class="tc-top-row">
+                        <span>02</span>
+                        <span>28E · 2026</span>
+                      </div>
+                      <div class="tc-bottom-block">
+                        <span class="tc-arch">El Romántico</span>
+                        <strong class="tc-name">${esc(pC.name)}</strong>
+                        <div class="tc-hero-foot">
+                          <div class="tc-hero-stat">
+                            <strong>${fmt(pC.count)}</strong>
+                            <span>msgs · ${pC.pct}%</span>
                           </div>
-                          <div class="tc-nameplate">
-                            <span class="tc-role">EL ROMÁNTICO</span>
-                            <strong class="tc-name">${esc(pC.name)}</strong>
-                          </div>
-                        </div>
-                        <div class="tc-front-stats">
-                          <div class="tc-stat-row">
-                            <div class="tc-st-cell"><strong>${fmt(pC.count)}</strong><span>Msgs (${pC.pct}%)</span></div>
-                            <div class="tc-st-cell"><strong>2,419</strong><span>«Te amo»</span></div>
-                            <div class="tc-st-cell"><strong>${esc(pC.signatureWord.split(' / ')[0])}</strong><span>Firma</span></div>
-                          </div>
-                          <div class="tc-front-foot">
-                            <span>★ Arquitecto 28E</span>
-                            <span class="tc-flip-cue">GIRAR ↻</span>
-                          </div>
+                          <span class="tc-turn-ico" aria-hidden="true">↻</span>
                         </div>
                       </div>
-                      <div class="tc-holo" aria-hidden="true"></div>
+                      <div class="tc-specular" aria-hidden="true"></div>
                       <div class="tc-glint" aria-hidden="true"></div>
                     </div>
 
                     <div class="tc-face tc-back">
-                      <div>
-                        <div class="tc-back-top"><span>FICHA OFICIAL · 2026</span><span>#02 / 02</span></div>
-                        <div class="tc-back-head">
-                          <small>ARQUETIPO COLECCIONABLE</small>
-                          <strong>${esc(pC.name)} · <em>El Romántico</em></strong>
+                      <div class="tc-back-top">
+                        <div class="tc-back-title">
+                          <strong>${esc(pC.name)}</strong>
+                          <em>El Romántico</em>
                         </div>
+                        <span class="tc-back-no">02 / 02</span>
                       </div>
-                      <div class="tc-bars">
-                        <div class="tc-bar-item">
-                          <div class="tc-bar-lbl"><span>«Te amo» (×6 más)</span><b>100 / 100</b></div>
-                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:1;"></div></div>
-                        </div>
-                        <div class="tc-bar-item">
-                          <div class="tc-bar-lbl"><span>Arquitectura 28E</span><b>99 / 100</b></div>
-                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.99;"></div></div>
-                        </div>
-                        <div class="tc-bar-item">
-                          <div class="tc-bar-lbl"><span>Constancia (${d.streak.days}d)</span><b>97 / 100</b></div>
-                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:0.97;"></div></div>
-                        </div>
-                        <div class="tc-bar-item">
-                          <div class="tc-bar-lbl"><span>Química 2026</span><b>100 / 100</b></div>
-                          <div class="tc-bar-track"><div class="tc-bar-fill" style="--bw:1;"></div></div>
-                        </div>
-                      </div>
-                      <div class="tc-back-sig">
-                        <small>HUELLA EMOJI</small>
-                        <span>${pC.signatureEmojis.slice(0, 3).join(' ')}</span>
+                      <div class="tc-ledger">
+                        <div class="tc-led-row"><span>Mensajes</span><strong>${fmt(pC.count)} (${pC.pct}%)</strong></div>
+                        <div class="tc-led-row"><span>Veces «te amo»</span><strong>2,419 (×6)</strong></div>
+                        <div class="tc-led-row"><span>Inicios tras pausa</span><strong>${fmt(pC.starters)}</strong></div>
+                        <div class="tc-led-row"><span>Palabra firma</span><strong>${esc(pC.signatureWord.split(' / ')[0])}</strong></div>
+                        <div class="tc-led-row"><span>Emojis</span><strong>${pC.signatureEmojis.slice(0, 3).join(' ')}</strong></div>
                       </div>
                       <div class="tc-back-foot">
-                        <span>★ ARQUITECTO DE 28E</span>
-                        <span>↺ FRENTE</span>
+                        <em>Arquitecto de 28E</em>
+                        <span>↺</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="tc-controls anim-el">
-              <button type="button" class="tc-flip-all" id="tc-flip-all">Girar ambas ↺</button>
-              <span class="tc-hint">toca una carta para girar · inclina para brillo holo</span>
-            </div>
+            <div class="tc-hint anim-el">toca una carta para voltearla</div>
           </div>
         </section>
 
@@ -7522,10 +7272,7 @@
           if (cv) cv.textContent = '99.8%';
         }
         if (id === 'rituals') selectRitual(0, false);
-        if (id === 'trading') {
-          gsap.set('#tc-orbit, #tc-orbit-2', { xPercent: -50, yPercent: -50 });
-          selectTradingMob(0, false);
-        }
+        if (id === 'trading') selectTradingMob(0, false);
         if (id === 'archive') selectArchiveDay(0, false);
         if (id === 'club') selectClub(0, false);
         if (id === 'eco') {
@@ -7668,23 +7415,17 @@
         });
         ambientLoops.push(gsap.fromTo('#rit-sheen', { xPercent: -140 }, { xPercent: 320, duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: 2.8 }));
       } else if (id === 'trading') {
-        gsap.set('#tc-orbit, #tc-orbit-2', { xPercent: -50, yPercent: -50 });
         document.querySelectorAll('#tc-stage .tc-slot').forEach((s) => s.classList.remove('is-flipped'));
         slideTL.add(() => selectTradingMob(0, false), 0);
-        slideTL.fromTo('#tc-band-1', { xPercent: -48, yPercent: 36 }, { xPercent: 0, yPercent: 0, duration: 0.82, ease: 'power4.out' }, 0);
-        slideTL.fromTo('#tc-band-2', { xPercent: 48, yPercent: 36 }, { xPercent: 0, yPercent: 0, duration: 0.82, ease: 'power4.out' }, 0.04);
-        slideTL.fromTo('#tc-orbit, #tc-orbit-2', { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.84, stagger: 0.08, ease: 'power3.out' }, 0.04);
         slideTL.fromTo(slide.querySelectorAll('#tc-stage .tc-slot'),
-          { y: 42, scale: 0.88, opacity: 0 },
-          { y: 0, scale: 1, opacity: 1, duration: 0.7, stagger: 0.14, ease: 'back.out(1.42)', clearProps: 'transform' },
-          0.1
+          { y: 38, scale: 0.9, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.72, stagger: 0.14, ease: 'back.out(1.38)', clearProps: 'transform' },
+          0.08
         );
-        slideTL.add(() => playSfx('tarjetas', 0.4, { minGap: 140, rate: 1.06 }), 0.12);
-        slideTL.add(() => playSfx('tarjetas', 0.32, { minGap: 90, rate: 0.94, key: 'tc_in2' }), 0.26);
-        ambientLoops.push(gsap.to('#tc-orbit', { rotation: 360, duration: 44, ease: 'none', repeat: -1 }));
-        ambientLoops.push(gsap.to('#tc-orbit-2', { rotation: -360, duration: 28, ease: 'none', repeat: -1 }));
+        slideTL.add(() => playSfx('tarjetas', 0.38, { minGap: 140, rate: 1.05 }), 0.1);
+        slideTL.add(() => playSfx('tarjetas', 0.3, { minGap: 90, rate: 0.94, key: 'tc_in2' }), 0.24);
         slide.querySelectorAll('.tc-glint').forEach((gl, i) => {
-          ambientLoops.push(gsap.fromTo(gl, { xPercent: -160 }, { xPercent: 340, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 3.1, delay: 0.9 + i * 1.4 }));
+          ambientLoops.push(gsap.fromTo(gl, { xPercent: -160 }, { xPercent: 340, duration: 1.5, ease: 'power2.inOut', repeat: -1, repeatDelay: 3.4, delay: 1.0 + i * 1.5 }));
         });
       } else if (id === 'book') {
         slideTL.add(() => playSfx('revelacion', 0.3, { minGap: 180 }), 0.1);
