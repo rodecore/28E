@@ -3432,16 +3432,16 @@
       .pre-next-btn::after { animation: none; display: none; }
     }
 
-    /* ── Slide 15: Revive tu Replay (Spotify Wrapped Bento Hub) ── */
+    /* ── Slide 19: Revive tu Replay (Spotify Wrapped Editorial Poster Gallery) ── */
     .slide-revive {
-      padding: clamp(68px, 9.5vh, 92px) 0 clamp(22px, 3.6vh, 36px) !important;
+      padding: clamp(66px, 9vh, 88px) 0 clamp(20px, 3.2vh, 32px) !important;
       justify-content: center;
     }
     .rev-shell {
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 1220px;
+      max-width: 1240px;
       height: 100%;
       max-height: 700px;
       display: flex;
@@ -3452,33 +3452,61 @@
     }
     .rev-head {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
       width: 100%;
     }
+    .rev-head-l {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+    }
+    .rev-kicker {
+      font: 700 10.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.52);
+    }
     .rev-title {
-      font: 900 clamp(1.6rem, 3.4vw, 2.35rem)/1.05 var(--font-sans);
+      font: 900 clamp(1.75rem, 3.6vw, 2.55rem)/0.98 var(--font-sans);
       letter-spacing: -0.045em;
       color: #f4f1ea;
       text-align: left;
     }
+    .rev-rail-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .rev-rail-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -2px;
+      bottom: 0;
+      width: 54px;
+      background: linear-gradient(90deg, transparent 0%, #0f0f12 96%);
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 220ms ease;
+    }
+    .rev-rail-wrap.is-end::after { opacity: 0; }
 
     .rev-rail {
       display: grid;
       grid-auto-flow: column;
       grid-template-rows: repeat(2, minmax(0, 1fr));
-      grid-auto-columns: 224px;
-      gap: 14px;
-      height: clamp(390px, 56dvh, 476px);
+      grid-auto-columns: 228px;
+      gap: 14px 15px;
+      height: clamp(396px, 58dvh, 488px);
       overflow-x: auto;
       overflow-y: hidden;
       overscroll-behavior-x: contain;
       touch-action: pan-x;
       scroll-snap-type: none;
-      scroll-padding-left: 4px;
-      padding: 4px 4px 6px;
-      margin: -4px -4px -6px;
+      padding: 6px 32px 6px 2px;
+      margin: -6px 0;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
@@ -3487,7 +3515,7 @@
     .rev-item {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       text-align: left;
       background: transparent;
       border: none;
@@ -3499,168 +3527,230 @@
       width: 100%;
       will-change: transform, opacity;
     }
-    .rev-frame {
+    .rev-poster {
       position: relative;
       flex: 1;
       min-height: 0;
       width: 100%;
-      background: #1c1c21;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 7px;
+      border-radius: 14px;
+      background: var(--rbg, #18181b);
+      color: var(--rink, #f4f1ea);
+      padding: 14px 16px 15px;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
       overflow: hidden;
-      transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms ease, background-color 200ms ease;
+      box-shadow:
+        inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent),
+        0 14px 28px -18px rgba(0, 0, 0, 0.55);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+    }
+    /* Crisp architectural corner accent — zero muddy blur blobs */
+    .rev-poster::after {
+      content: '';
+      position: absolute;
+      right: -28px;
+      bottom: -28px;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: var(--racc, #1ed760);
+      opacity: 0.22;
+      pointer-events: none;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+    .rev-poster.is-book {
+      box-shadow:
+        inset 10px 0 0 rgba(255, 255, 255, 0.05),
+        inset 0 0 0 1px rgba(229, 189, 108, 0.32),
+        0 14px 28px -18px rgba(0, 0, 0, 0.65);
+    }
+    .rev-poster.is-book::after { border-radius: 0; width: 100%; height: 6px; right: 0; bottom: 0; opacity: 0.9; }
+    .rev-poster.is-wave {
+      background: linear-gradient(135deg, #ff2e86 0%, #ff7a45 46%, #1ed760 100%);
+    }
+    .rev-poster.is-wave::after { opacity: 0.14; }
+    .rev-poster.is-receipt {
+      background-image: repeating-linear-gradient(180deg, transparent 0, transparent 22px, rgba(20, 20, 20, 0.04) 22px, rgba(20, 20, 20, 0.04) 23px);
     }
     @media (hover: hover) and (pointer: fine) {
-      .rev-item:hover .rev-frame {
-        transform: translateY(-3px);
-        border-color: rgba(255, 255, 255, 0.24);
-        background: #232329;
+      .rev-item:hover .rev-poster {
+        transform: translateY(-4px);
+        box-shadow:
+          inset 0 0 0 1.5px color-mix(in srgb, currentColor 28%, transparent),
+          0 22px 36px -18px rgba(0, 0, 0, 0.72);
       }
+      .rev-item:hover .rev-poster::after { transform: scale(1.16); opacity: 0.32; }
+      .rev-item:hover .rev-mini-arr { transform: translate(2px, -2px); opacity: 1; }
     }
-    .rev-item:active .rev-frame { transform: scale(0.97); }
-    .rev-item:focus-visible .rev-frame { outline: 2px solid #1ed760; outline-offset: 2px; }
+    .rev-item:active .rev-poster { transform: scale(0.97); }
+    .rev-item:focus-visible .rev-poster { outline: 2px solid #1ed760; outline-offset: 2px; }
 
+    .rev-mini-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .rev-mini-no {
+      font: 800 10px/1 var(--font-mono);
+      letter-spacing: 0.1em;
+      opacity: 0.68;
+    }
+    .rev-mini-arr {
+      font: 700 12px/1 var(--font-sans);
+      opacity: 0.56;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+    .rev-mini-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .rev-mini-val {
+      font: 900 clamp(1.38rem, 2.2vw, 1.72rem)/0.98 var(--font-sans);
+      letter-spacing: -0.045em;
+      color: inherit;
+    }
+    .rev-mini-val.is-serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(1.6rem, 2.5vw, 1.95rem);
+      letter-spacing: -0.01em;
+    }
+    .rev-mini-val.is-receipt {
+      font-family: var(--font-receipt);
+      font-weight: 700;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+    }
+    .rev-mini-sub {
+      font: 600 11px/1.22 var(--font-sans);
+      opacity: 0.74;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .rev-cap {
-      font: 700 12.5px/1.15 var(--font-sans);
-      color: rgba(244, 241, 234, 0.72);
-      letter-spacing: -0.015em;
+      font: 700 12px/1.15 var(--font-sans);
+      color: rgba(244, 241, 234, 0.68);
+      letter-spacing: -0.01em;
       padding-left: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Mini Chapter Story Cards (2-row bento grid) */
-    .rev-mini {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 10px;
-      background: #141417;
-      overflow: hidden;
+    /* Scroll Progress Bar */
+    .rev-foot {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 14px 12px;
-      text-align: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
     }
-    .rev-mini::before {
-      content: '';
-      position: absolute;
-      width: 130%;
-      height: 62%;
-      top: -28%;
-      left: -15%;
-      background: radial-gradient(ellipse at 50% 45%, var(--rc1) 0%, var(--rc2) 45%, transparent 72%);
-      filter: blur(22px);
-      opacity: 0.62;
-      pointer-events: none;
+    .rev-prog {
+      flex: 1;
+      max-width: 240px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(244, 241, 234, 0.14);
+      overflow: hidden;
     }
-    .rev-mini::after {
-      content: '';
-      position: absolute;
-      width: 110%;
-      height: 46%;
-      bottom: -24%;
-      right: -18%;
-      background: radial-gradient(ellipse at 50% 60%, var(--rc2) 0%, transparent 70%);
-      filter: blur(20px);
-      opacity: 0.42;
-      pointer-events: none;
+    .rev-prog-fill {
+      width: 24%;
+      height: 100%;
+      border-radius: 999px;
+      background: #f4f1ea;
+      transform-origin: left center;
+      transition: transform 80ms linear;
     }
-    .rev-mini-no {
-      position: absolute;
-      top: 9px;
-      left: 10px;
-      z-index: 2;
-      font: 700 9px/1 var(--font-mono);
-      letter-spacing: 0.06em;
-      color: rgba(244, 241, 234, 0.48);
-    }
-    .rev-mini-val {
-      position: relative;
-      z-index: 2;
-      font: 900 clamp(1.3rem, 2.2vw, 1.65rem)/1.02 var(--font-sans);
-      letter-spacing: -0.045em;
-      color: var(--rtint);
-      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-    .rev-mini-sub {
-      position: relative;
-      z-index: 2;
-      font: 600 10.5px/1.2 var(--font-sans);
-      color: rgba(244, 241, 234, 0.72);
-      max-width: 18ch;
+    .rev-scroll-hint {
+      font: 700 10px/1 var(--font-mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.44);
     }
 
-    /* Bottom Pill CTA Row */
+    /* Header Pill CTA Row (moves below on mobile) */
     .rev-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      justify-content: flex-end;
+      gap: 9px;
       flex-wrap: wrap;
     }
     .rev-cta {
       border: none;
       border-radius: 999px;
-      padding: 15px 28px;
+      padding: 11px 20px;
       background: #f4f1ea;
       color: #0a0a0a;
-      font: 800 14.5px/1 var(--font-sans);
-      letter-spacing: -0.02em;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      cursor: pointer;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
-      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease;
-    }
-    .rev-cta-ghost {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 14px 20px;
-      background: rgba(255, 255, 255, 0.06);
-      color: rgba(244, 241, 234, 0.88);
-      font: 700 13.5px/1 var(--font-sans);
+      font: 800 13px/1 var(--font-sans);
       letter-spacing: -0.015em;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease;
+    }
+    .rev-cta-ghost {
+      border: 1.5px solid rgba(244, 241, 234, 0.22);
+      border-radius: 999px;
+      padding: 10px 17px;
+      background: transparent;
+      color: rgba(244, 241, 234, 0.9);
+      font: 700 13px/1 var(--font-sans);
+      letter-spacing: -0.015em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
       transition: transform 150ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease, border-color 180ms ease;
     }
     @media (hover: hover) and (pointer: fine) {
-      .rev-cta:hover { background: #ffffff; transform: scale(1.03); }
-      .rev-cta-ghost:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.32); transform: scale(1.03); }
+      .rev-cta:hover { background: #ffffff; transform: translateY(-1px); }
+      .rev-cta-ghost:hover { background: rgba(244, 241, 234, 0.1); border-color: rgba(244, 241, 234, 0.48); transform: translateY(-1px); }
     }
-    .rev-cta:active, .rev-cta-ghost:active { transform: scale(0.95); }
+    .rev-cta:active, .rev-cta-ghost:active { transform: scale(0.96); }
 
     @media (max-width: 720px) {
-      .slide-revive { padding: max(70px, calc(env(safe-area-inset-top, 0px) + 56px)) 0 max(20px, calc(env(safe-area-inset-bottom, 0px) + 14px)) !important; }
-      .rev-shell { padding: 0; gap: 14px; max-height: none; }
-      .rev-head { padding: 0 max(18px, env(safe-area-inset-right, 18px)) 0 max(18px, env(safe-area-inset-left, 18px)); }
-      .rev-title { font-size: 1.65rem; }
+      .slide-revive { padding: max(66px, calc(env(safe-area-inset-top, 0px) + 52px)) 0 max(18px, calc(env(safe-area-inset-bottom, 0px) + 12px)) !important; }
+      .rev-shell { padding: 0; gap: 12px; max-height: none; }
+      .rev-head { padding: 0 max(18px, env(safe-area-inset-right, 18px)) 0 max(18px, env(safe-area-inset-left, 18px)); flex-direction: column; align-items: flex-start; gap: 10px; }
+      .rev-title { font-size: 1.7rem; }
+      .rev-head .rev-actions { display: none; }
+      .rev-rail-wrap::after { width: 26px; }
       .rev-rail {
-        height: min(55dvh, 460px);
-        min-height: 360px;
+        height: min(52dvh, 430px);
+        min-height: 344px;
         grid-auto-columns: 44vw;
-        gap: 12px;
-        padding: 4px max(18px, env(safe-area-inset-right, 18px)) 6px max(18px, env(safe-area-inset-left, 18px));
+        gap: 11px;
+        padding: 4px max(22px, env(safe-area-inset-right, 22px)) 6px max(18px, env(safe-area-inset-left, 18px));
         margin: 0;
         scroll-snap-type: x proximity;
         scroll-padding-left: max(18px, env(safe-area-inset-left, 18px));
       }
-      .rev-mini-val { font-size: 1.3rem; }
-      .rev-actions { padding: 0 18px; gap: 8px; }
-      .rev-cta { padding: 14px 24px; font-size: 14px; }
-      .rev-cta-ghost { padding: 13px 16px; font-size: 13px; }
+      .rev-poster { padding: 12px 13px; border-radius: 12px; }
+      .rev-mini-val { font-size: 1.28rem; }
+      .rev-mini-val.is-serif { font-size: 1.48rem; }
+      .rev-mini-sub { font-size: 10px; }
+      .rev-cap { font-size: 11.5px; }
+      .rev-foot { padding: 0 18px; flex-direction: column; align-items: center; gap: 10px; }
+      .rev-scroll-hint { display: none; }
+      .rev-prog { flex: 0 0 auto; width: 120px; max-width: 120px; height: 3px; }
+      .rev-actions-mob { display: flex !important; width: 100%; justify-content: center; gap: 8px; }
+      .rev-cta { padding: 12px 20px; font-size: 13px; }
+      .rev-cta-ghost { padding: 11px 16px; font-size: 12.5px; }
     }
+    .rev-actions-mob { display: none; }
 
     /* ── Slide 10: Estado 2026 (Full-Bleed Acid Lime Editorial Poster) ── */
     .st-art {
@@ -6140,55 +6230,76 @@
           </div>
         </section>
 
-        <!-- 19: Revive tu Replay (Spotify Wrapped Bento Hub) -->
+        <!-- 19: Revive tu Replay (Spotify Wrapped Editorial Poster Gallery) -->
         <section class="slide slide-revive" data-idx="19">
           <div class="rev-shell">
             <div class="rev-head">
-              <h2 class="rev-title" id="rev-title">Revive tu Replay</h2>
+              <div class="rev-head-l">
+                <span class="rev-kicker">18 CAPÍTULOS · 2026</span>
+                <h2 class="rev-title" id="rev-title">Revive tu Replay</h2>
+              </div>
+              <div class="rev-actions" id="rev-actions">
+                <button type="button" class="rev-cta js-rev-replay">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                  Volver a reproducir
+                </button>
+                <button type="button" class="rev-cta-ghost js-rev-home">
+                  Ir a 28E
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+              </div>
             </div>
 
-            <div class="rev-rail" id="rev-rail">
-              ${[
-                { idx: 1,  no: '01', cap: 'Escala total',    val: fmt(d.totals.messages), sub: 'mensajes en 2026',      tint: '#a7f3be', c1: '#1ed760', c2: '#7b61ff' },
-                { idx: 2,  no: '02', cap: 'Top Sprint',      val: d.sprint.peakFull,      sub: fmt(d.sprint.peakValue) + ' msgs', tint: '#f4a393', c1: '#38bdf8', c2: '#ff5e3a' },
-                { idx: 3,  no: '03', cap: 'Cara a cara',     val: '3 — 3',                sub: 'Charles vs Yaire',      tint: '#f4f1ea', c1: '#1ed760', c2: '#ff6ad5' },
-                { idx: 4,  no: '04', cap: 'Hall of Fame',    val: 'Récords',              sub: '4 trofeos del año',     tint: '#ffe082', c1: '#ffd400', c2: '#ff6ad5' },
-                { idx: 5,  no: '05', cap: 'El día más loco', val: fmt(d.peakDay.messages),sub: d.peakDay.shortDate,     tint: '#ffb38a', c1: '#ff5e1a', c2: '#ffd400' },
-                { idx: 6,  no: '06', cap: 'Quiz',            val: '¿A qué hora?',         sub: 'Adivina el pico',       tint: '#a5c0ff', c1: '#2048ff', c2: '#ffd400' },
-                { idx: 7,  no: '07', cap: 'El Reloj',        val: d.clock.peakHourLabel,  sub: 'su hora favorita',      tint: '#c7b6ff', c1: '#8b5cf6', c2: '#ff6ad5' },
-                { idx: 8,  no: '08', cap: 'Palabras',        val: d.words[0].label,       sub: fmt(d.words[0].total) + ' veces', tint: '#ff9e8f', c1: '#ff4632', c2: '#ffd400' },
-                { idx: 9,  no: '09', cap: 'Aura visual',     val: d.emojis.top.slice(0, 3).map((x) => x.emoji).join(' '), sub: fmt(d.totals.uniqueEmojis) + ' emojis', tint: '#f4a9e6', c1: '#ff6ad5', c2: '#7b61ff' },
-                { idx: 10, no: '10', cap: 'Estado 2026',     val: '99.8%',                sub: 'Inseparables · 1 min',  tint: '#c8ff2e', c1: '#c8ff2e', c2: '#7c3aed' },
-                { idx: 11, no: '11', cap: 'Rituales',        val: '#100,000',             sub: 'hitos y saludos',       tint: '#9df0c6', c1: '#1ed760', c2: '#ffd400' },
-                { idx: 12, no: '12', cap: 'Trading Cards',   val: '999 · 996',            sub: 'Yaire & Charles holo',  tint: '#ff9de5', c1: '#ff6ad5', c2: '#1ed760' },
-                { idx: 13, no: '13', cap: 'El Libro',        val: fmt(d.totals.bookPages),sub: 'páginas escritas',      tint: '#e5bd6c', c1: '#171411', c2: '#b91c1c' },
-                { idx: 14, no: '14', cap: 'Tu Archivo',      val: '16 logros',            sub: 'Yaire, Charles y los dos', tint: '#ff9e8f', c1: '#e11d48', c2: '#ffd400' },
-                { idx: 15, no: '15', cap: 'El Recibo',       val: 'Ticket 2026',          sub: 'impreso al detalle',    tint: '#e8e4da', c1: '#1ed760', c2: '#38bdf8' },
-                { idx: 16, no: '16', cap: 'Ecosistema 28E',  val: fmt(d.ecosystem.commits), sub: 'commits · universo',  tint: '#9ad4ff', c1: '#38bdf8', c2: '#1ed760' },
-                { idx: 17, no: '17', cap: 'Su Club 2026',    val: 'Soft Hearts',          sub: 'Club 11 PM · 28E',      tint: '#f59eb8', c1: '#d81b5a', c2: '#f4dde4' },
-                { idx: 18, no: '18', cap: 'Cierre 2026',     val: 'Gracias',              sub: '310 días activos',      tint: '#c4b8ff', c1: '#7b61ff', c2: '#ff6ad5' }
-              ].map((card) => `
-              <button type="button" class="rev-item rev-card rev-jump" data-jump="${card.idx}">
-                <div class="rev-frame">
-                  <div class="rev-mini" style="--rtint:${card.tint};--rc1:${card.c1};--rc2:${card.c2};">
-                    <span class="rev-mini-no">${card.no}</span>
-                    <span class="rev-mini-val">${esc(card.val)}</span>
-                    <span class="rev-mini-sub">${esc(card.sub)}</span>
+            <div class="rev-rail-wrap" id="rev-rail-wrap">
+              <div class="rev-rail" id="rev-rail">
+                ${[
+                  { idx: 1,  no: '01', cap: 'Escala total',    val: fmt(d.totals.messages), sub: 'mensajes en 2026',       bg: '#1ed760', ink: '#0a0a0a', acc: '#0a0a0a' },
+                  { idx: 2,  no: '02', cap: 'Top Sprint',      val: d.sprint.peakFull,      sub: fmt(d.sprint.peakValue) + ' msgs', bg: '#f4efe6', ink: '#141210', acc: '#ff4632' },
+                  { idx: 3,  no: '03', cap: 'Cara a cara',     val: '3 — 3',                sub: 'Charles vs Yaire',       bg: '#121c18', ink: '#f4f1ea', acc: '#1ed760' },
+                  { idx: 4,  no: '04', cap: 'Hall of Fame',    val: 'Récords',              sub: '4 trofeos del año',      bg: '#1c1824', ink: '#ffd400', acc: '#ff6ad5' },
+                  { idx: 5,  no: '05', cap: 'El día más loco', val: fmt(d.peakDay.messages),sub: d.peakDay.shortDate,      bg: '#ff5e1a', ink: '#0a0a0a', acc: '#ffd400' },
+                  { idx: 6,  no: '06', cap: 'Quiz',            val: '¿A qué hora?',         sub: 'Adivina el pico',        bg: '#2048ff', ink: '#f4f1ea', acc: '#ffd400' },
+                  { idx: 7,  no: '07', cap: 'El Reloj',        val: d.clock.peakHourLabel,  sub: 'su hora favorita',       bg: '#17102e', ink: '#d6c7ff', acc: '#ff6ad5' },
+                  { idx: 8,  no: '08', cap: 'Palabras',        val: d.words[0].label,       sub: fmt(d.words[0].total) + ' veces', bg: '#ff4632', ink: '#0a0a0a', acc: '#f4f1ea' },
+                  { idx: 9,  no: '09', cap: 'Aura visual',     val: d.emojis.top.slice(0, 3).map((x) => x.emoji).join(' '), sub: fmt(d.totals.uniqueEmojis) + ' emojis', bg: '#ff6ad5', ink: '#0a0a0a', acc: '#ffd400' },
+                  { idx: 10, no: '10', cap: 'Estado 2026',     val: '99.8%',                sub: 'Inseparables · 1 min',   bg: '#c8ff2e', ink: '#0a0a0a', acc: '#7c3aed' },
+                  { idx: 11, no: '11', cap: 'Rituales',        val: '#100,000',             sub: 'hitos y saludos',        bg: '#0c2119', ink: '#ffd400', acc: '#1ed760' },
+                  { idx: 12, no: '12', cap: 'Trading Cards',   val: 'Y · C',                sub: 'Yaire & Charles',        bg: '#ff2e86', ink: '#0a0a0a', acc: '#f4f1ea', cls: 'is-wave', vcls: 'is-serif' },
+                  { idx: 13, no: '13', cap: 'El Libro',        val: fmt(d.totals.bookPages),sub: 'páginas escritas',       bg: '#161412', ink: '#e5bd6c', acc: '#b91c1c', cls: 'is-book', vcls: 'is-serif' },
+                  { idx: 14, no: '14', cap: 'Tu Archivo',      val: '16 logros',            sub: 'Yaire, Charles y los dos', bg: '#e11d48', ink: '#f4f1ea', acc: '#ffd400' },
+                  { idx: 15, no: '15', cap: 'Archivo oficial', val: 'TICKET 2026',          sub: 'recibo térmico 80mm',    bg: '#f2ede2', ink: '#141414', acc: '#0b8a3a', cls: 'is-receipt', vcls: 'is-receipt' },
+                  { idx: 16, no: '16', cap: 'Ecosistema 28E',  val: fmt(d.ecosystem.commits), sub: 'commits · 6 apps',     bg: '#0c1630', ink: '#1ed760', acc: '#38bdf8' },
+                  { idx: 17, no: '17', cap: 'Su Club 2026',    val: 'Soft Hearts',          sub: 'Club 11 PM · 28E',       bg: '#f4dde4', ink: '#1f0b14', acc: '#d81b5a', vcls: 'is-serif' },
+                  { idx: 18, no: '18', cap: 'Cierre 2026',     val: 'Gracias',              sub: '310 días activos',       bg: '#16161b', ink: '#f4f1ea', acc: '#1ed760', vcls: 'is-serif' }
+                ].map((card) => `
+                <button type="button" class="rev-item rev-card rev-jump" data-jump="${card.idx}">
+                  <div class="rev-poster ${card.cls || ''}" style="--rbg:${card.bg};--rink:${card.ink};--racc:${card.acc};">
+                    <div class="rev-mini-top">
+                      <span class="rev-mini-no">${card.no}</span>
+                      <span class="rev-mini-arr" aria-hidden="true">&#8599;</span>
+                    </div>
+                    <div class="rev-mini-body">
+                      <span class="rev-mini-val ${card.vcls || ''}">${esc(card.val)}</span>
+                      <span class="rev-mini-sub">${esc(card.sub)}</span>
+                    </div>
                   </div>
-                </div>
-                <span class="rev-cap">${esc(card.cap)}</span>
-              </button>`).join('')}
+                  <span class="rev-cap">${esc(card.cap)}</span>
+                </button>`).join('')}
+              </div>
             </div>
 
-            <div class="rev-actions" id="rev-actions">
-              <button type="button" class="rev-cta" id="btn-rev-replay">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
-                Volver a reproducir
-              </button>
-              <button type="button" class="rev-cta-ghost" id="btn-rev-home">
-                Ir a 28E
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </button>
+            <div class="rev-foot">
+              <div class="rev-prog" aria-hidden="true"><div class="rev-prog-fill" id="rev-prog-fill"></div></div>
+              <span class="rev-scroll-hint">Rueda del ratón o desliza &#8594;</span>
+              <div class="rev-actions-mob">
+                <button type="button" class="rev-cta js-rev-replay">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                  Volver a reproducir
+                </button>
+                <button type="button" class="rev-cta-ghost js-rev-home">
+                  Ir a 28E &#8594;
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -6209,12 +6320,19 @@
         playSprintSVG();
       });
 
-      // Slide 15: Revive tu Replay bento hub events + smooth damped wheel momentum
+      // Slide 19: Revive tu Replay poster gallery events + smooth damped wheel momentum + scroll progress
       const revSlide = document.querySelector('.slide-revive');
+      const revRailWrap = document.getElementById('rev-rail-wrap');
       const revRail = document.getElementById('rev-rail');
-      const revReplayBtn = document.getElementById('btn-rev-replay');
-      const revHomeBtn = document.getElementById('btn-rev-home');
+      const revProgFill = document.getElementById('rev-prog-fill');
       let revScrollTarget = 0, revScrollPos = 0, revScrollRaf = 0, revScrollLastTs = 0;
+      const updateRevProg = () => {
+        if (!revRail) return;
+        const max = Math.max(0, revRail.scrollWidth - revRail.clientWidth);
+        const pct = max > 0 ? Math.max(0, Math.min(1, revRail.scrollLeft / max)) : 1;
+        if (revProgFill) revProgFill.style.transform = `translateX(${pct * 316}%)`;
+        if (revRailWrap) revRailWrap.classList.toggle('is-end', max <= 4 || revRail.scrollLeft >= max - 6);
+      };
       const stopRevGlide = () => {
         if (revScrollRaf) { cancelAnimationFrame(revScrollRaf); revScrollRaf = 0; }
         revScrollLastTs = 0;
@@ -6254,6 +6372,8 @@
       };
       if (revRail) {
         revRail.addEventListener('pointerdown', stopRevGlide, { passive: true });
+        revRail.addEventListener('scroll', updateRevProg, { passive: true });
+        updateRevProg();
       }
       if (revSlide && revRail) {
         revSlide.addEventListener('wheel', (e) => {
@@ -6266,25 +6386,31 @@
         }, { passive: false });
       }
       document.querySelectorAll('.rev-jump').forEach((card) => {
-        if (fineHover) card.addEventListener('pointerenter', () => playSfx('toggle_on', 0.06, { minGap: 65, key: 'rev_hov' }));
+        if (fineHover) card.addEventListener('pointerenter', () => playSfx('toggle_on', 0.055, { minGap: 65, key: 'rev_hov' }));
         card.addEventListener('click', (e) => {
           e.stopPropagation();
           stopRevGlide();
           const target = Number(card.dataset.jump);
-          playSfx('tarjetas', 0.34, { minGap: 80 });
+          playSfx('navegarcarta', 0.28, { minGap: 80 });
           goTo(target);
         });
       });
-      if (fineHover && revReplayBtn) revReplayBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'rev_cta' }));
-      if (fineHover && revHomeBtn) revHomeBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.08, { minGap: 80, key: 'rev_cta' }));
-      if (revReplayBtn) revReplayBtn.addEventListener('click', () => {
-        seenPreludes.clear();
-        playSfx('entry', 0.48);
-        goTo(0, false, true);
+      document.querySelectorAll('.js-rev-replay').forEach((btn) => {
+        if (fineHover) btn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'rev_cta' }));
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          seenPreludes.clear();
+          playSfx('entry', 0.48);
+          goTo(0, false, true);
+        });
       });
-      if (revHomeBtn) revHomeBtn.addEventListener('click', () => {
-        playSfx('sliderbajo', 0.4);
-        setTimeout(() => { window.location.href = 'index.html'; }, 120);
+      document.querySelectorAll('.js-rev-home').forEach((btn) => {
+        if (fineHover) btn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'rev_cta' }));
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSfx('sliderbajo', 0.4);
+          setTimeout(() => { window.location.href = 'index.html'; }, 120);
+        });
       });
 
       // Interactive Receipt: Highlighter rows, Re-stamp, Barcode Laser Scan, Physical Paper-Feed Re-Print (NO weird cursor tilt)
