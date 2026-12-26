@@ -13,7 +13,12 @@
         "id": "act1",
         "title": "Replay Theme 2026 — Apertura",
         "src": "./sounds/ost/replay-theme-2026.mp3",
-        "slides": ["intro", "scale", "sprint", "versus"],
+        "slides": [
+          "intro",
+          "scale",
+          "sprint",
+          "versus"
+        ],
         "startAt": 0,
         "loopStart": 0
       },
@@ -21,7 +26,11 @@
         "id": "act2",
         "title": "Peachy — half.cool",
         "src": "./sounds/ost/replay-act2-peachy.mp3",
-        "slides": ["cards", "pulse", "quiz"],
+        "slides": [
+          "cards",
+          "pulse",
+          "quiz"
+        ],
         "startAt": 0,
         "loopStart": 0
       },
@@ -29,7 +38,12 @@
         "id": "act3",
         "title": "Midnight Theme",
         "src": "./sounds/ost/replay-act3-midnight.mp3",
-        "slides": ["clock", "words", "emojis", "status"],
+        "slides": [
+          "clock",
+          "words",
+          "emojis",
+          "status"
+        ],
         "startAt": 0,
         "loopStart": 0
       },
@@ -37,7 +51,13 @@
         "id": "act4",
         "title": "Twenty Eight Experience Official Theme — Rodezel",
         "src": "./sounds/ost/replay-act4-28e-theme.mp3",
-        "slides": ["rituals", "trading", "book", "archive", "receipt"],
+        "slides": [
+          "rituals",
+          "trading",
+          "book",
+          "archive",
+          "receipt"
+        ],
         "startAt": 0,
         "loopStart": 0
       },
@@ -45,7 +65,11 @@
         "id": "act5",
         "title": "Replay Theme 2026 — Finale",
         "src": "./sounds/ost/replay-theme-2026.mp3",
-        "slides": ["eco", "club", "finale"],
+        "slides": [
+          "eco",
+          "club",
+          "finale"
+        ],
         "startAt": 0,
         "loopStart": 0
       },
@@ -53,7 +77,9 @@
         "id": "act6",
         "title": "Right Here, Right Now — Fatboy Slim",
         "src": "./sounds/ost/right-here-right-now.mp3",
-        "slides": ["revive"],
+        "slides": [
+          "revive"
+        ],
         "startAt": 60.6,
         "loopStart": 61.0
       }
@@ -744,81 +770,433 @@
     {
       "shortDate": "14 FEB",
       "fullDate": "Sábado 14 de febrero, 2026",
-      "tag": "SAN VALENTÍN",
+      "who": "los-dos",
+      "whoLabel": "LOS DOS",
+      "tag": "PRIMER SAN VALENTÍN",
       "title": "San Valentín a todo volumen",
-      "chronicle": "Empate casi exacto entre los dos, 105 veces «amor / te amo» y 83 archivos compartidos en una sola fecha.",
+      "chronicle": "Su primer 14 de febrero juntos cerró con cartas largas antes de dormir, empate casi exacto y 105 veces «amor / te amo» en un solo día.",
       "bg": "#e11d48",
       "ink": "#f4f1ea",
       "accent": "#ffd400",
       "light": false,
       "stats": [
-        { "val": "539", "lbl": "Mensajes" },
-        { "val": "105", "lbl": "«Amor / Te amo»" },
-        { "val": "83", "lbl": "Multimedia" }
+        {
+          "val": "539",
+          "lbl": "Mensajes ese día"
+        },
+        {
+          "val": "105",
+          "lbl": "«Amor / Te amo»"
+        },
+        {
+          "val": "83",
+          "lbl": "Archivos compartidos"
+        }
       ]
     },
     {
-      "shortDate": "07 MAR",
-      "fullDate": "Sábado 7 de marzo, 2026",
-      "tag": "MADRUGADA",
-      "title": "La madrugada sin sueño",
-      "chronicle": "431 mensajes cayeron entre las 12 AM y las 5 AM — acompañados de 106 fotos, audios y stickers.",
-      "bg": "#101b42",
-      "ink": "#f4f1ea",
-      "accent": "#38bdf8",
-      "light": false,
-      "stats": [
-        { "val": "431", "lbl": "De 12AM a 5AM" },
-        { "val": "722", "lbl": "Total del día" },
-        { "val": "106", "lbl": "Multimedia" }
-      ]
-    },
-    {
-      "shortDate": "28 JUN",
-      "fullDate": "Domingo 28 de junio, 2026",
-      "tag": "DÍA 28 · RÉCORD",
-      "title": "El 28 más romántico del año",
-      "chronicle": "En un día 28 rompieron el récord romántico de todo 2026: 1,784 veces «amor» o «te amo» en 24 horas.",
+      "shortDate": "18 FEB",
+      "fullDate": "Miércoles 18 de febrero, 2026",
+      "who": "yaire",
+      "whoLabel": "YAIRE",
+      "tag": "UNIVERSIDAD",
+      "title": "Primer examen superado",
+      "chronicle": "Apenas arrancaba el año y Yaire salió de la universidad con la primera buena noticia: «me fue bien en el examen».",
       "bg": "#ff6ad5",
       "ink": "#0a0a0a",
       "accent": "#ffd400",
       "light": true,
       "stats": [
-        { "val": "1,784", "lbl": "«Amor / Te amo»" },
-        { "val": "4,896", "lbl": "Palabras" },
-        { "val": "308", "lbl": "Mensajes" }
+        {
+          "val": "APROBADO",
+          "lbl": "Primer examen 2026"
+        },
+        {
+          "val": "11:15 AM",
+          "lbl": "Saliendo de la uni"
+        },
+        {
+          "val": "INGLÉS",
+          "lbl": "Futura maestra"
+        }
       ]
     },
     {
-      "shortDate": "30 AGO",
-      "fullDate": "Domingo 30 de agosto, 2026",
-      "tag": "CAPÍTULO ENTERO",
-      "title": "El día más largo en palabras",
-      "chronicle": "6,124 palabras reales en un solo domingo (casi 22 páginas de libro), con 395 mensajes de madrugada.",
+      "shortDate": "22 FEB",
+      "fullDate": "Domingo 22 de febrero, 2026",
+      "who": "los-dos",
+      "whoLabel": "LOS DOS",
+      "tag": "ORIGEN 💗🌷",
+      "title": "Nace el símbolo 💗🌷",
+      "chronicle": "En el día récord del chat (1,125 mensajes), Yaire bautizó el combo que marcó todo el 2026: «corazón por nosotros y tulipanes porque me gustan».",
+      "bg": "#101b42",
+      "ink": "#f4f1ea",
+      "accent": "#ff6ad5",
+      "light": false,
+      "stats": [
+        {
+          "val": "1,125",
+          "lbl": "Récord de mensajes"
+        },
+        {
+          "val": "💗🌷",
+          "lbl": "Sello oficial 28E"
+        },
+        {
+          "val": "11:50 AM",
+          "lbl": "Momento exacto"
+        }
+      ]
+    },
+    {
+      "shortDate": "11 MAR",
+      "fullDate": "Miércoles 11 de marzo, 2026",
+      "who": "yaire",
+      "whoLabel": "YAIRE",
+      "tag": "VICTORIA EN CLASE",
+      "title": "Doble victoria en clase",
+      "chronicle": "«Participé dos veces y gané» — anunció Yaire al salir de clases. Charles le respondió al instante: «Esooooo, toda una dura mi amor».",
+      "bg": "#c8ff2e",
+      "ink": "#0a0a0a",
+      "accent": "#ff6ad5",
+      "light": true,
+      "stats": [
+        {
+          "val": "2 / 2",
+          "lbl": "Participaciones ganadas"
+        },
+        {
+          "val": "1:22 PM",
+          "lbl": "Reporte en vivo"
+        },
+        {
+          "val": "100%",
+          "lbl": "Orgullo de Charles"
+        }
+      ]
+    },
+    {
+      "shortDate": "31 MAR",
+      "fullDate": "Martes 31 de marzo, 2026 · 12:13 AM",
+      "who": "charles",
+      "whoLabel": "CHARLES",
+      "tag": "ORIGEN 28E",
+      "title": "El día que nació 28E",
+      "chronicle": "A medianoche Charles envió el primer enlace de 28E. Al despertar, Yaire escribió: «Aunque tú lo veas como una simple web, yo lo veo como mi todo».",
+      "bg": "#1d4ed8",
+      "ink": "#f4f1ea",
+      "accent": "#ffd400",
+      "light": false,
+      "stats": [
+        {
+          "val": "v1.0",
+          "lbl": "Primera versión"
+        },
+        {
+          "val": "12:13 AM",
+          "lbl": "Estreno nocturno"
+        },
+        {
+          "val": "«MI TODO»",
+          "lbl": "Reacción de Yaire"
+        }
+      ]
+    },
+    {
+      "shortDate": "03 ABR",
+      "fullDate": "Viernes 3 de abril, 2026",
+      "who": "charles",
+      "whoLabel": "CHARLES",
+      "tag": "CANCIÓN ORIGINAL",
+      "title": "Estreno de «Tulipanes pa' Yaire»",
+      "chronicle": "Charles estrenó su producción original dedicada a Yaire — el himno del año que meses después todavía la dejaba encantada.",
       "bg": "#ff5e1a",
       "ink": "#0a0a0a",
       "accent": "#f4f1ea",
       "light": true,
       "stats": [
-        { "val": "6,124", "lbl": "Palabras reales" },
-        { "val": "957", "lbl": "Mensajes" },
-        { "val": "395", "lbl": "Madrugada" }
+        {
+          "val": "SINGLE",
+          "lbl": "Producción original"
+        },
+        {
+          "val": "RODEZEL",
+          "lbl": "Autor & productor"
+        },
+        {
+          "val": "28E FM",
+          "lbl": "Clásico del año"
+        }
       ]
     },
     {
-      "shortDate": "23 DIC",
-      "fullDate": "Miércoles 23 de diciembre, 2026 · 10:30 PM",
-      "tag": "HITO #100,000",
-      "title": "La noche de las seis cifras",
-      "chronicle": "A las 10:30 PM cayó el mensaje #100,000 del año — escrito por Yaire para sellar un 2026 inolvidable.",
+      "shortDate": "14 ABR",
+      "fullDate": "Martes 14 de abril, 2026 · 8:17 PM",
+      "who": "charles",
+      "whoLabel": "CHARLES",
+      "tag": "ASCENSO",
+      "title": "Ascenso a GM",
+      "chronicle": "Charles entró al chat con la noticia: «ya soy GM» — y Yaire lo celebró dos minutos después con un «Esoooo felicidades mi amor».",
+      "bg": "#5b21b6",
+      "ink": "#f4f1ea",
+      "accent": "#c8ff2e",
+      "light": false,
+      "stats": [
+        {
+          "val": "GM",
+          "lbl": "Nuevo rango"
+        },
+        {
+          "val": "2 MIN",
+          "lbl": "Tiempo de festejo"
+        },
+        {
+          "val": "8:17 PM",
+          "lbl": "Anuncio oficial"
+        }
+      ]
+    },
+    {
+      "shortDate": "28 MAY",
+      "fullDate": "Jueves 28 de mayo, 2026",
+      "who": "yaire",
+      "whoLabel": "YAIRE",
+      "tag": "DOBLE FESTEJO",
+      "title": "Dos materias y noche 28E",
+      "chronicle": "En la mañana Yaire celebró: «Pasé dos materias de la universidad». En la noche estrenó la nueva 28E y quedó «sin palabras, con el corazón acelerado».",
+      "bg": "#e11d48",
+      "ink": "#f4f1ea",
+      "accent": "#ffd400",
+      "light": false,
+      "stats": [
+        {
+          "val": "2",
+          "lbl": "Materias aprobadas"
+        },
+        {
+          "val": "DÍA 28",
+          "lbl": "Festejo doble"
+        },
+        {
+          "val": "10:01 PM",
+          "lbl": "Sin palabras con 28E"
+        }
+      ]
+    },
+    {
+      "shortDate": "11 JUN",
+      "fullDate": "Jueves 11 de junio, 2026",
+      "who": "yaire",
+      "whoLabel": "YAIRE",
+      "tag": "ANIVERSARIO LABORAL",
+      "title": "Un año en el trabajo",
+      "chronicle": "Yaire cumplió su primer año completo en el trabajo, ganándose sus primeras vacaciones de 15 días mientras sostenía su carrera universitaria.",
       "bg": "#1ed760",
       "ink": "#0a0a0a",
       "accent": "#ffd400",
       "light": true,
       "stats": [
-        { "val": "#100K", "lbl": "Autora: Yaire" },
-        { "val": "215", "lbl": "Mensajes ese día" },
-        { "val": "1,107", "lbl": "Palabras" }
+        {
+          "val": "1 AÑO",
+          "lbl": "Trayectoria laboral"
+        },
+        {
+          "val": "15 DÍAS",
+          "lbl": "Vacaciones ganadas"
+        },
+        {
+          "val": "DOBLE",
+          "lbl": "Trabajo + Universidad"
+        }
+      ]
+    },
+    {
+      "shortDate": "28 JUL",
+      "fullDate": "Martes 28 de julio, 2026 · 12:05 AM",
+      "who": "los-dos",
+      "whoLabel": "LOS DOS",
+      "tag": "6 MESES · YAIRE.SITE",
+      "title": "Medio año y casa propia",
+      "chronicle": "A medianoche celebraron sus 6 meses estrenando el dominio definitivo yaire.site con La Bodega secreta — días después ya probaban música y voz dentro.",
+      "bg": "#101b42",
+      "ink": "#f4f1ea",
+      "accent": "#38bdf8",
+      "light": false,
+      "stats": [
+        {
+          "val": "6 MESES",
+          "lbl": "Medio año juntos"
+        },
+        {
+          "val": "YAIRE.SITE",
+          "lbl": "Dominio oficial"
+        },
+        {
+          "val": "12:05 AM",
+          "lbl": "Apertura nocturna"
+        }
+      ]
+    },
+    {
+      "shortDate": "31 AGO",
+      "fullDate": "Lunes 31 de agosto, 2026 · 7:46 PM",
+      "who": "charles",
+      "whoLabel": "CHARLES",
+      "tag": "MODERADOR",
+      "title": "Ascenso a Moderador",
+      "chronicle": "Escaló de Embajador en pruebas a Embajador oficial y finalmente a Moderador. Yaire lo festejó: «Esooo ya eres moderador… te lo mereces bonito».",
+      "bg": "#c8ff2e",
+      "ink": "#0a0a0a",
+      "accent": "#ff6ad5",
+      "light": true,
+      "stats": [
+        {
+          "val": "MOD",
+          "lbl": "Rango alcanzado"
+        },
+        {
+          "val": "3 ETAPAS",
+          "lbl": "Pruebas → Oficial → Mod"
+        },
+        {
+          "val": "AGOSTO",
+          "lbl": "Mes pico del año"
+        }
+      ]
+    },
+    {
+      "shortDate": "03 OCT",
+      "fullDate": "Sábado 3 de octubre, 2026 · 9:44 AM",
+      "who": "charles",
+      "whoLabel": "CHARLES",
+      "tag": "28E /TULIPANES",
+      "title": "Estreno de /tulipanes",
+      "chronicle": "Charles lanzó yaire.site/tulipanes y la reacción de Yaire llegó al instante: «Lindo ameeeee la introooooooo de la web».",
+      "bg": "#ff6ad5",
+      "ink": "#0a0a0a",
+      "accent": "#ffd400",
+      "light": true,
+      "stats": [
+        {
+          "val": "/TULIPANES",
+          "lbl": "Experiencia dedicada"
+        },
+        {
+          "val": "10:26 AM",
+          "lbl": "«Ameeeee la intro»"
+        },
+        {
+          "val": "28E",
+          "lbl": "Nuevo capítulo web"
+        }
+      ]
+    },
+    {
+      "shortDate": "21 OCT",
+      "fullDate": "Miércoles 21 de octubre, 2026",
+      "who": "charles",
+      "whoLabel": "CHARLES",
+      "tag": "NUEVO COMIENZO",
+      "title": "De vuelta a la universidad",
+      "chronicle": "Uno de los pasos más grandes de su año: Charles retomó la universidad. Yaire lo celebró con todo: «Me alegro bastante muchísimo, te lo mereces de verdad».",
+      "bg": "#1d4ed8",
+      "ink": "#f4f1ea",
+      "accent": "#c8ff2e",
+      "light": false,
+      "stats": [
+        {
+          "val": "UNI",
+          "lbl": "Etapa retomada"
+        },
+        {
+          "val": "OCTUBRE",
+          "lbl": "Nuevo semestre"
+        },
+        {
+          "val": "100%",
+          "lbl": "Apoyo de Yaire"
+        }
+      ]
+    },
+    {
+      "shortDate": "03 NOV",
+      "fullDate": "Martes 3 de noviembre, 2026",
+      "who": "charles",
+      "whoLabel": "CHARLES",
+      "tag": "ECOSISTEMA 28E",
+      "title": "Nace el universo 28E v2.0",
+      "chronicle": "Charles reconstruyó 28E desde cero y estrenó todo el ecosistema: 28E Radio 24/7, 28E TV, Donde Crecen las Flores y Afterglow.",
+      "bg": "#5b21b6",
+      "ink": "#f4f1ea",
+      "accent": "#ffd400",
+      "light": false,
+      "stats": [
+        {
+          "val": "v2.0",
+          "lbl": "Reconstruida de cero"
+        },
+        {
+          "val": "6 APPS",
+          "lbl": "Radio, TV, DCLF y más"
+        },
+        {
+          "val": "192",
+          "lbl": "Commits en 2026"
+        }
+      ]
+    },
+    {
+      "shortDate": "17 DIC",
+      "fullDate": "Jueves 17 de diciembre, 2026 · 8:36 PM",
+      "who": "yaire",
+      "whoLabel": "YAIRE",
+      "tag": "SEMESTRE INVICTO",
+      "title": "«La pasé toda»",
+      "chronicle": "Primero celebró Historia Dominicana I el 11 de diciembre («no le tenía fe, ¡pero la paseeee!») y el 17 dio el remate final: aprobó todas sus materias.",
+      "bg": "#ff5e1a",
+      "ink": "#0a0a0a",
+      "accent": "#f4f1ea",
+      "light": true,
+      "stats": [
+        {
+          "val": "TODAS",
+          "lbl": "Materias aprobadas"
+        },
+        {
+          "val": "11 DIC",
+          "lbl": "Historia Dominicana I"
+        },
+        {
+          "val": "17 DIC",
+          "lbl": "Cierre perfecto"
+        }
+      ]
+    },
+    {
+      "shortDate": "23 DIC",
+      "fullDate": "Miércoles 23 de diciembre, 2026 · 10:30 PM",
+      "who": "los-dos",
+      "whoLabel": "LOS DOS",
+      "tag": "HITO #100,000",
+      "title": "La noche de las seis cifras",
+      "chronicle": "A las 12:15 AM Yaire lloró de emoción viendo la gran actualización de 28E — y esa misma noche a las 10:30 PM escribió el mensaje #100,000 del año.",
+      "bg": "#1ed760",
+      "ink": "#0a0a0a",
+      "accent": "#ffd400",
+      "light": true,
+      "stats": [
+        {
+          "val": "#100K",
+          "lbl": "Autora: Yaire"
+        },
+        {
+          "val": "12:15 AM",
+          "lbl": "Gran estreno 28E"
+        },
+        {
+          "val": "10:30 PM",
+          "lbl": "Mensaje histórico"
+        }
       ]
     }
   ]
