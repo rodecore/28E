@@ -3452,22 +3452,10 @@
     }
     .rev-head {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 16px;
       width: 100%;
-    }
-    .rev-head-l {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      text-align: left;
-    }
-    .rev-kicker {
-      font: 700 10.5px/1 var(--font-mono);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.52);
     }
     .rev-title {
       font: 900 clamp(1.75rem, 3.6vw, 2.55rem)/0.98 var(--font-sans);
@@ -3651,7 +3639,7 @@
     .rev-foot {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 16px;
       width: 100%;
     }
@@ -3670,12 +3658,6 @@
       background: #f4f1ea;
       transform-origin: left center;
       transition: transform 80ms linear;
-    }
-    .rev-scroll-hint {
-      font: 700 10px/1 var(--font-mono);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.44);
     }
 
     /* Header Pill CTA Row (moves below on mobile) */
@@ -3744,7 +3726,6 @@
       .rev-mini-sub { font-size: 10px; }
       .rev-cap { font-size: 11.5px; }
       .rev-foot { padding: 0 18px; flex-direction: column; align-items: center; gap: 10px; }
-      .rev-scroll-hint { display: none; }
       .rev-prog { flex: 0 0 auto; width: 120px; max-width: 120px; height: 3px; }
       .rev-actions-mob { display: flex !important; width: 100%; justify-content: center; gap: 8px; }
       .rev-cta { padding: 12px 20px; font-size: 13px; }
@@ -6234,10 +6215,7 @@
         <section class="slide slide-revive" data-idx="19">
           <div class="rev-shell">
             <div class="rev-head">
-              <div class="rev-head-l">
-                <span class="rev-kicker">18 CAPÍTULOS · 2026</span>
-                <h2 class="rev-title" id="rev-title">Revive tu Replay</h2>
-              </div>
+              <h2 class="rev-title" id="rev-title">Revive tu Replay</h2>
               <div class="rev-actions" id="rev-actions">
                 <button type="button" class="rev-cta js-rev-replay">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
@@ -6290,7 +6268,6 @@
 
             <div class="rev-foot">
               <div class="rev-prog" aria-hidden="true"><div class="rev-prog-fill" id="rev-prog-fill"></div></div>
-              <span class="rev-scroll-hint">Rueda del ratón o desliza &#8594;</span>
               <div class="rev-actions-mob">
                 <button type="button" class="rev-cta js-rev-replay">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
@@ -6306,9 +6283,7 @@
       `;
 
       // Events
-      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const startBtn = document.getElementById('btn-start');
-      if (fineHover && startBtn) startBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'cta_hov' }));
       startBtn.addEventListener('click', () => {
         startAudio(1);
         playSfx('entry', 0.56);
@@ -6386,7 +6361,6 @@
         }, { passive: false });
       }
       document.querySelectorAll('.rev-jump').forEach((card) => {
-        if (fineHover) card.addEventListener('pointerenter', () => playSfx('toggle_on', 0.055, { minGap: 65, key: 'rev_hov' }));
         card.addEventListener('click', (e) => {
           e.stopPropagation();
           stopRevGlide();
@@ -6396,7 +6370,6 @@
         });
       });
       document.querySelectorAll('.js-rev-replay').forEach((btn) => {
-        if (fineHover) btn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'rev_cta' }));
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           seenPreludes.clear();
@@ -6405,7 +6378,6 @@
         });
       });
       document.querySelectorAll('.js-rev-home').forEach((btn) => {
-        if (fineHover) btn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'rev_cta' }));
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           playSfx('sliderbajo', 0.4);
@@ -6493,11 +6465,6 @@
 
       // Quiz
       document.querySelectorAll('.quiz-opt').forEach((btn) => {
-        if (fineHover) {
-          btn.addEventListener('pointerenter', () => {
-            if (!quizSolved && !btn.classList.contains('is-wrong')) playSfx('toggle_on', 0.08, { minGap: 75 });
-          });
-        }
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           if (quizSolved) return;
@@ -6530,9 +6497,6 @@
       };
       setWordSplit(topWords[0]);
       document.querySelectorAll('.w-row').forEach((row) => {
-        if (fineHover) row.addEventListener('pointerenter', () => {
-          if (!row.classList.contains('is-on')) playSfx('toggle_on', 0.065, { minGap: 75, key: 'w_hov' });
-        });
         row.addEventListener('click', (e) => {
           e.stopPropagation();
           playSfx('navegacion', 0.36, { minGap: 45 });
@@ -6543,11 +6507,6 @@
           gsap.fromTo(row, { scale: 0.98 }, { scale: 1, duration: 0.28, ease: 'power3.out' });
         });
       });
-      if (fineHover) {
-        document.querySelectorAll('.eco-track').forEach((tr) => {
-          tr.addEventListener('pointerenter', () => playSfx('toggle_on', 0.06, { minGap: 80, key: 'eco_hov' }));
-        });
-      }
 
       buildSprintSVG(d);
       initVersus(d);
@@ -6954,11 +6913,7 @@
         `<strong>${d.streak.days} días seguidos</strong> — desde el ${esc(d.streak.start)} hasta el ${esc(d.streak.end)} sin dejar un solo día en blanco.`,
         `<strong>${pY.pct}% Yaire · ${pC.pct}% Charles</strong> — casi un espejo perfecto sobre ${fmt(d.totals.messages)} mensajes reales.`
       ];
-      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       document.querySelectorAll('#st-pills .st-pill').forEach((btn) => {
-        if (fineHover) btn.addEventListener('pointerenter', () => {
-          if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.06, { minGap: 75, key: 'st_hov' });
-        });
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           selectStatusPillar(Number(btn.dataset.st), true);
@@ -7317,7 +7272,6 @@
 
       const tabsEl = document.getElementById('bk-tabs');
       if (tabsEl) {
-        const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const items = [{ p: 0, lbl: 'Portada', fin: false }].concat(
           bkChapters.map((c, i) => ({ p: i + 1, lbl: `${c.roman} · ${c.shortTag}`, fin: c.isFinal }))
         );
@@ -7327,9 +7281,6 @@
           </button>
         `).join('');
         tabsEl.querySelectorAll('.bk-tab').forEach((btn) => {
-          if (fineHover) btn.addEventListener('pointerenter', () => {
-            if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.055, { minGap: 75, key: 'bk_hov' });
-          });
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             selectBookPage(Number(btn.dataset.bp), true);
@@ -7557,16 +7508,12 @@
 
       const tabsEl = document.getElementById('arc-tabs');
       if (tabsEl) {
-        const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         tabsEl.innerHTML = arcDays.map((day, i) => `
           <button type="button" class="arc-tab ${i === 0 ? 'is-on' : ''}" data-ai="${i}" role="tab">
             ${pad2(i + 1)} · ${esc(day.shortDate)}
           </button>
         `).join('');
         tabsEl.querySelectorAll('.arc-tab').forEach((btn) => {
-          if (fineHover) btn.addEventListener('pointerenter', () => {
-            if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.055, { minGap: 75, key: 'arc_hov' });
-          });
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             stopArcGlide();
@@ -7775,16 +7722,12 @@
 
       const wrap = document.getElementById('clb-clubs');
       if (!wrap) return;
-      const fineHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       wrap.innerHTML = clbList.map((c, i) => `
         <button type="button" class="clb-chip ${i === 0 ? 'is-on' : ''}" data-ci="${i}" role="tab">
           ${esc(c.chip)}
         </button>
       `).join('');
       wrap.querySelectorAll('.clb-chip').forEach((btn) => {
-        if (fineHover) btn.addEventListener('pointerenter', () => {
-          if (!btn.classList.contains('is-on')) playSfx('toggle_on', 0.055, { minGap: 75, key: 'clb_hov' });
-        });
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           selectClub(Number(btn.dataset.ci), true);
@@ -9350,8 +9293,6 @@
     }
 
     if (preNextBtn) {
-      const fineHovPre = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      if (fineHovPre) preNextBtn.addEventListener('pointerenter', () => playSfx('toggle_on', 0.075, { minGap: 80, key: 'pre_hov' }));
       preNextBtn.addEventListener('click', (e) => { e.stopPropagation(); dismissPrelude(); });
     }
     let lastTouchNavAt = 0;
