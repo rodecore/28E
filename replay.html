@@ -1307,171 +1307,249 @@
       align-items: center;
       width: 100%;
     }
-    .rc-tilt {
+    /* ── Slide 15: Realistic 80mm Physical Thermal Receipt & POS Printer ── */
+    .rc-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      transform-style: preserve-3d;
-      will-change: transform;
+      width: 100%;
     }
-    .slot-bar {
-      width: min(748px, 92vw);
-      height: 22px;
-      padding: 0 14px;
-      border-radius: 7px 7px 4px 4px;
-      background: linear-gradient(180deg, #2d2d32 0%, #17171a 56%, #070708 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 6px 14px rgba(0, 0, 0, 0.24);
+    .rc-printer {
+      width: min(412px, 92vw);
       position: relative;
-      z-index: 4;
+      z-index: 5;
+      border-radius: 12px 12px 6px 6px;
+      background: linear-gradient(180deg, #323338 0%, #1d1e22 44%, #111215 100%);
+      padding: 11px 16px 13px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+        0 12px 28px rgba(0, 0, 0, 0.24),
+        0 3px 6px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .rc-printer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
-    .slot-bar::after {
-      content: '';
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 2px;
-      height: 4px;
-      border-radius: 99px;
-      background: #020203;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
-      pointer-events: none;
+    .rc-printer-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
     .rc-led {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #1ed760;
-      box-shadow: 0 0 8px rgba(30, 215, 96, 0.85);
-      transform: translateY(-2px);
-      will-change: opacity, transform;
+      box-shadow: 0 0 8px rgba(30, 215, 96, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      will-change: opacity;
+    }
+    .rc-model {
+      font: 700 8.5px/1 var(--font-receipt);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.42);
     }
     .rc-feed-btn {
-      border: none;
-      background: transparent;
-      color: rgba(244, 241, 234, 0.56);
-      font: 700 8px/1 var(--font-receipt);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      background: linear-gradient(180deg, #2a2b30 0%, #191a1e 100%);
+      color: rgba(244, 241, 234, 0.78);
+      font: 700 8.5px/1 var(--font-receipt);
       letter-spacing: 0.14em;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 4px;
-      transform: translateY(-2px);
+      padding: 5px 9px;
       cursor: pointer;
-      transition: color 180ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 2px 0 #09090b, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: color 160ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 120ms ease;
     }
-    .rc-feed-btn:active { transform: translateY(-2px) scale(0.92); }
+    .rc-feed-btn:active { transform: translateY(1.5px); box-shadow: 0 0 0 #09090b; }
+    .rc-mouth {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: #040406;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.96),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .rc-mouth::after {
+      content: '';
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: -2px;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 5px);
+      pointer-events: none;
+    }
     .receipt-view {
-      width: min(716px, 88vw);
-      max-height: 76dvh;
+      width: min(374px, 85vw);
+      max-height: min(64dvh, 526px);
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
-      margin-top: -3px;
-      padding-bottom: 14px;
+      margin-top: -15px;
+      padding: 0 4px 12px;
       scrollbar-width: none;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.14));
+      position: relative;
+      z-index: 3;
+      filter:
+        drop-shadow(0 22px 26px rgba(24, 20, 14, 0.18))
+        drop-shadow(0 5px 9px rgba(24, 20, 14, 0.11));
     }
     .receipt-view::-webkit-scrollbar { display: none; }
     .receipt-sheet {
       position: relative;
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.03) 20px, rgba(0, 0, 0, 0) 44px),
-        linear-gradient(100deg, #f8f5ec 0%, #fffefb 24%, #fffefb 76%, #f4f0e4 100%);
-      color: #1c1c1e;
-      padding: 18px 26px 26px;
-      font: 500 10.5px/1.34 var(--font-receipt);
+        /* Top deep printer-mouth shadow */
+        linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.07) 18px, rgba(0, 0, 0, 0) 42px),
+        /* Realistic soft horizontal fold crease across mid-ticket */
+        linear-gradient(180deg, transparent 47%, rgba(0, 0, 0, 0.032) 49.4%, rgba(255, 255, 255, 0.55) 50%, rgba(0, 0, 0, 0.024) 50.8%, transparent 53%),
+        /* Thermal roll cylindrical edge shading */
+        linear-gradient(90deg, #ede7d9 0%, #faf7ef 7%, #fffdf8 50%, #faf7ef 93%, #ebe5d6 100%);
+      color: #1d1d20;
+      padding: 26px 22px 28px;
+      font: 500 10.5px/1.36 var(--font-receipt);
       text-align: left;
       clip-path: polygon(
-        0 0, 100% 0, 100% calc(100% - 10px),
-        97.5% 100%, 95% calc(100% - 10px), 92.5% 100%, 90% calc(100% - 10px),
-        87.5% 100%, 85% calc(100% - 10px), 82.5% 100%, 80% calc(100% - 10px),
-        77.5% 100%, 75% calc(100% - 10px), 72.5% 100%, 70% calc(100% - 10px),
-        67.5% 100%, 65% calc(100% - 10px), 62.5% 100%, 60% calc(100% - 10px),
-        57.5% 100%, 55% calc(100% - 10px), 52.5% 100%, 50% calc(100% - 10px),
-        47.5% 100%, 45% calc(100% - 10px), 42.5% 100%, 40% calc(100% - 10px),
-        37.5% 100%, 35% calc(100% - 10px), 32.5% 100%, 30% calc(100% - 10px),
-        27.5% 100%, 25% calc(100% - 10px), 22.5% 100%, 20% calc(100% - 10px),
-        17.5% 100%, 15% calc(100% - 10px), 12.5% 100%, 10% calc(100% - 10px),
-        7.5% 100%, 5% calc(100% - 10px), 2.5% 100%, 0 calc(100% - 10px)
+        0 0, 100% 0, 100% calc(100% - 9px),
+        97.5% 100%, 95% calc(100% - 9px), 92.5% 100%, 90% calc(100% - 9px),
+        87.5% 100%, 85% calc(100% - 9px), 82.5% 100%, 80% calc(100% - 9px),
+        77.5% 100%, 75% calc(100% - 9px), 72.5% 100%, 70% calc(100% - 9px),
+        67.5% 100%, 65% calc(100% - 9px), 62.5% 100%, 60% calc(100% - 9px),
+        57.5% 100%, 55% calc(100% - 9px), 52.5% 100%, 50% calc(100% - 9px),
+        47.5% 100%, 45% calc(100% - 9px), 42.5% 100%, 40% calc(100% - 9px),
+        37.5% 100%, 35% calc(100% - 9px), 32.5% 100%, 30% calc(100% - 9px),
+        27.5% 100%, 25% calc(100% - 9px), 22.5% 100%, 20% calc(100% - 9px),
+        17.5% 100%, 15% calc(100% - 9px), 12.5% 100%, 10% calc(100% - 9px),
+        7.5% 100%, 5% calc(100% - 9px), 2.5% 100%, 0 calc(100% - 9px)
       );
-      will-change: transform, clip-path, opacity;
+      will-change: transform, opacity;
     }
     .rc-head {
       display: flex;
-      align-items: baseline;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px dashed rgba(29, 29, 32, 0.55);
+    }
+    .rc-brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #141416;
+    }
+    .rc-sub {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.62;
+    }
+    .rc-meta-line {
+      width: 100%;
+      display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1.5px dashed rgba(28, 28, 30, 0.72);
+      font-size: 8.5px;
+      letter-spacing: 0.06em;
+      opacity: 0.58;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dotted rgba(29, 29, 32, 0.32);
     }
-    .rc-head strong { font-size: 13.5px; letter-spacing: 0.08em; }
-    .rc-head span { font-size: 9px; letter-spacing: 0.08em; opacity: 0.56; }
-    .rc-cols {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 28px;
-      position: relative;
-    }
-    .rc-col + .rc-col {
-      border-left: 1px dashed rgba(28, 28, 30, 0.24);
-      padding-left: 28px;
+    .rc-col-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.48;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(29, 29, 32, 0.24);
     }
     .rc-sec {
       font-size: 8.5px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      opacity: 0.46;
-      margin: 0 0 4px;
+      opacity: 0.45;
+      margin: 10px 0 4px;
     }
+    .rc-sec:first-of-type { margin-top: 2px; }
     .rc-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 10px;
       margin: 0 -6px;
-      padding: 1.8px 6px;
+      padding: 2.5px 6px;
       border-radius: 3px;
       cursor: pointer;
       user-select: none;
-      transition: background-color 160ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+      transition: background-color 150ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .rc-row:active { transform: scale(0.985); }
     .rc-row.is-marked {
-      background: linear-gradient(90deg, rgba(255, 212, 0, 0.36) 0%, rgba(255, 212, 0, 0.22) 100%);
+      background: linear-gradient(90deg, rgba(255, 224, 51, 0.52) 0%, rgba(255, 224, 51, 0.28) 100%);
     }
-    .rc-row span { opacity: 0.84; white-space: nowrap; }
-    .rc-row strong { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rc-row span { opacity: 0.82; white-space: nowrap; }
+    .rc-row strong { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; color: #121214; }
     .rc-row.is-marked span { opacity: 1; font-weight: 700; }
-    .rc-sep { border-top: 1px dashed rgba(28, 28, 30, 0.26); margin: 9px 0 8px; }
-    .rc-total-band {
+    .rc-sep { border-top: 1px dashed rgba(29, 29, 32, 0.3); margin: 9px 0 6px; }
+    .rc-totals {
+      margin-top: 12px;
+      padding: 9px 0;
+      border-top: 1.5px solid #1d1d20;
+      border-bottom: 1.5px solid #1d1d20;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rc-tot-line {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 20px;
-      margin-top: 12px;
-      padding: 7px 0;
-      border-top: 1.5px solid #1c1c1e;
-      border-bottom: 1.5px solid #1c1c1e;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      align-items: baseline;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .rc-tot-line.is-grand {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding-top: 3px;
     }
     .rc-foot {
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(29, 29, 32, 0.35);
+    }
+    .rc-foot-row {
+      width: 100%;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-top: 14px;
+      gap: 12px;
     }
     .rc-barcode {
       position: relative;
@@ -1507,33 +1585,47 @@
       will-change: transform, opacity;
     }
     .rc-barcode small {
-      font-size: 8.5px;
-      letter-spacing: 0.16em;
+      font-size: 8px;
+      letter-spacing: 0.12em;
       opacity: 0.56;
       transition: color 180ms ease, opacity 180ms ease;
     }
     .rc-barcode.is-scanned small {
       color: #0b8a3a;
       opacity: 1;
-      font-weight: 800;
+      font-weight: 700;
     }
     .rc-stamp {
       display: inline-block;
-      padding: 6px 12px;
-      border: 2.5px solid #0b8a3a;
-      outline: 1px dashed rgba(11, 138, 58, 0.48);
+      padding: 6px 10px;
+      border: 2px solid #0b8a3a;
+      outline: 1px dashed rgba(11, 138, 58, 0.52);
       outline-offset: -4px;
       border-radius: 2px;
-      background: transparent;
+      background: rgba(11, 138, 58, 0.04);
       color: #0b8a3a;
-      font: 800 10.5px/1 var(--font-receipt);
-      letter-spacing: 0.14em;
+      font: 700 9.5px/1 var(--font-receipt);
+      letter-spacing: 0.12em;
       opacity: 0.88;
-      transform: rotate(-3deg);
+      transform: rotate(-4deg);
       flex-shrink: 0;
       cursor: pointer;
       user-select: none;
       will-change: transform, opacity;
+    }
+    .rc-signoff {
+      font-size: 8.5px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      text-align: center;
+    }
+    .rc-scroll-hint {
+      font: 700 9.5px/1 var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(10, 10, 10, 0.48);
+      margin-top: 12px;
     }
 
     /* ── Slide 10: Ecosistema 28E 2026 (Editorial Poster + Brutalist Blocks + Tracklist) ── */
@@ -2579,14 +2671,12 @@
     }
 
     @media (max-width: 720px) {
-      .slot-bar { width: min(358px, 92vw); }
-      .receipt-view { width: min(334px, 86vw); max-height: 66dvh; }
-      .receipt-sheet { padding: 18px 16px 26px; font-size: 10px; }
-      .rc-cols { grid-template-columns: 1fr; gap: 0; }
-      .rc-col + .rc-col { border-left: none; padding-left: 0; border-top: 1px dashed rgba(20, 20, 20, 0.28); margin-top: 9px; padding-top: 9px; }
-      .rc-total-band { font-size: 9.5px; }
-      .rc-foot { flex-direction: column; align-items: center; gap: 10px; }
-      .rc-barcode { align-items: center; }
+      .rc-printer { width: min(352px, 92vw); padding: 10px 13px 12px; }
+      .receipt-view { width: min(326px, 86vw); max-height: 62dvh; }
+      .receipt-sheet { padding: 24px 16px 26px; font-size: 10px; }
+      .rc-brand { font-size: 14.5px; }
+      .rc-tot-line.is-grand { font-size: 11.5px; }
+      .rc-scroll-hint { font-size: 8.5px; }
     }
 
     @media (max-width: 640px) {
@@ -4281,7 +4371,7 @@
       { id: 'trading', bg: '#0a0a0c', ink: '#f4f1ea', accent: '#f4f1ea', accent2: '#ff2e86', light: false, wipe: 'circle' },
       { id: 'book',    bg: '#ffd400', ink: '#0a0a0a', accent: '#0a0a0a', accent2: '#ff4632', light: true,  wipe: 'bands'  },
       { id: 'archive', bg: '#e11d48', ink: '#f4f1ea', accent: '#ffd400', accent2: '#0a0a0a', light: false, wipe: 'circle' },
-      { id: 'receipt', bg: '#ece8df', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'bands'  },
+      { id: 'receipt', bg: '#e2ddd2', ink: '#0a0a0a', accent: '#0b8a3a', accent2: '#0a0a0a', light: true,  wipe: 'bands'  },
       { id: 'eco',     bg: '#0c1630', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ffd400', light: false, wipe: 'circle' },
       { id: 'club',    bg: '#6b21ff', ink: '#f4f1ea', accent: '#ffd400', accent2: '#1ed760', light: false, wipe: 'bands'  },
       { id: 'finale',  bg: '#09090b', ink: '#f4f1ea', accent: '#1ed760', accent2: '#ff6ad5', light: false, wipe: 'circle' },
@@ -5439,95 +5529,103 @@
           </div>
         </section>
 
-        <!-- 15: Wide Archival Thermal Ledger -->
+        <!-- 15: Realistic 80mm Physical Thermal Receipt -->
         <section class="slide" data-idx="15" id="slide-receipt">
-          <div class="scene" style="gap:0;max-width:780px;">
-            <div class="eyebrow anim-el" style="margin-bottom:14px;"><span class="chap-no">15</span><span class="chap-name">Archivo oficial</span></div>
+          <div class="scene" style="gap:0;max-width:460px;">
+            <div class="eyebrow anim-el" style="margin-bottom:12px;"><span class="chap-no">15</span><span class="chap-name">Archivo oficial</span></div>
             <div class="rc-stage" id="rc-stage">
-              <div class="rc-tilt" id="rc-tilt">
-                <div class="slot-bar anim-el">
-                  <span class="rc-led" id="rc-led" aria-hidden="true"></span>
+              <div class="rc-printer anim-el">
+                <div class="rc-printer-top">
+                  <span class="rc-printer-left">
+                    <span class="rc-led" id="rc-led" aria-hidden="true"></span>
+                    <span class="rc-model">28E · TM-2026</span>
+                  </span>
                   <button type="button" class="rc-feed-btn" id="rc-reprint" title="Reimprimir ticket">
                     FEED ↺
                   </button>
                 </div>
-                <div class="receipt-view">
-                  <div class="receipt-sheet" id="rc-sheet">
-                <div class="rc-head">
-                  <strong>28E REPLAY · EDICIÓN 2026</strong>
-                  <span>FOLIO 28E-2026-${String(t.messages)} · ${esc(d.meta.spanLabel.toUpperCase())}</span>
-                </div>
-                <div class="rc-cols">
-                  <div class="rc-col">
-                    <div class="rc-sec rc-ln">Volumen &amp; ritmo</div>
-                    <div class="rc-row rc-ln"><span>MENSAJES TOTALES</span><strong>${fmt(t.messages)}</strong></div>
-                    <div class="rc-row rc-ln"><span>PALABRAS REALES</span><strong>${fmt(t.words)}</strong></div>
-                    <div class="rc-row rc-ln"><span>PÁGINAS DE LIBRO</span><strong>${fmt(t.bookPages)}</strong></div>
-                    <div class="rc-row rc-ln"><span>PROM. / DÍA ACTIVO</span><strong>${fmt(t.dailyAvgActive)}</strong></div>
-                    <div class="rc-row rc-ln"><span>MULTIMEDIA OMITIDO</span><strong>${fmt(t.media)}</strong></div>
-                    <div class="rc-row rc-ln"><span>LINKS COMPARTIDOS</span><strong>${fmt(t.links)}</strong></div>
-                    <div class="rc-row rc-ln"><span>MENSAJES FIJADOS</span><strong>${fmt(t.pinned)}</strong></div>
-                    <div class="rc-sep"></div>
-                    <div class="rc-sec rc-ln">Récords 2026</div>
-                    <div class="rc-row rc-ln"><span>RACHA RÉCORD</span><strong>${d.streak.days} días</strong></div>
-                    <div class="rc-row rc-ln"><span>MES PICO (${esc(sp.peakFull.toUpperCase())})</span><strong>${fmt(sp.peakValue)}</strong></div>
-                    <div class="rc-row rc-ln"><span>DÍA RÉCORD (${esc(d.peakDay.shortDate.slice(0, 6).toUpperCase())})</span><strong>${fmt(d.peakDay.messages)}</strong></div>
-                    <div class="rc-row rc-ln"><span>MARATÓN CONTINUO</span><strong>${fmt(d.marathon.messages)}</strong></div>
-                    <div class="rc-row rc-ln"><span>HORA PICO (${esc(cl.peakHourLabel)})</span><strong>${fmt(cl.peakHourCount)}</strong></div>
-                    <div class="rc-row rc-ln"><span>DÍA PICO (${esc(cl.peakDow.toUpperCase())})</span><strong>${fmt(cl.peakDowCount)}</strong></div>
-                    <div class="rc-row rc-ln"><span>RESPUESTA MEDIANA</span><strong>${cl.medianReplyMin} min</strong></div>
+                <div class="rc-mouth" aria-hidden="true"></div>
+              </div>
+              <div class="receipt-view" id="rc-view">
+                <div class="receipt-sheet" id="rc-sheet">
+                  <div class="rc-head rc-ln">
+                    <span class="rc-brand">28E REPLAY</span>
+                    <span class="rc-sub">EDICIÓN ANUAL · 2026</span>
+                    <div class="rc-meta-line">
+                      <span>ORD #0028 · C &amp; Y</span>
+                      <span>${esc(d.meta.spanLabel.toUpperCase())}</span>
+                    </div>
                   </div>
-                  <div class="rc-col">
-                    <div class="rc-sec rc-ln">Saludos &amp; huella</div>
-                    <div class="rc-row rc-ln"><span>BUENOS DÍAS</span><strong>${fmt(t.buenosDias)}</strong></div>
-                    <div class="rc-row rc-ln"><span>BUENAS NOCHES</span><strong>${fmt(t.buenasNoches)}</strong></div>
-                    <div class="rc-row rc-ln"><span>RISAS</span><strong>${fmt(t.laughs)}</strong></div>
-                    <div class="rc-row rc-ln"><span>EMOJIS DISTINTOS</span><strong>${fmt(t.uniqueEmojis)}</strong></div>
-                    <div class="rc-sep"></div>
-                    <div class="rc-sec rc-ln">Yaire / Charles</div>
-                    <div class="rc-row rc-ln"><span>MENSAJES</span><strong>${fmt(pY.count)} / ${fmt(pC.count)}</strong></div>
-                    <div class="rc-row rc-ln"><span>PARTICIPACIÓN</span><strong>${pY.pct}% / ${pC.pct}%</strong></div>
-                    <div class="rc-row rc-ln"><span>PALABRAS / MSG</span><strong>${pY.avgWords} / ${pC.avgWords}</strong></div>
-                    <div class="rc-row rc-ln"><span>MENSAJES LARGOS</span><strong>${fmt(pY.longMsgs)} / ${fmt(pC.longMsgs)}</strong></div>
-                    <div class="rc-row rc-ln"><span>INICIOS TRAS PAUSA</span><strong>${pY.starters} / ${pC.starters}</strong></div>
-                    <div class="rc-row rc-ln"><span>EMOJI #1</span><strong>${pY.topEmoji} / ${pC.topEmoji}</strong></div>
-                    <div class="rc-sep"></div>
-                    <div class="rc-sec rc-ln">Ecosistema 28E</div>
-                    <div class="rc-row rc-ln"><span>COMMITS 2026</span><strong>${fmt(d.ecosystem.commits)}</strong></div>
-                    <div class="rc-row rc-ln"><span>CANCIONES</span><strong>${fmt(d.ecosystem.songs)}</strong></div>
-                    <div class="rc-row rc-ln"><span>PISTAS /RADIO</span><strong>${fmt(d.ecosystem.radioTracks)}</strong></div>
-                    <div class="rc-row rc-ln"><span>EXPERIENCIAS</span><strong>${d.ecosystem.activeProducts}</strong></div>
+                  <div class="rc-col-head rc-ln">
+                    <span>CONCEPTO</span>
+                    <span>REGISTRO</span>
                   </div>
-                </div>
-                <div class="rc-total-band rc-ln">
-                  <span>DÍAS ACTIVOS: ${t.activeDays} / ${t.calendarDays}</span>
-                  <span>MSG #100,000: ${esc(t.hundredKDate.split(' · ')[0].toUpperCase())}</span>
-                </div>
-                <div class="rc-foot">
-                  <button type="button" class="rc-barcode rc-ln" id="rc-barcode" aria-label="Escanear código de barras">
-                    <span class="rc-barcode-wrap">
-                      <svg width="164" height="30" viewBox="0 0 164 30" fill="#1c1c1e">
-                        <rect x="0" y="0" width="3" height="30"/><rect x="5" y="0" width="1.5" height="30"/><rect x="9" y="0" width="4" height="30"/>
-                        <rect x="15" y="0" width="1.5" height="30"/><rect x="20" y="0" width="2.5" height="30"/><rect x="25" y="0" width="4.5" height="30"/>
-                        <rect x="32" y="0" width="1.5" height="30"/><rect x="36" y="0" width="3" height="30"/><rect x="42" y="0" width="2" height="30"/>
-                        <rect x="47" y="0" width="4" height="30"/><rect x="54" y="0" width="1.5" height="30"/><rect x="58" y="0" width="3" height="30"/>
-                        <rect x="64" y="0" width="1.5" height="30"/><rect x="68" y="0" width="5" height="30"/><rect x="76" y="0" width="2" height="30"/>
-                        <rect x="81" y="0" width="1.5" height="30"/><rect x="85" y="0" width="3.5" height="30"/><rect x="91" y="0" width="2" height="30"/>
-                        <rect x="96" y="0" width="4" height="30"/><rect x="103" y="0" width="1.5" height="30"/><rect x="108" y="0" width="2.5" height="30"/>
-                        <rect x="113" y="0" width="4" height="30"/><rect x="120" y="0" width="1.5" height="30"/><rect x="124" y="0" width="3" height="30"/>
-                        <rect x="130" y="0" width="2" height="30"/><rect x="135" y="0" width="4.5" height="30"/><rect x="142" y="0" width="1.5" height="30"/>
-                        <rect x="146" y="0" width="3" height="30"/><rect x="152" y="0" width="2" height="30"/><rect x="157" y="0" width="1.5" height="30"/>
-                        <rect x="161" y="0" width="3" height="30"/>
-                      </svg>
-                      <span class="rc-scan-line" id="rc-scan-line" aria-hidden="true"></span>
-                    </span>
-                    <small id="rc-barcode-txt">28E · ${esc(d.meta.signature)} · ${String(t.messages)}</small>
-                  </button>
-                  <button type="button" class="rc-stamp" id="rc-stamp" aria-label="Sellar comprobante">VERIFICADO ✓</button>
+
+                  <div class="rc-sec rc-ln">01 · VOLUMEN &amp; RITMO</div>
+                  <div class="rc-row rc-ln"><span>MENSAJES TOTALES</span><strong>${fmt(t.messages)}</strong></div>
+                  <div class="rc-row rc-ln"><span>PALABRAS REALES</span><strong>${fmt(t.words)}</strong></div>
+                  <div class="rc-row rc-ln"><span>PÁGINAS DE LIBRO</span><strong>${fmt(t.bookPages)}</strong></div>
+                  <div class="rc-row rc-ln"><span>PROM. / DÍA ACTIVO</span><strong>${fmt(t.dailyAvgActive)}</strong></div>
+                  <div class="rc-row rc-ln"><span>MULTIMEDIA</span><strong>${fmt(t.media)}</strong></div>
+                  <div class="rc-row rc-ln"><span>LINKS / FIJADOS</span><strong>${fmt(t.links)} · ${fmt(t.pinned)}</strong></div>
+
+                  <div class="rc-sep"></div>
+                  <div class="rc-sec rc-ln">02 · RÉCORDS 2026</div>
+                  <div class="rc-row rc-ln"><span>RACHA INVICTA</span><strong>${d.streak.days} días</strong></div>
+                  <div class="rc-row rc-ln"><span>MES PICO (${esc(sp.peakFull.toUpperCase())})</span><strong>${fmt(sp.peakValue)}</strong></div>
+                  <div class="rc-row rc-ln"><span>DÍA RÉCORD (${esc(d.peakDay.shortDate.slice(0, 6).toUpperCase())})</span><strong>${fmt(d.peakDay.messages)}</strong></div>
+                  <div class="rc-row rc-ln"><span>MARATÓN CONTINUO</span><strong>${fmt(d.marathon.messages)}</strong></div>
+                  <div class="rc-row rc-ln"><span>HORA PICO</span><strong>${esc(cl.peakHourLabel)}</strong></div>
+                  <div class="rc-row rc-ln"><span>RESPUESTA MEDIANA</span><strong>${cl.medianReplyMin} min</strong></div>
+
+                  <div class="rc-sep"></div>
+                  <div class="rc-sec rc-ln">03 · YAIRE / CHARLES</div>
+                  <div class="rc-row rc-ln"><span>MENSAJES</span><strong>${fmt(pY.count)} / ${fmt(pC.count)}</strong></div>
+                  <div class="rc-row rc-ln"><span>PARTICIPACIÓN</span><strong>${pY.pct}% / ${pC.pct}%</strong></div>
+                  <div class="rc-row rc-ln"><span>INICIOS TRAS PAUSA</span><strong>${pY.starters} / ${pC.starters}</strong></div>
+                  <div class="rc-row rc-ln"><span>BUENOS DÍAS / NOCHES</span><strong>${fmt(t.buenosDias)} / ${fmt(t.buenasNoches)}</strong></div>
+                  <div class="rc-row rc-ln"><span>RISAS / EMOJIS</span><strong>${fmt(t.laughs)} / ${fmt(t.uniqueEmojis)}</strong></div>
+
+                  <div class="rc-sep"></div>
+                  <div class="rc-sec rc-ln">04 · ECOSISTEMA 28E</div>
+                  <div class="rc-row rc-ln"><span>COMMITS 2026</span><strong>${fmt(d.ecosystem.commits)}</strong></div>
+                  <div class="rc-row rc-ln"><span>CANCIONES / RADIO</span><strong>${fmt(d.ecosystem.songs)} / ${fmt(d.ecosystem.radioTracks)}</strong></div>
+                  <div class="rc-row rc-ln"><span>EXPERIENCIAS</span><strong>${d.ecosystem.activeProducts}</strong></div>
+
+                  <div class="rc-totals rc-ln">
+                    <div class="rc-tot-line"><span>DÍAS ACTIVOS</span><span>${t.activeDays} / ${t.calendarDays}</span></div>
+                    <div class="rc-tot-line"><span>MSG #100,000</span><span>${esc(t.hundredKDate.split(' · ')[0].toUpperCase())} · ${esc(t.hundredKSender.toUpperCase())}</span></div>
+                    <div class="rc-tot-line is-grand"><span>TOTAL 2026</span><span>${fmt(t.messages)} MSGS</span></div>
+                  </div>
+
+                  <div class="rc-foot">
+                    <div class="rc-foot-row">
+                      <button type="button" class="rc-barcode rc-ln" id="rc-barcode" aria-label="Escanear código de barras">
+                        <span class="rc-barcode-wrap">
+                          <svg width="144" height="28" viewBox="0 0 164 30" fill="#1d1d20">
+                            <rect x="0" y="0" width="3" height="30"/><rect x="5" y="0" width="1.5" height="30"/><rect x="9" y="0" width="4" height="30"/>
+                            <rect x="15" y="0" width="1.5" height="30"/><rect x="20" y="0" width="2.5" height="30"/><rect x="25" y="0" width="4.5" height="30"/>
+                            <rect x="32" y="0" width="1.5" height="30"/><rect x="36" y="0" width="3" height="30"/><rect x="42" y="0" width="2" height="30"/>
+                            <rect x="47" y="0" width="4" height="30"/><rect x="54" y="0" width="1.5" height="30"/><rect x="58" y="0" width="3" height="30"/>
+                            <rect x="64" y="0" width="1.5" height="30"/><rect x="68" y="0" width="5" height="30"/><rect x="76" y="0" width="2" height="30"/>
+                            <rect x="81" y="0" width="1.5" height="30"/><rect x="85" y="0" width="3.5" height="30"/><rect x="91" y="0" width="2" height="30"/>
+                            <rect x="96" y="0" width="4" height="30"/><rect x="103" y="0" width="1.5" height="30"/><rect x="108" y="0" width="2.5" height="30"/>
+                            <rect x="113" y="0" width="4" height="30"/><rect x="120" y="0" width="1.5" height="30"/><rect x="124" y="0" width="3" height="30"/>
+                            <rect x="130" y="0" width="2" height="30"/><rect x="135" y="0" width="4.5" height="30"/><rect x="142" y="0" width="1.5" height="30"/>
+                            <rect x="146" y="0" width="3" height="30"/><rect x="152" y="0" width="2" height="30"/><rect x="157" y="0" width="1.5" height="30"/>
+                            <rect x="161" y="0" width="3" height="30"/>
+                          </svg>
+                          <span class="rc-scan-line" id="rc-scan-line" aria-hidden="true"></span>
+                        </span>
+                        <small id="rc-barcode-txt">28E · ${esc(d.meta.signature)} · ${String(t.messages)}</small>
+                      </button>
+                      <button type="button" class="rc-stamp" id="rc-stamp" aria-label="Sellar comprobante">VERIFICADO ✓</button>
+                    </div>
+                    <span class="rc-signoff rc-ln">*** GRACIAS POR UN 2026 INOLVIDABLE ***</span>
+                  </div>
                 </div>
               </div>
-            </div>
-              </div>
+              <span class="rc-scroll-hint anim-el">desliza el ticket · toca una fila para subrayar</span>
             </div>
           </div>
         </section>
@@ -5804,9 +5902,8 @@
         setTimeout(() => { window.location.href = 'index.html'; }, 120);
       });
 
-      // Interactive Receipt: Highlighter rows, Re-stamp, Barcode Laser Scan, Feed Re-Print, 3D Paper Tilt
-      const rcStage = document.getElementById('rc-stage');
-      const rcTilt = document.getElementById('rc-tilt');
+      // Interactive Receipt: Highlighter rows, Re-stamp, Barcode Laser Scan, Physical Paper-Feed Re-Print (NO weird cursor tilt)
+      const rcView = document.getElementById('rc-view');
       const rcLed = document.getElementById('rc-led');
       const rcStamp = document.getElementById('rc-stamp');
       const rcBarcode = document.getElementById('rc-barcode');
@@ -5831,7 +5928,7 @@
           playSfx('seleccionsi', 0.44);
           stampIdx = (stampIdx + 1) % stampLabels.length;
           rcStamp.textContent = stampLabels[stampIdx];
-          const rot = -6 + Math.random() * 8;
+          const rot = -6 + Math.random() * 7;
           gsap.fromTo(rcStamp, { scale: 1.32, y: -6, rotate: rot - 6, opacity: 0.7 }, { scale: 1, y: 0, rotate: rot, opacity: 0.9, duration: 0.34, ease: 'back.out(2.1)' });
         });
       }
@@ -5842,12 +5939,12 @@
           playSfx('slideralto', 0.38);
           setTimeout(() => playSfx('correcto', 0.22, { minGap: 100, rate: 1.15, key: 'scan_ok' }), 170);
           gsap.killTweensOf(rcScanLine);
-          gsap.fromTo(rcScanLine, { y: 0, opacity: 1 }, { y: 28, duration: 0.42, ease: 'power2.inOut', repeat: 1, yoyo: true, onComplete: () => gsap.set(rcScanLine, { opacity: 0 }) });
+          gsap.fromTo(rcScanLine, { y: 0, opacity: 1 }, { y: 26, duration: 0.42, ease: 'power2.inOut', repeat: 1, yoyo: true, onComplete: () => gsap.set(rcScanLine, { opacity: 0 }) });
           if (rcLed) {
             gsap.fromTo(rcLed, { opacity: 0.25 }, { opacity: 1, duration: 0.12, repeat: 5, yoyo: true });
           }
           rcBarcode.classList.add('is-scanned');
-          rcBarcodeTxt.textContent = `ESCANEADO · ${fmt(t.messages)} MSGS · ${d.meta.signature}`;
+          rcBarcodeTxt.textContent = `ESCANEADO · ${fmt(t.messages)} MSGS`;
           if (rcScanTimer) clearTimeout(rcScanTimer);
           rcScanTimer = setTimeout(() => {
             rcBarcode.classList.remove('is-scanned');
@@ -5859,20 +5956,20 @@
       const playReceiptPrint = () => {
         const s9 = document.getElementById('slide-receipt');
         if (!s9 || reduced) return;
+        if (rcView) rcView.scrollTop = 0;
         const tl = gsap.timeline();
         if (rcLed) {
-          gsap.fromTo(rcLed, { opacity: 0.2 }, { opacity: 1, duration: 0.11, repeat: 9, yoyo: true });
+          gsap.fromTo(rcLed, { opacity: 0.2 }, { opacity: 1, duration: 0.11, repeat: 10, yoyo: true });
         }
-        tl.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0)
-          .fromTo('#rc-sheet', { y: -18 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0)
-          .fromTo(s9.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.08)
+        tl.fromTo('#rc-sheet', { yPercent: -102 }, { yPercent: 0, duration: 1.08, ease: 'power3.out' }, 0)
+          .fromTo(s9.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.1)
           .add(() => playSfx('typing', 0.28, { minGap: 60, rate: 0.96, key: 'prt1' }), 0.08)
           .add(() => playSfx('typing', 0.26, { minGap: 60, rate: 1.04, key: 'prt2' }), 0.24)
-          .add(() => playSfx('typing', 0.25, { minGap: 60, rate: 0.98, key: 'prt3' }), 0.4)
-          .add(() => playSfx('typing', 0.24, { minGap: 60, rate: 1.08, key: 'prt4' }), 0.56)
-          .add(() => playSfx('typing', 0.2, { minGap: 60, rate: 0.94, key: 'prt5' }), 0.7)
-          .add(() => playSfx('seleccionsi', 0.42, { minGap: 80 }), 0.78)
-          .fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.78);
+          .add(() => playSfx('typing', 0.25, { minGap: 60, rate: 0.98, key: 'prt3' }), 0.42)
+          .add(() => playSfx('typing', 0.24, { minGap: 60, rate: 1.08, key: 'prt4' }), 0.6)
+          .add(() => playSfx('typing', 0.2, { minGap: 60, rate: 0.94, key: 'prt5' }), 0.78)
+          .add(() => playSfx('seleccionsi', 0.42, { minGap: 80 }), 0.9)
+          .fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -4, duration: 0.38, ease: 'back.out(1.9)' }, 0.9);
         return tl;
       };
       if (rcReprint) {
@@ -5881,20 +5978,6 @@
           document.querySelectorAll('#slide-receipt .rc-row.is-marked').forEach((r) => r.classList.remove('is-marked'));
           playReceiptPrint();
         });
-      }
-
-      if (rcStage && rcTilt && !reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        const rX = gsap.quickTo(rcTilt, 'rotationX', { duration: 0.42, ease: 'power3.out' });
-        const rY = gsap.quickTo(rcTilt, 'rotationY', { duration: 0.42, ease: 'power3.out' });
-        rcStage.addEventListener('pointermove', (e) => {
-          if (e.pointerType !== 'mouse') return;
-          const b = rcStage.getBoundingClientRect();
-          const nx = (e.clientX - b.left) / b.width - 0.5;
-          const ny = (e.clientY - b.top) / b.height - 0.5;
-          rY(nx * 5.2);
-          rX(-ny * 3.8);
-        });
-        rcStage.addEventListener('pointerleave', () => { rX(0); rY(0); });
       }
 
       // Quiz
@@ -7408,7 +7491,7 @@
         gsap.set('#vs-blade-mover', isMob ? { xPercent: 0, yPercent: 45 } : { xPercent: 52, yPercent: 0 });
       }
       if (id === 'receipt') {
-        gsap.set('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' });
+        gsap.set('#rc-sheet', { yPercent: -102 });
       }
       if (id === 'status') {
         gsap.set('#st-chem-fill', { scaleX: 0 });
@@ -7637,18 +7720,19 @@
         slideTL.fromTo('#arc-body', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.56, ease: 'power3.out', clearProps: 'transform' }, 0.14);
         slideTL.add(() => playSfx('revelacion', 0.32, { minGap: 180 }), 0.14);
       } else if (id === 'receipt') {
-        slideTL.fromTo('.receipt-view', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.92, ease: 'power3.out' }, 0.06);
-        slideTL.fromTo('#rc-sheet', { y: -16 }, { y: 0, duration: 0.86, ease: 'power3.out' }, 0.06);
+        const rv = document.getElementById('rc-view');
+        if (rv) rv.scrollTop = 0;
+        slideTL.fromTo('#rc-sheet', { yPercent: -102 }, { yPercent: 0, duration: 1.08, ease: 'power3.out' }, 0.06);
         slideTL.fromTo(slide.querySelectorAll('.rc-ln'), { opacity: 0 }, { opacity: 1, duration: 0.16, stagger: 0.018, ease: 'none' }, 0.14);
         slideTL.add(() => playSfx('typing', 0.28, { minGap: 60, rate: 0.96, key: 'p_1' }), 0.08);
         slideTL.add(() => playSfx('typing', 0.26, { minGap: 60, rate: 1.04, key: 'p_2' }), 0.24);
-        slideTL.add(() => playSfx('typing', 0.25, { minGap: 60, rate: 0.98, key: 'p_3' }), 0.4);
-        slideTL.add(() => playSfx('typing', 0.24, { minGap: 60, rate: 1.08, key: 'p_4' }), 0.56);
-        slideTL.add(() => playSfx('typing', 0.2, { minGap: 60, rate: 0.94, key: 'p_5' }), 0.7);
-        slideTL.add(() => playSfx('seleccionsi', 0.42, { minGap: 80 }), 0.82);
-        slideTL.fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -3, duration: 0.38, ease: 'back.out(1.9)' }, 0.82);
+        slideTL.add(() => playSfx('typing', 0.25, { minGap: 60, rate: 0.98, key: 'p_3' }), 0.42);
+        slideTL.add(() => playSfx('typing', 0.24, { minGap: 60, rate: 1.08, key: 'p_4' }), 0.6);
+        slideTL.add(() => playSfx('typing', 0.2, { minGap: 60, rate: 0.94, key: 'p_5' }), 0.78);
+        slideTL.add(() => playSfx('seleccionsi', 0.42, { minGap: 80 }), 0.9);
+        slideTL.fromTo('#rc-stamp', { scale: 1.35, opacity: 0, rotate: -14 }, { scale: 1, opacity: 0.88, rotate: -4, duration: 0.38, ease: 'back.out(1.9)' }, 0.9);
         const led = document.getElementById('rc-led');
-        if (led) slideTL.add(() => { gsap.fromTo(led, { opacity: 0.2 }, { opacity: 1, duration: 0.11, repeat: 7, yoyo: true }); }, 0.06);
+        if (led) slideTL.add(() => { gsap.fromTo(led, { opacity: 0.2 }, { opacity: 1, duration: 0.11, repeat: 9, yoyo: true }); }, 0.06);
       } else if (id === 'eco') {
         slideTL.fromTo('#eco-slash', { xPercent: 40, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.82, ease: 'power4.out' }, 0);
         const isMob = window.innerWidth <= 640;
