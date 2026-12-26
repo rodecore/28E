@@ -1621,30 +1621,6 @@
       flex-direction: column;
       width: 100%;
     }
-    .eco-cat-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #f4f1ea;
-      font: 800 10px/1 var(--font-mono);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.82);
-    }
-    .eco-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: #1ed760;
-    }
-    .eco-live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #1ed760;
-      will-change: transform, opacity;
-    }
     .eco-track {
       position: relative;
       display: grid;
@@ -2639,7 +2615,6 @@
       .eco-tile.t4 { box-shadow: 4px 4px 0 #ffd400; transform: rotate(-1.5deg) translateY(3px); }
       .eco-tile strong { font-size: 1.56rem; }
       .eco-tile span { font-size: 8px; margin-top: 3px; }
-      .eco-cat-head { padding-bottom: 6px; font-size: 8.5px; }
       .eco-track { padding: 6.5px 2px 6.5px 0; gap: 8px; grid-template-columns: 3.5px 24px minmax(0, 1fr) auto; }
       .eco-track-bar { height: 16px; width: 3.5px; }
       .eco-track-idx { font-size: 10px; }
@@ -4521,10 +4496,6 @@
                 </div>
               </div>
               <div class="eco-catalog">
-                <div class="eco-cat-head anim-el">
-                  <span>CATÁLOGO · 2026</span>
-                  <span class="eco-live"><span class="eco-live-dot" id="eco-live-dot"></span>EN LÍNEA</span>
-                </div>
                 ${d.ecosystem.products.map((name, i) => {
                   const cols = ['#1ed760', '#ff6ad5', '#ffd400', '#7ca6ff', '#1ed760', '#ff6ad5'];
                   return `
@@ -6027,7 +5998,6 @@
         slideTL.fromTo(slide.querySelectorAll('.eco-track'), { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, stagger: 0.065, ease: 'power3.out', clearProps: 'transform' }, 0.2);
         slideTL.add(() => playSfx('colors', 0.28, { minGap: 180 }), 0.42);
         slideTL.fromTo(slide.querySelectorAll('.eco-track-bar'), { scaleY: 0 }, { scaleY: 1, duration: 0.42, stagger: 0.065, ease: 'power3.out' }, 0.24);
-        ambientLoops.push(gsap.to('#eco-live-dot', { scale: 1.45, opacity: 0.45, duration: 0.95, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
       } else if (id === 'finale') {
         gsap.set('#fin-disc, #fin-disc-2', { xPercent: -50, yPercent: -50, rotation: 0 });
         slideTL.add(() => playSfx('launch', 0.36, { minGap: 250 }), 0.02);
